@@ -1,16 +1,19 @@
 package com.kelompok4.finalproject;
 
-import java.sql.Connection;
-import java.sql.SQLException;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.stage.Stage;
 
-import com.kelompok4.finalproject.util.Koneksi;
+public class Main extends Application {
+    @Override
+    public void start(Stage stage) {
+        stage.setScene(new Scene(new Label("Lolaundry jalan!"), 400, 200));
+        stage.setTitle("Lolaundry");
+        stage.show();
+    }
 
-public class Main {
     public static void main(String[] args) {
-        try (Connection con = Koneksi.getConnection()) {
-            System.out.println("Berhasil terhubung ke database: " + con.getCatalog());
-        } catch (SQLException e) {
-            System.out.println("Koneksi gagal: " + e.getMessage());
-        }
+        launch(args);
     }
 }

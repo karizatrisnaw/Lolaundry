@@ -15,3 +15,13 @@ public class Koneksi {
         return DriverManager.getConnection(URL, USER, PASS);
     }
 }
+
+class Main {
+    public static void main(String[] args) {
+        try (Connection con = Koneksi.getConnection()) {
+            System.out.println("Berhasil terhubung ke database: " + con.getCatalog());
+        } catch (SQLException e) {
+            System.out.println("Koneksi gagal: " + e.getMessage());
+        }
+    }
+}
