@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Pesanan Baru (Figma node 131:348 / 79:312) -->
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.kelompok4.finalproject.controller.PesananBaruController"
+            styleClass="page" stylesheets="@../css/pesanan-baru.css">
+    <left>
+        <fx:include fx:id="sidebar" source="sidebar.fxml"/>
+    </left>
+    <center>
+        <VBox>
+            <Region styleClass="top-bar"/>
+            <ScrollPane fitToWidth="true" styleClass="page-scroll" VBox.vgrow="ALWAYS">
+                <VBox>
+                    <padding><Insets top="31" left="68" right="70" bottom="40"/></padding>
+
+                    <!-- ===================== 1. Data Pelanggan ===================== -->
+                    <VBox styleClass="section">
+                        <Label styleClass="section-header" text="1. Data Pelanggan" maxWidth="Infinity"/>
+                        <VBox styleClass="section-body" spacing="6">
+                            <HBox styleClass="search-bar" alignment="CENTER_LEFT" spacing="12">
+                                <ImageView fitWidth="22" fitHeight="22"><Image url="@../images/search.png"/></ImageView>
+                                <TextField fx:id="cariPelangganField" styleClass="search-input" promptText="Cari nama / ID Pelanggan..."
+                                           HBox.hgrow="ALWAYS" onAction="#handleCariPelanggan"/>
+                                <Button styleClass="btn-primary, tiny" text="Cari" onAction="#handleCariPelanggan" prefWidth="51"/>
+                                <Button styleClass="btn-reset" text="Reset" onAction="#handleResetPelanggan" prefWidth="48"/>
+                            </HBox>
+                            <Label fx:id="pelangganError" styleClass="text-red" managed="false" visible="false"/>
+                            <GridPane hgap="19" vgap="2">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="50"/>
+                                    <ColumnConstraints percentWidth="50"/>
+                                </columnConstraints>
+                                <Label styleClass="pb-label" text="ID Pelanggan" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <HBox styleClass="locked-field" GridPane.rowIndex="1" GridPane.columnIndex="0">
+                                    <Label fx:id="idPelangganLabel" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                                    <ImageView fitWidth="20" fitHeight="21"><Image url="@../images/lock.png"/></ImageView>
+                                </HBox>
+                                <Label styleClass="pb-label" text="Nama" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                <HBox styleClass="locked-field" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                                    <Label fx:id="namaPelangganLabel" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                                    <ImageView fitWidth="20" fitHeight="21"><Image url="@../images/lock.png"/></ImageView>
+                                </HBox>
+                                <Label styleClass="pb-label" text="No. HP" GridPane.rowIndex="2" GridPane.columnIndex="0">
+                                    <GridPane.margin><Insets top="8"/></GridPane.margin>
+                                </Label>
+                                <HBox styleClass="locked-field" GridPane.rowIndex="3" GridPane.columnIndex="0">
+                                    <Label fx:id="hpPelangganLabel" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                                    <ImageView fitWidth="20" fitHeight="21"><Image url="@../images/lock.png"/></ImageView>
+                                </HBox>
+                                <Label styleClass="pb-label" text="Level" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                                    <GridPane.margin><Insets top="8"/></GridPane.margin>
+                                </Label>
+                                <HBox styleClass="locked-field" GridPane.rowIndex="3" GridPane.columnIndex="1">
+                                    <Label fx:id="levelPelangganLabel" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                                    <ImageView fitWidth="20" fitHeight="21"><Image url="@../images/lock.png"/></ImageView>
+                                </HBox>
+                            </GridPane>
+                        </VBox>
+                    </VBox>
+
+                    <!-- ===================== 2. Buat Pesanan ===================== -->
+                    <VBox styleClass="section">
+                        <VBox.margin><Insets top="32"/></VBox.margin>
+                        <Label styleClass="section-header" text="2. Buat Pesanan" maxWidth="Infinity"/>
+                        <VBox styleClass="section-body" spacing="8">
+                            <HBox spacing="24" alignment="BOTTOM_LEFT">
+                                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                                    <Label styleClass="pb-label" text="Paket"/>
+                                    <ComboBox fx:id="paketCombo" styleClass="input, pb-input" promptText="Pilih Paket..." maxWidth="Infinity"/>
+                                </VBox>
+                                <VBox spacing="2">
+                                    <Label styleClass="pb-label" text="Berat (kg)"/>
+                                    <Spinner fx:id="beratSpinner" styleClass="input, pb-input" editable="true" prefWidth="188"/>
+                                </VBox>
+                                <VBox spacing="2">
+                                    <Label styleClass="pb-label" text="Tanggal Pemesanan"/>
+                                    <DatePicker fx:id="tanggalPicker" styleClass="input, pb-input" prefWidth="267"/>
+                                </VBox>
+                                <Button styleClass="btn-tambah" text="Tambah" onAction="#handleTambahItem">
+                                    <graphic><ImageView fitWidth="13" fitHeight="13"><Image url="@../images/plus-purple.png"/></ImageView></graphic>
+                                    <HBox.margin><Insets bottom="3"/></HBox.margin>
+                                </Button>
+                            </HBox>
+                            <Label fx:id="itemError" styleClass="text-red" managed="false" visible="false"/>
+
+                            <TableView fx:id="itemTable" styleClass="grid-table, order-items" prefHeight="190" fixedCellSize="46">
+                                <VBox.margin><Insets top="12"/></VBox.margin>
+                                <placeholder><Label text=""/></placeholder>
+                                <columns>
+                                    <TableColumn fx:id="noCol" text="No"/>
+                                    <TableColumn fx:id="paketCol" text="Nama Paket"/>
+                                    <TableColumn fx:id="hargaCol" text="Harga/kg"/>
+                                    <TableColumn fx:id="beratCol" text="Berat (kg)"/>
+                                    <TableColumn fx:id="totalCol" text="Total"/>
+                                    <TableColumn fx:id="aksiCol" text="Aksi"/>
+                                </columns>
+                            </TableView>
+
+                            <Label styleClass="pb-label" text="Catatan (Opsional)">
+                                <VBox.margin><Insets top="10"/></VBox.margin>
+                            </Label>
+                            <StackPane>
+                                <TextArea fx:id="catatanArea" styleClass="catatan" prefHeight="98" wrapText="true"
+                                          promptText="Contoh: Parfum: Molto Blue"/>
+                                <Label fx:id="catatanCounter" styleClass="counter" text="0/100" StackPane.alignment="BOTTOM_RIGHT">
+                                    <StackPane.margin><Insets right="10" bottom="6"/></StackPane.margin>
+                                </Label>
+                            </StackPane>
+
+                            <!-- ringkasan harga -->
+                            <VBox styleClass="summary-box">
+                                <VBox.margin><Insets top="22"/></VBox.margin>
+                                <GridPane styleClass="summary-top" hgap="10">
+                                    <columnConstraints><ColumnConstraints hgrow="ALWAYS"/><ColumnConstraints prefWidth="150"/></columnConstraints>
+                                    <Label styleClass="summary-text" text="Subtotal" GridPane.rowIndex="0"/>
+                                    <Label fx:id="subtotalLabel" styleClass="summary-text" text="Rp 0" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                    <Label fx:id="diskonTitle" styleClass="summary-text" text="Diskon" GridPane.rowIndex="1"/>
+                                    <Label fx:id="diskonLabel" styleClass="summary-text, text-red" text="-Rp 0" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                </GridPane>
+                                <GridPane styleClass="summary-total" hgap="10">
+                                    <columnConstraints><ColumnConstraints hgrow="ALWAYS"/><ColumnConstraints prefWidth="150"/></columnConstraints>
+                                    <Label styleClass="summary-strong" text="Total"/>
+                                    <Label fx:id="totalLabel" styleClass="summary-strong" text="Rp 0" GridPane.columnIndex="1"/>
+                                </GridPane>
+                            </VBox>
+
+                            <!-- pilihan pembayaran -->
+                            <Label styleClass="pb-label" text="Pembayaran">
+                                <VBox.margin><Insets top="24" left="4"/></VBox.margin>
+                            </Label>
+                            <HBox spacing="64">
+                                <fx:define><ToggleGroup fx:id="bayarGroup"/></fx:define>
+                                <ToggleButton fx:id="bayarSekarangButton" styleClass="pay-option" text="Bayar Sekarang"
+                                              toggleGroup="$bayarGroup" maxWidth="Infinity" HBox.hgrow="ALWAYS" selected="true"/>
+                                <ToggleButton fx:id="bayarNantiButton" styleClass="pay-option" text="Bayar Nanti"
+                                              toggleGroup="$bayarGroup" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+
+                    <HBox alignment="CENTER_RIGHT">
+                        <VBox.margin><Insets top="70"/></VBox.margin>
+                        <Button styleClass="btn-primary, small" text="Simpan" onAction="#handleSimpan" prefWidth="94"/>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

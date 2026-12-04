@@ -1,0 +1,48 @@
+/* Dashboard admin & petugas */
+.greeting     { -fx-font-family: "Poppins"; -fx-font-weight: bold; -fx-font-size: 40px; -fx-text-fill: #7c4789; }
+.greeting-sub { -fx-font-family: "Poppins Medium"; -fx-font-size: 21px; -fx-text-fill: rgba(124,71,137,0.82); }
+
+.stat-card {
+    -fx-background-color: #e3e2e3;
+    -fx-background-radius: 20px;
+    -fx-pref-height: 119px; -fx-min-height: 119px;
+    -fx-padding: 24 6 10 14;
+    -fx-spacing: 10;
+    -fx-pref-width: 286px;
+}
+.stat-title { -fx-font-family: "Poppins SemiBold"; -fx-font-size: 22px; -fx-text-fill: #7c4789; }
+.stat-value { -fx-font-family: "Poppins"; -fx-font-weight: bold; -fx-font-size: 35px; -fx-text-fill: #433a45; -fx-padding: -8 0 0 6; }
+
+.menu-card {
+    -fx-min-height: 214px;
+    -fx-pref-width: 291px;
+    -fx-padding: 18 14 18 17;
+    -fx-spacing: 6;
+}
+.menu-title { -fx-font-family: "Poppins SemiBold"; -fx-font-size: 20px; -fx-text-fill: #7c4789; }
+.menu-desc  { -fx-font-family: "Poppins Medium"; -fx-font-size: 15px; -fx-text-fill: #403f41; }
+
+/* --- admin --- */
+.big-card {
+    -fx-pref-height: 214px; -fx-min-height: 214px;
+    -fx-pref-width: 291px;
+    -fx-padding: 22 17 20 17;
+    -fx-spacing: 22;
+}
+.big-title { -fx-font-family: "Poppins SemiBold"; -fx-font-size: 22px; -fx-text-fill: #7c4789; }
+.big-value { -fx-font-family: "Poppins"; -fx-font-weight: bold; -fx-font-size: 35px; -fx-text-fill: #433a45; -fx-padding: 0 0 0 7; }
+.big-desc  { -fx-font-family: "Poppins Medium"; -fx-font-size: 15px; -fx-text-fill: #403f41; }
+
+.small-card {
+    -fx-background-color: #e3e2e3;
+    -fx-background-radius: 20px;
+    -fx-pref-height: 119px; -fx-min-height: 119px;
+    -fx-pref-width: 230px;
+    -fx-padding: 14 12 12 8;
+    -fx-spacing: 6;
+}
+.small-title { -fx-font-family: "Poppins SemiBold"; -fx-font-size: 15px; -fx-text-fill: #7c4789; }
+.small-desc  { -fx-font-family: "Poppins Medium"; -fx-font-size: 11px; -fx-text-fill: #403f41; }
+
+.recent-card { -fx-padding: 20 0 0 0; -fx-background-radius: 36 36 0 0; }
+.recent-title { -fx-font-family: "Poppins SemiBold"; -fx-font-size: 22px; -fx-text-fill: #7c4789; -fx-padding: 0 0 0 23; }

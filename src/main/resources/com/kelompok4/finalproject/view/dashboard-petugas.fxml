@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Dashboard Petugas (Figma node 39:298) -->
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.kelompok4.finalproject.controller.DashboardPetugasController"
+            styleClass="page" stylesheets="@../css/dashboard.css">
+    <BorderPane>
+        <center>
+        <VBox>
+            <fx:include fx:id="topBar" source="top-bar.fxml"/>
+            <ScrollPane fitToWidth="true" styleClass="page-scroll" VBox.vgrow="ALWAYS">
+                <VBox spacing="0">
+                    <padding><Insets top="34" left="61" right="66" bottom="20"/></padding>
+
+                    <Label styleClass="greeting" text="Selamat datang, Petugas!"/>
+                    <Label styleClass="greeting-sub" text="Kelola pesanan laundry dengan mudah dan cepat"/>
+
+                    <!-- 4 kartu jumlah pesanan per status -->
+                    <HBox spacing="55">
+                        <VBox.margin><Insets top="12" left="5"/></VBox.margin>
+                        <HBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                            <ImageView fitWidth="56" fitHeight="56"><Image url="@../images/stat-proses.png"/></ImageView>
+                            <VBox><Label styleClass="stat-title" minWidth="-Infinity" text="Sedang Diproses"/><Label fx:id="diprosesLabel" styleClass="stat-value"/></VBox>
+                        </HBox>
+                        <HBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                            <ImageView fitWidth="54" fitHeight="54"><Image url="@../images/stat-bag.png"/></ImageView>
+                            <VBox><Label styleClass="stat-title" minWidth="-Infinity" text="Siap Diambil"/><Label fx:id="siapLabel" styleClass="stat-value"/></VBox>
+                        </HBox>
+                        <HBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                            <ImageView fitWidth="55" fitHeight="55"><Image url="@../images/stat-cross.png"/></ImageView>
+                            <VBox><Label styleClass="stat-title" minWidth="-Infinity" text="Belum Dibayar"/><Label fx:id="belumBayarLabel" styleClass="stat-value"/></VBox>
+                        </HBox>
+                        <HBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                            <ImageView fitWidth="51" fitHeight="51"><Image url="@../images/stat-check.png"/></ImageView>
+                            <VBox><Label styleClass="stat-title" minWidth="-Infinity" text="Selesai"/><Label fx:id="selesaiLabel" styleClass="stat-value"/></VBox>
+                        </HBox>
+                    </HBox>
+
+                    <!-- 4 kartu menu cepat -->
+                    <HBox spacing="48">
+                        <VBox.margin><Insets top="39" left="5"/></VBox.margin>
+                        <VBox styleClass="card, card-clickable, menu-card" HBox.hgrow="ALWAYS" onMouseClicked="#bukaPelanggan">
+                            <ImageView fitWidth="65" fitHeight="65"><Image url="@../images/stat-people.png"/></ImageView>
+                            <Label styleClass="menu-title" wrapText="true" text="Kelola Pelanggan"/>
+                            <Label styleClass="menu-desc" minHeight="-Infinity" text="Lihat, tambah, dan ubah data pelanggan" wrapText="true"/>
+                            <HBox alignment="BOTTOM_RIGHT" VBox.vgrow="ALWAYS"><ImageView fitWidth="35" fitHeight="35"><Image url="@../images/arrow-circle.png"/></ImageView></HBox>
+                        </VBox>
+                        <VBox styleClass="card, card-clickable, menu-card" HBox.hgrow="ALWAYS" onMouseClicked="#bukaPesananBaru">
+                            <ImageView fitWidth="65" fitHeight="65"><Image url="@../images/task-add-purple.png"/></ImageView>
+                            <Label styleClass="menu-title" wrapText="true" text="Pesanan Baru"/>
+                            <Label styleClass="menu-desc" minHeight="-Infinity" text="Tambah pesanan laundry baru" wrapText="true"/>
+                            <HBox alignment="BOTTOM_RIGHT" VBox.vgrow="ALWAYS"><ImageView fitWidth="35" fitHeight="35"><Image url="@../images/arrow-circle.png"/></ImageView></HBox>
+                        </VBox>
+                        <VBox styleClass="card, card-clickable, menu-card" HBox.hgrow="ALWAYS" onMouseClicked="#bukaDaftarPesanan">
+                            <ImageView fitWidth="65" fitHeight="65"><Image url="@../images/list-person-purple-lg.png"/></ImageView>
+                            <Label styleClass="menu-title" wrapText="true" text="Daftar &amp; Kelola Pesanan"/>
+                            <Label styleClass="menu-desc" minHeight="-Infinity" text="Lihat dan ubah status pesanan laundry" wrapText="true"/>
+                            <HBox alignment="BOTTOM_RIGHT" VBox.vgrow="ALWAYS"><ImageView fitWidth="35" fitHeight="35"><Image url="@../images/arrow-circle.png"/></ImageView></HBox>
+                        </VBox>
+                        <VBox styleClass="card, card-clickable, menu-card" HBox.hgrow="ALWAYS" onMouseClicked="#bukaPembayaran">
+                            <ImageView fitWidth="65" fitHeight="65"><Image url="@../images/stat-payment.png"/></ImageView>
+                            <Label styleClass="menu-title" wrapText="true" text="Pembayaran"/>
+                            <Label styleClass="menu-desc" minHeight="-Infinity" text="Proses pembayaran pesanan laundry" wrapText="true"/>
+                            <HBox alignment="BOTTOM_RIGHT" VBox.vgrow="ALWAYS"><ImageView fitWidth="35" fitHeight="35"><Image url="@../images/arrow-circle.png"/></ImageView></HBox>
+                        </VBox>
+                    </HBox>
+
+                    <!-- tabel pesanan terbaru -->
+                    <TableView fx:id="pesananTable" styleClass="data-table" fixedCellSize="40" prefHeight="222" minHeight="222">
+                        <VBox.margin><Insets top="14"/></VBox.margin>
+                        <columns>
+                            <TableColumn fx:id="idCol" text="Id Pesanan"/>
+                            <TableColumn fx:id="namaCol" text="Nama Pelanggan"/>
+                            <TableColumn fx:id="tanggalCol" text="Tanggal"/>
+                            <TableColumn fx:id="totalCol" text="Total Biaya"/>
+                            <TableColumn fx:id="statusCol" text="Status"/>
+                            <TableColumn fx:id="aksiCol" text=""/>
+                        </columns>
+                    </TableView>
+                    <HBox alignment="CENTER_RIGHT">
+                        <VBox.margin><Insets top="8"/></VBox.margin>
+                        <Button styleClass="btn-primary, tiny" text="Lihat Selengkapnya" onAction="#bukaDaftarPesanan"/>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+        </center>
+    </BorderPane>
+    <fx:include fx:id="sidebar" source="sidebar.fxml" StackPane.alignment="CENTER_LEFT"/>
+</StackPane>

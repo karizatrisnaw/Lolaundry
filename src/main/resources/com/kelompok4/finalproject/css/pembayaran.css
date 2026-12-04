@@ -1,0 +1,43 @@
+/* Pembayaran */
+.bayar-card {
+    -fx-background-color: rgba(124,71,137,0.4);
+    -fx-background-radius: 17px;
+    -fx-padding: 40 52 20 42;
+}
+.bayar-title { -fx-font-family: "Poppins"; -fx-font-weight: bold; -fx-font-size: 36px; -fx-text-fill: black; }
+.bayar-input {
+    -fx-background-color: #fff9f9;
+    -fx-border-color: black;
+    -fx-border-radius: 9px;
+    -fx-background-radius: 9px;
+    -fx-pref-height: 68px; -fx-min-height: 68px;
+    -fx-font-family: "Poppins Medium";
+    -fx-font-size: 16px;
+    -fx-text-fill: black;
+    -fx-padding: 0 14;
+}
+.bayar-combo { -fx-padding: 0 6; }
+.bayar-combo .list-cell { -fx-font-family: "Poppins SemiBold"; -fx-font-size: 16px; -fx-padding: 0 0 0 12; -fx-background-color: transparent; }
+.bayar-combo .arrow-button { -fx-background-color: transparent; -fx-padding: 0 14 0 0; }
+.bayar-combo .arrow { -fx-background-color: black; -fx-padding: 5 8; }
+.bayar-search {
+    -fx-background-color: #fff9f9;
+    -fx-border-color: #543e5c;
+    -fx-border-radius: 20px;
+    -fx-background-radius: 20px;
+    -fx-pref-height: 64px; -fx-min-height: 64px;
+    -fx-padding: 0 16;
+}
+.bayar-search-field { -fx-background-color: transparent; -fx-font-family: "Poppins Medium"; -fx-font-size: 16px; -fx-prompt-text-fill: rgba(0,0,0,0.42); }
+.btn-cari {
+    -fx-background-color: #7c4789;
+    -fx-border-color: #543e5c;
+    -fx-border-radius: 17px;
+    -fx-background-radius: 17px;
+    -fx-text-fill: #fff6f6;
+    -fx-font-family: "Poppins Medium"; -fx-font-size: 16px;
+    -fx-pref-width: 68px; -fx-pref-height: 40px;
+    -fx-cursor: hand;
+}
+.bayar-pesan { -fx-font-family: "Poppins SemiBold"; -fx-font-size: 15px; -fx-text-fill: #7c4789; -fx-padding: 4 0 0 8; }
+.bayar-pesan.error { -fx-text-fill: #c00f0c; }

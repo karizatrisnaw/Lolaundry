@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Dashboard Admin (Figma node 100:205) -->
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.kelompok4.finalproject.controller.DashboardAdminController"
+            styleClass="page" stylesheets="@../css/dashboard.css">
+    <BorderPane>
+        <center>
+        <VBox>
+            <fx:include fx:id="topBar" source="top-bar.fxml"/>
+            <ScrollPane fitToWidth="true" styleClass="page-scroll" VBox.vgrow="ALWAYS">
+                <VBox>
+                    <padding><Insets top="34" left="61" right="63" bottom="20"/></padding>
+
+                    <Label styleClass="greeting" text="Selamat datang, Admin!"/>
+                    <Label styleClass="greeting-sub" text="Kelola laundry anda dengan mudah dan cepat"/>
+
+                    <!-- 4 kartu ringkasan -->
+                    <HBox spacing="34">
+                        <VBox.margin><Insets top="22" left="5"/></VBox.margin>
+                        <VBox styleClass="card, big-card" HBox.hgrow="ALWAYS">
+                            <Label styleClass="big-title" text="Pesanan Hari Ini"/>
+                            <Label fx:id="pesananHariIniLabel" styleClass="big-value"/>
+                            <Label styleClass="big-desc" text="Pesanan masuk"/>
+                        </VBox>
+                        <VBox styleClass="card, big-card" HBox.hgrow="ALWAYS">
+                            <Label styleClass="big-title" text="Pendapatan Bulan ini"/>
+                            <Label fx:id="pendapatanLabel" styleClass="big-value"/>
+                            <Label styleClass="big-desc" text="Dari pesanan lunas"/>
+                        </VBox>
+                        <VBox styleClass="card, big-card" HBox.hgrow="ALWAYS">
+                            <Label styleClass="big-title" text="Total Pelanggan"/>
+                            <Label fx:id="totalPelangganLabel" styleClass="big-value"/>
+                            <Label styleClass="big-desc" text="Terdaftar"/>
+                        </VBox>
+                        <VBox styleClass="card, big-card" HBox.hgrow="ALWAYS">
+                            <Label styleClass="big-title" text="Pesanan Belum Selesai"/>
+                            <Label fx:id="belumSelesaiLabel" styleClass="big-value"/>
+                            <Label styleClass="big-desc" text="Status Diproses"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- 5 kartu menu -->
+                    <HBox spacing="31">
+                        <VBox.margin><Insets top="22" left="7"/></VBox.margin>
+                        <HBox styleClass="small-card, card-clickable" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" onMouseClicked="#bukaPaket">
+                            <ImageView fitWidth="36" fitHeight="36"><Image url="@../images/box-purple.png"/></ImageView>
+                            <VBox spacing="8"><Label styleClass="small-title" text="Kelola Paket"/><Label styleClass="small-desc" text="Lihat, tambah, dan ubah data paket" wrapText="true" maxWidth="155"/></VBox>
+                        </HBox>
+                        <HBox styleClass="small-card, card-clickable" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" onMouseClicked="#bukaPetugas">
+                            <ImageView fitWidth="36" fitHeight="36"><Image url="@../images/employee-purple.png"/></ImageView>
+                            <VBox spacing="8"><Label styleClass="small-title" text="Kelola Petugas"/><Label styleClass="small-desc" text="Lihat, tambah, dan ubah data petugas" wrapText="true" maxWidth="155"/></VBox>
+                        </HBox>
+                        <HBox styleClass="small-card, card-clickable" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" onMouseClicked="#bukaPelanggan">
+                            <ImageView fitWidth="36" fitHeight="36"><Image url="@../images/people-purple.png"/></ImageView>
+                            <VBox spacing="8"><Label styleClass="small-title" text="Kelola Pelanggan"/><Label styleClass="small-desc" text="Lihat, tambah, dan ubah data pelanggan" wrapText="true" maxWidth="155"/></VBox>
+                        </HBox>
+                        <HBox styleClass="small-card, card-clickable" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" onMouseClicked="#bukaPesanan">
+                            <ImageView fitWidth="36" fitHeight="36"><Image url="@../images/list-person-purple.png"/></ImageView>
+                            <VBox spacing="8"><Label styleClass="small-title" text="Daftar Pesanan"/><Label styleClass="small-desc" text="Lihat, tambah, dan ubah daftar pesanan" wrapText="true" maxWidth="155"/></VBox>
+                        </HBox>
+                        <HBox styleClass="small-card, card-clickable" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" onMouseClicked="#bukaLaporan">
+                            <ImageView fitWidth="36" fitHeight="36"><Image url="@../images/note-pencil-purple.png"/></ImageView>
+                            <VBox spacing="8"><Label styleClass="small-title" text="Laporan"/><Label styleClass="small-desc" text="Lihat rekapan bisnis anda" wrapText="true" maxWidth="155"/></VBox>
+                        </HBox>
+                    </HBox>
+
+                    <!-- pesanan baru hari ini -->
+                    <VBox styleClass="card, recent-card">
+                        <VBox.margin><Insets top="36" left="2" right="3"/></VBox.margin>
+                        <Label fx:id="judulPesananBaru" styleClass="recent-title"/>
+                        <TableView fx:id="pesananTable" styleClass="plain-table" fixedCellSize="38" prefHeight="225" minHeight="225">
+                            <VBox.margin><Insets top="10" left="6"/></VBox.margin>
+                            <placeholder><Label text="Belum ada pesanan hari ini"/></placeholder>
+                            <columns>
+                                <TableColumn fx:id="idCol" text="Id Pesanan"/>
+                                <TableColumn fx:id="tanggalCol" text="Tanggal"/>
+                                <TableColumn fx:id="namaCol" text="Nama Pelanggan"/>
+                                <TableColumn fx:id="totalCol" text="Total Bayar"/>
+                                <TableColumn fx:id="statusCol" text="Status"/>
+                                <TableColumn fx:id="bayarCol" text="Pembayaran"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+        </center>
+    </BorderPane>
+    <fx:include fx:id="sidebar" source="sidebar.fxml" StackPane.alignment="CENTER_LEFT"/>
+</StackPane>

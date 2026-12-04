@@ -1,0 +1,15 @@
+/* Ringkasan pesanan & struk */
+.ringkasan .popup-header { -fx-background-radius: 27 27 0 0; }
+.r-bold { -fx-font-family: "Poppins"; -fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: #373636; }
+.r-text { -fx-font-family: "Poppins Medium"; -fx-font-size: 13px; -fx-text-fill: #5e5e5e; }
+.r-summary { -fx-background-color: rgba(124,71,137,0.34); -fx-background-radius: 7px; }
+.r-summary-top { -fx-padding: 6 10; -fx-vgap: 2; }
+.r-summary-total { -fx-background-color: rgba(124,71,137,0.34); -fx-padding: 6 10; -fx-background-radius: 0 0 7 7; }
+
+.struk-paper { -fx-background-color: white; -fx-padding: 12 14 8 14; }
+.s-brand { -fx-font-family: "Poppins"; -fx-font-weight: bold; -fx-font-size: 32px; -fx-text-fill: #7c4789; }
+.s-line { -fx-background-color: #636363; -fx-min-height: 1; -fx-pref-height: 1; -fx-max-height: 1; -fx-pref-width: 397; }
+.s-title { -fx-font-family: "Poppins"; -fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #636363; }
+.s-id { -fx-font-family: "Poppins"; -fx-font-weight: bold; -fx-font-size: 48px; -fx-text-fill: #636363; -fx-padding: -8 0 -6 0; }
+.s-text { -fx-font-family: "Poppins SemiBold"; -fx-font-size: 12px; -fx-text-fill: #636363; }
+.s-muted { -fx-font-family: "Poppins Medium"; -fx-font-size: 12px; -fx-text-fill: #636363; }

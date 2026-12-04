@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Pop up "Form Paket" (diambil dari frame Kelola Paket 2, node 59:8) -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.kelompok4.finalproject.controller.PaketDialogController"
+      styleClass="form-paket" stylesheets="@../css/paket.css" prefWidth="735" spacing="2">
+    <Label fx:id="judulLabel" styleClass="form-title" text="Form Paket"/>
+    <HBox spacing="60">
+        <VBox spacing="2" prefWidth="367">
+            <Label styleClass="form-label" text="Nama paket"/>
+            <TextField fx:id="namaField" styleClass="form-input"/>
+            <Label styleClass="form-label" text="Harga per kg (Rp)"/>
+            <TextField fx:id="hargaField" styleClass="form-input"/>
+            <Label styleClass="form-label" text="Estimasi"/>
+            <TextField fx:id="estimasiField" styleClass="form-input" promptText="2 Hari atau 4 jam"/>
+            <Label styleClass="form-label" text="ID Paket"/>
+            <TextField fx:id="idField" styleClass="form-input" editable="false"/>
+        </VBox>
+        <VBox alignment="CENTER" spacing="16">
+            <HBox spacing="36">
+                <Button fx:id="simpanButton" styleClass="pill, pill-primary" text="Tambah" onAction="#handleSimpan" defaultButton="true"/>
+                <Button fx:id="hapusButton" styleClass="pill, pill-danger" text="Hapus" onAction="#handleHapus"/>
+            </HBox>
+            <HBox spacing="36">
+                <Button styleClass="pill" text="Bersihkan" onAction="#handleBersihkan"/>
+                <Button styleClass="pill" text="Kembali" onAction="#handleKembali" cancelButton="true"/>
+            </HBox>
+            <Label fx:id="errorLabel" styleClass="text-red" wrapText="true" maxWidth="250"/>
+        </VBox>
+    </HBox>
+</VBox>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Pop up struk "Cetak sebelum bayar" (Figma node 115:1939) -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.kelompok4.finalproject.controller.StrukController"
+      styleClass="popup, struk" stylesheets="@../css/struk.css" prefWidth="397">
+    <HBox styleClass="popup-header" alignment="CENTER" minHeight="31">
+        <Label text="Ringkasan Pesanan" style="-fx-font-size: 16px;"/>
+    </HBox>
+
+    <VBox fx:id="kertas" styleClass="struk-paper" alignment="TOP_CENTER">
+        <Label styleClass="s-brand" text="Lolaundry"/>
+        <Region styleClass="s-line"><VBox.margin><Insets top="8" bottom="10"/></VBox.margin></Region>
+        <Label styleClass="s-title" text="ID Pesanan"/>
+        <Label fx:id="idLabel" styleClass="s-id"/>
+        <Label styleClass="s-text" text="Tanggal Pemesanan"/>
+        <Label fx:id="tanggalLabel" styleClass="s-muted"/>
+
+        <GridPane fx:id="infoGrid" hgap="8" vgap="6" maxWidth="Infinity">
+            <VBox.margin><Insets top="14"/></VBox.margin>
+            <columnConstraints><ColumnConstraints prefWidth="105"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+        </GridPane>
+    </VBox>
+
+    <HBox spacing="8" alignment="CENTER_RIGHT">
+        <padding><Insets top="6" left="14" right="14" bottom="16"/></padding>
+        <Label fx:id="infoLabel" styleClass="s-muted" HBox.hgrow="ALWAYS" maxWidth="Infinity" wrapText="true"/>
+        <Button styleClass="btn-primary, tiny" text="Kembali" onAction="#handleKembali" prefWidth="71"/>
+        <Button styleClass="btn-primary, tiny" text="Cetak" onAction="#handleCetak" prefWidth="71"/>
+    </HBox>
+</VBox>

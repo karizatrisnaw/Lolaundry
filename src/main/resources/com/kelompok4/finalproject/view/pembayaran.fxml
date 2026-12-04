@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Pembayaran (Figma node 89:812) + "Drop Down Pembayaran" (111:2438) -->
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.kelompok4.finalproject.controller.PembayaranController"
+            styleClass="page" stylesheets="@../css/pembayaran.css">
+    <left>
+        <fx:include fx:id="sidebar" source="sidebar.fxml"/>
+    </left>
+    <center>
+        <VBox>
+            <Region styleClass="top-bar"/>
+            <ScrollPane fitToWidth="true" styleClass="page-scroll" VBox.vgrow="ALWAYS">
+                <VBox>
+                    <padding><Insets top="42" left="108" right="122" bottom="24"/></padding>
+
+                    <VBox styleClass="bayar-card">
+                        <HBox spacing="60" VBox.vgrow="ALWAYS">
+                            <!-- kolom kiri: data pesanan -->
+                            <VBox spacing="4" prefWidth="219" minWidth="219">
+                                <Label styleClass="bayar-title" text="Cari Pesanan" minWidth="-Infinity"/>
+                                <Label styleClass="field-label" text="Id Pesanan"><VBox.margin><Insets top="8"/></VBox.margin></Label>
+                                <TextField fx:id="idField" styleClass="bayar-input" editable="false"/>
+                                <Label styleClass="field-label" text="Nama Pelanggan"/>
+                                <TextField fx:id="namaField" styleClass="bayar-input" editable="false"/>
+                                <Label styleClass="field-label" text="Level Pelanggan"/>
+                                <TextField fx:id="levelField" styleClass="bayar-input" editable="false"/>
+                                <Label styleClass="field-label" text="Tanggal Pemesanan"/>
+                                <TextField fx:id="tanggalField" styleClass="bayar-input" editable="false"/>
+                                <Label styleClass="field-label" text="No. HP"/>
+                                <TextField fx:id="hpField" styleClass="bayar-input" editable="false"/>
+                            </VBox>
+
+                            <!-- kolom kanan -->
+                            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                <HBox spacing="8" alignment="CENTER_LEFT">
+                                    <HBox styleClass="bayar-search" alignment="CENTER_LEFT" spacing="12" HBox.hgrow="ALWAYS">
+                                        <ImageView fitWidth="26" fitHeight="26"><Image url="@../images/search.png"/></ImageView>
+                                        <TextField fx:id="cariField" styleClass="bayar-search-field" promptText="Masukkan Id Pesanan"
+                                                   HBox.hgrow="ALWAYS" onAction="#handleCari"/>
+                                    </HBox>
+                                    <Button styleClass="btn-cari" text="Cari" onAction="#handleCari"/>
+                                </HBox>
+                                <Label fx:id="pesanLabel" styleClass="bayar-pesan" managed="false" visible="false"/>
+
+                                <TableView fx:id="itemTable" styleClass="grid-table" prefHeight="139" minHeight="139" fixedCellSize="30">
+                                    <VBox.margin><Insets top="24" right="5"/></VBox.margin>
+                                    <placeholder><Label text=""/></placeholder>
+                                    <columns>
+                                        <TableColumn fx:id="noCol" text="No"/>
+                                        <TableColumn fx:id="paketCol" text="Paket"/>
+                                        <TableColumn fx:id="beratCol" text="Berat (Kg)"/>
+                                        <TableColumn fx:id="hargaCol" text="Harga"/>
+                                        <TableColumn fx:id="subtotalCol" text="Subtotal"/>
+                                    </columns>
+                                </TableView>
+
+                                <HBox spacing="58">
+                                    <VBox.margin><Insets top="14"/></VBox.margin>
+                                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                        <Label styleClass="field-label" text="Total"/>
+                                        <TextField fx:id="totalField" styleClass="bayar-input" editable="false"/>
+                                        <Label styleClass="field-label" text="Diskon"/>
+                                        <TextField fx:id="diskonField" styleClass="bayar-input" editable="false"/>
+                                        <Label styleClass="field-label" text="Total Bayar"/>
+                                        <TextField fx:id="totalBayarField" styleClass="bayar-input" editable="false"/>
+                                    </VBox>
+                                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                        <Label styleClass="field-label" text="Metode Pembayaran"/>
+                                        <ComboBox fx:id="metodeCombo" styleClass="drop-kategori" maxWidth="Infinity"/>
+                                        <Label styleClass="field-label" text="Uang Diterima"/>
+                                        <TextField fx:id="uangField" styleClass="bayar-input" promptText="0"/>
+                                        <Label styleClass="field-label" text="Kembalian"/>
+                                        <TextField fx:id="kembalianField" styleClass="bayar-input" editable="false"/>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+                        </HBox>
+
+                        <HBox>
+                            <VBox.margin><Insets top="16"/></VBox.margin>
+                            <Button styleClass="btn-primary" text="Batal" onAction="#handleBatal" prefWidth="110" prefHeight="45"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="bayarButton" styleClass="btn-primary" text="Bayar" onAction="#handleBayar" prefWidth="110" prefHeight="45"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

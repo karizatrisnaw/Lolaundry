@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Pop up konfirmasi: "Hapus Pelanggan" (145:892) dan "Yakin Ingin Logout?" (139:868) -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:id="box" fx:controller="com.kelompok4.finalproject.controller.ConfirmController"
+      styleClass="confirm" spacing="16" prefWidth="491">
+    <HBox fx:id="contentRow" spacing="12">
+        <StackPane fx:id="iconBox" styleClass="icon-box" minWidth="35" minHeight="35" maxHeight="35">
+            <ImageView fx:id="iconView" fitWidth="21" fitHeight="21" preserveRatio="true"/>
+        </StackPane>
+        <VBox fx:id="textBox" spacing="2" HBox.hgrow="ALWAYS">
+            <Label fx:id="titleLabel" styleClass="title"/>
+            <Label fx:id="messageLabel" styleClass="message" wrapText="true"/>
+        </VBox>
+    </HBox>
+    <HBox fx:id="buttonRow" spacing="20" alignment="CENTER_RIGHT">
+        <Button styleClass="btn-cancel" text="Batal" onAction="#handleBatal" cancelButton="true"/>
+        <Button fx:id="okButton" styleClass="btn-ok" onAction="#handleOk"/>
+    </HBox>
+</VBox>

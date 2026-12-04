@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Sidebar ungu (Figma "Sidebar Petugas" 65:254 dan "Sidebar" admin 131:616).
+     Isi menu dibuat di SidebarController sesuai role yang login. -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.kelompok4.finalproject.controller.SidebarController"
+      styleClass="sidebar">
+    <Label styleClass="brand" text="Lolaundry">
+        <VBox.margin><Insets top="9" left="39" bottom="51"/></VBox.margin>
+    </Label>
+
+    <VBox fx:id="menuBox" spacing="6"/>
+
+    <Region VBox.vgrow="ALWAYS"/>
+
+    <Button styleClass="logout-button" text="Logout" onAction="#handleLogout">
+        <graphic>
+            <ImageView fitWidth="41" fitHeight="41"><Image url="@../images/logout.png"/></ImageView>
+        </graphic>
+        <VBox.margin><Insets left="58" bottom="35"/></VBox.margin>
+    </Button>
+</VBox>

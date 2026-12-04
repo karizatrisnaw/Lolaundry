@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Pop up "Detail Pesanan" (86:784) + "Detail Pesanan (Petugas)" (99:1622) + "Drop Down Status" (99:1684) -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.kelompok4.finalproject.controller.DetailPesananController"
+      styleClass="popup" prefWidth="560">
+    <HBox styleClass="popup-header">
+        <Label text="Detail Pesanan"/>
+    </HBox>
+
+    <GridPane hgap="28" vgap="3">
+        <padding><Insets top="16" left="22" right="22" bottom="12"/></padding>
+        <columnConstraints>
+            <ColumnConstraints percentWidth="50"/>
+            <ColumnConstraints percentWidth="50"/>
+        </columnConstraints>
+
+        <Label styleClass="field-label" text="Id Pesanan" GridPane.rowIndex="0"/>
+        <Label fx:id="idLabel" styleClass="popup-input, detail-value" maxWidth="Infinity" GridPane.rowIndex="1"/>
+        <Label styleClass="field-label" text="Tanggal Pemesanan" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label fx:id="tanggalLabel" styleClass="popup-input, detail-value" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label styleClass="field-label" text="Nama Pelanggan" GridPane.rowIndex="2"/>
+        <Label fx:id="pelangganLabel" styleClass="popup-input, detail-value" maxWidth="Infinity" GridPane.rowIndex="3"/>
+        <Label styleClass="field-label" text="No. HP Pelanggan" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label fx:id="hpLabel" styleClass="popup-input, detail-value" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label styleClass="field-label" text="Level Pelanggan" GridPane.rowIndex="4"/>
+        <Label fx:id="levelLabel" styleClass="popup-input, detail-value" maxWidth="Infinity" GridPane.rowIndex="5"/>
+        <Label styleClass="field-label" text="Status" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        <Label fx:id="statusLabel" styleClass="popup-input, detail-value" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label styleClass="field-label" text="Status Pembayaran" GridPane.rowIndex="6"/>
+        <Label fx:id="bayarLabel" styleClass="popup-input, detail-value" maxWidth="Infinity" GridPane.rowIndex="7"/>
+        <Label styleClass="field-label" text="Petugas" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+        <Label fx:id="petugasLabel" styleClass="popup-input, detail-value" maxWidth="Infinity" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Region styleClass="separator-line"/>
+
+    <TableView fx:id="itemTable" styleClass="grid-table" prefHeight="112" fixedCellSize="30">
+        <VBox.margin><Insets top="10" left="12" right="12" bottom="10"/></VBox.margin>
+        <columns>
+            <TableColumn fx:id="noCol" text="No"/>
+            <TableColumn fx:id="paketCol" text="Paket"/>
+            <TableColumn fx:id="beratCol" text="Berat (Kg)"/>
+            <TableColumn fx:id="hargaCol" text="Harga"/>
+            <TableColumn fx:id="subtotalCol" text="Subtotal"/>
+        </columns>
+    </TableView>
+
+    <VBox spacing="3">
+        <padding><Insets top="10" left="12" right="12"/></padding>
+        <Label styleClass="field-label" text="Catatan"/>
+        <Label fx:id="catatanLabel" styleClass="popup-input, detail-value" maxWidth="Infinity" wrapText="true"/>
+    </VBox>
+
+    <Region styleClass="separator-line"/>
+
+    <HBox spacing="12">
+        <padding><Insets top="12" left="12" right="12"/></padding>
+        <VBox spacing="3" HBox.hgrow="ALWAYS"><Label styleClass="field-label" text="Total"/><Label fx:id="totalLabel" styleClass="popup-value" maxWidth="Infinity"/></VBox>
+        <VBox spacing="3" HBox.hgrow="ALWAYS"><Label fx:id="diskonTitle" styleClass="field-label" text="Diskon"/><Label fx:id="diskonLabel" styleClass="popup-value" maxWidth="Infinity"/></VBox>
+        <VBox spacing="3" HBox.hgrow="ALWAYS"><Label styleClass="field-label" text="Total Bayar"/><Label fx:id="totalBayarLabel" styleClass="popup-value" maxWidth="Infinity"/></VBox>
+    </HBox>
+
+    <HBox spacing="16" alignment="CENTER_LEFT">
+        <padding><Insets top="20" left="12" right="12" bottom="16"/></padding>
+        <ComboBox fx:id="statusCombo" styleClass="drop-kategori" promptText="Pilih Kategori" prefWidth="300" minWidth="280"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="simpanButton" styleClass="btn-primary, small" text="Simpan" onAction="#handleSimpan" prefWidth="94"/>
+        <Button styleClass="btn-primary, small" text="Kembali" onAction="#handleKembali" prefWidth="94"/>
+    </HBox>
+</VBox>
