@@ -1,0 +1,70 @@
+@import url("fonts.css");
+
+/* Layar login */
+.welcome-title {
+    -fx-font-family: "Poppins"; -fx-font-weight: bold;
+    -fx-font-size: 70px;
+    -fx-text-fill: #a980e4;
+    -fx-line-spacing: 0;
+}
+.welcome-subtitle {
+    -fx-font-family: "Poppins SemiBold";
+    -fx-font-size: 25px;
+    -fx-text-fill: #6b6b6b;
+}
+.shape-back  { -fx-background-color: #be8cca; -fx-background-radius: 200px; }
+.shape-front { -fx-background-color: #7c4789; -fx-background-radius: 200px; }
+.login-title {
+    -fx-font-family: "Poppins ExtraBold";
+    -fx-font-size: 35px;
+    -fx-text-fill: #d9d9d9;
+}
+.login-label {
+    -fx-font-family: "Poppins"; -fx-font-weight: bold;
+    -fx-font-size: 20px;
+    -fx-text-fill: white;
+}
+.login-input {
+    -fx-background-color: #d9d9d9;
+    -fx-background-radius: 12px;
+    -fx-pref-height: 80px;
+    -fx-font-family: "Poppins Medium";
+    -fx-font-size: 22px;
+    -fx-padding: 0 20;
+    -fx-prompt-text-fill: #9b9b9b;
+}
+.login-input:focused { -fx-border-color: #a980e4; -fx-border-width: 3; -fx-border-radius: 12px; }
+.login-button {
+    -fx-background-color: #a980e4;
+    -fx-background-radius: 4px;
+    -fx-text-fill: white;
+    -fx-font-family: "Poppins"; -fx-font-weight: bold;
+    -fx-font-size: 20px;
+    -fx-pref-width: 154px;
+    -fx-pref-height: 48px;
+    -fx-cursor: hand;
+}
+.login-button:hover { -fx-background-color: #9a6fd8; }
+.login-error {
+    -fx-text-fill: #ffd2d2;
+    -fx-font-family: "Poppins SemiBold";
+    -fx-font-size: 16px;
+    -fx-padding: 12 0 0 0;
+}
+
+.login-input.password-input { -fx-padding: 0 56 0 20; }
+.eye-toggle {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.eye-toggle:hover, .eye-toggle:pressed, .eye-toggle:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}

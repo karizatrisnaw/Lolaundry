@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Pop up "Tambah Pelanggan" (134:793) dan "Edit Informasi Pelanggan" (135:838) -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.kelompok4.finalproject.controller.PelangganDialogController"
+      styleClass="popup" prefWidth="494">
+    <HBox styleClass="popup-header">
+        <Label fx:id="judulLabel" text="Tambah Pelanggan"/>
+    </HBox>
+
+    <GridPane hgap="30" vgap="4">
+        <padding><Insets top="24" left="22" right="22" bottom="10"/></padding>
+        <columnConstraints>
+            <ColumnConstraints percentWidth="50"/>
+            <ColumnConstraints percentWidth="50"/>
+        </columnConstraints>
+
+        <Label styleClass="field-label" text="Id Pelanggan" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="idField" styleClass="popup-input" editable="false" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+
+        <Label styleClass="field-label" text="No. HP Pelanggan" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <TextField fx:id="hpField" styleClass="popup-input" promptText="08xxxxxxxxxx" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label styleClass="field-label" text="Nama Pelanggan" GridPane.rowIndex="2" GridPane.columnIndex="0">
+            <GridPane.margin><Insets top="10"/></GridPane.margin>
+        </Label>
+        <TextField fx:id="namaField" styleClass="popup-input" promptText="Nama lengkap" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+
+        <Label styleClass="field-label" text="Level Pelanggan" GridPane.rowIndex="2" GridPane.columnIndex="1">
+            <GridPane.margin><Insets top="10"/></GridPane.margin>
+        </Label>
+        <TextField fx:id="levelField" styleClass="popup-input" editable="false" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Label fx:id="errorLabel" styleClass="text-red" managed="false" visible="false">
+        <VBox.margin><Insets left="22"/></VBox.margin>
+    </Label>
+
+    <HBox>
+        <padding><Insets top="10" left="22" right="22" bottom="22"/></padding>
+        <Button fx:id="kembaliButton" styleClass="btn-primary, small" text="Kembali" onAction="#handleKembali" prefWidth="94"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="simpanButton" styleClass="btn-primary, small" text="Tambah" onAction="#handleSimpan" prefWidth="94" defaultButton="true"/>
+    </HBox>
+</VBox>

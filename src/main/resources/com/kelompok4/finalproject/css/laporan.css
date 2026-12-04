@@ -1,0 +1,47 @@
+/* Laporan */
+.lap-card {
+    -fx-background-color: rgba(217,217,217,0.7);
+    -fx-background-radius: 17px;
+    -fx-padding: 22 16 20 22;
+}
+.lap-label { -fx-font-family: "Poppins Medium"; -fx-font-size: 16px; -fx-text-fill: black; -fx-padding: 0 0 0 8; }
+.lap-date {
+    -fx-background-color: #fff6f6;
+    -fx-border-color: #543e5c;
+    -fx-border-radius: 20px;
+    -fx-background-radius: 20px;
+    -fx-pref-height: 48px;
+}
+.lap-date .text-field { -fx-background-color: transparent; -fx-font-family: "Poppins Light"; -fx-font-size: 22px; -fx-padding: 0 0 0 18; }
+.lap-date .arrow-button { -fx-background-color: transparent; -fx-padding: 0 16 0 4; }
+.lap-date .arrow { -fx-background-color: #7c4789; }
+.lap-btn-primary {
+    -fx-background-color: #7c4789;
+    -fx-border-color: #543e5c;
+    -fx-border-radius: 20px;
+    -fx-background-radius: 20px;
+    -fx-pref-height: 48px; -fx-pref-width: 121px;
+    -fx-text-fill: #fff6f6;
+    -fx-font-family: "Poppins Medium"; -fx-font-size: 20px;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+.lap-btn {
+    -fx-background-color: #fff6f6;
+    -fx-border-color: #543e5c;
+    -fx-border-radius: 20px;
+    -fx-background-radius: 20px;
+    -fx-pref-height: 48px; -fx-pref-width: 225px;
+    -fx-text-fill: black;
+    -fx-font-family: "Poppins Light"; -fx-font-size: 22px;
+    -fx-cursor: hand;
+}
+.lap-stat { -fx-min-height: 141px; -fx-pref-width: 328px; -fx-spacing: 6; -fx-padding: 24 10 16 2; }
+.lap-value { -fx-font-family: "Poppins"; -fx-font-weight: bold; -fx-font-size: 40px; -fx-text-fill: #433a45; -fx-padding: 0 0 0 20; }
+.lap-rekap { -fx-padding: 20 0 16 0; -fx-min-height: 300px; }
+.lap-rekap-title { -fx-font-family: "Poppins Medium"; -fx-font-size: 18px; -fx-text-fill: black; -fx-padding: 0 0 20 12; }
+.lap-head { -fx-font-family: "Poppins Medium"; -fx-font-size: 16px; -fx-text-fill: black; -fx-padding: 8 12; }
+.lap-cell { -fx-font-family: "Poppins Light"; -fx-font-size: 20px; -fx-text-fill: black; -fx-padding: 10 12; }
+.lap-row-line { -fx-border-color: transparent transparent rgba(0,0,0,0.25) transparent; -fx-border-width: 0 0 2 0; }
+.lap-total { -fx-background-color: rgba(196,175,240,0.4); }
+.lap-total-label { -fx-font-family: "Poppins Medium"; -fx-font-size: 16px; -fx-text-fill: black; -fx-padding: 12 12; }

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Header lilac di dashboard: menu, nama aplikasi, tanggal, notifikasi, profil -->
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.kelompok4.finalproject.controller.TopBarController"
+      styleClass="top-bar" alignment="CENTER_LEFT">
+    <padding><Insets left="37" right="66"/></padding>
+
+    <Button fx:id="menuButton" styleClass="icon-button" onAction="#handleMenu">
+        <graphic><ImageView fitWidth="47" fitHeight="47"><Image url="@../images/menu.png"/></ImageView></graphic>
+    </Button>
+
+    <VBox alignment="CENTER_LEFT">
+        <HBox.margin><Insets left="22" top="14"/></HBox.margin>
+        <Label styleClass="brand" text="Lolaundry"/>
+        <Label fx:id="dateLabel" styleClass="date">
+            <VBox.margin><Insets left="4" top="-6"/></VBox.margin>
+        </Label>
+    </VBox>
+
+    <Region HBox.hgrow="ALWAYS"/>
+
+    <ImageView fitWidth="43" fitHeight="43"><Image url="@../images/bell.png"/></ImageView>
+    <ImageView fitWidth="46" fitHeight="46">
+        <HBox.margin><Insets left="52"/></HBox.margin>
+        <Image url="@../images/profile.png"/>
+    </ImageView>
+    <Label fx:id="userLabel" styleClass="user" minWidth="96">
+        <HBox.margin><Insets left="20" bottom="6"/></HBox.margin>
+    </Label>
+</HBox>

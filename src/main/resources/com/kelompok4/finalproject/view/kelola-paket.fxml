@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Kelola Paket (Figma node 145:1411) -->
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.kelompok4.finalproject.controller.KelolaPaketController"
+            styleClass="page" stylesheets="@../css/paket.css">
+    <left>
+        <fx:include fx:id="sidebar" source="sidebar.fxml"/>
+    </left>
+    <center>
+        <VBox>
+            <Region styleClass="top-bar"/>
+            <ScrollPane fitToWidth="true" styleClass="page-scroll" VBox.vgrow="ALWAYS">
+                <VBox>
+                    <padding><Insets top="46" left="80" right="70" bottom="24"/></padding>
+
+                    <HBox spacing="28">
+                        <!-- kotak filter -->
+                        <HBox styleClass="filter-box" spacing="14" alignment="BOTTOM_LEFT" HBox.hgrow="ALWAYS">
+                            <VBox spacing="1">
+                                <Label styleClass="filter-label" text="Estimasi (Hari)"/>
+                                <ComboBox fx:id="estimasiCombo" styleClass="input, filter-input" prefWidth="108" minWidth="108"/>
+                            </VBox>
+                            <VBox spacing="1">
+                                <Label styleClass="filter-label" text="Rentang Harga"/>
+                                <HBox spacing="13">
+                                    <TextField fx:id="hargaMinField" styleClass="input, filter-input" promptText="min" prefWidth="72"/>
+                                    <TextField fx:id="hargaMaxField" styleClass="input, filter-input" promptText="maks" prefWidth="72"/>
+                                </HBox>
+                            </VBox>
+                            <VBox spacing="1" HBox.hgrow="ALWAYS">
+                                <Label styleClass="filter-label" text="Cari Paket"/>
+                                <HBox styleClass="search-pill" alignment="CENTER_LEFT" spacing="6">
+                                    <ImageView fitWidth="17" fitHeight="17"><Image url="@../images/search.png"/></ImageView>
+                                    <TextField fx:id="cariField" styleClass="search-field" HBox.hgrow="ALWAYS" onAction="#handleCari"/>
+                                </HBox>
+                            </VBox>
+                            <Button styleClass="btn-primary, tiny" text="Cari" onAction="#handleCari" prefWidth="53" minWidth="53">
+                                <HBox.margin><Insets bottom="3" left="4"/></HBox.margin>
+                            </Button>
+                            <Button styleClass="btn-light" text="Reset" onAction="#handleReset" prefWidth="64" minWidth="64">
+                                <HBox.margin><Insets bottom="3"/></HBox.margin>
+                            </Button>
+                        </HBox>
+
+                        <!-- tombol tambah paket -->
+                        <Button styleClass="tambah-paket" text="Tambah Paket" onAction="#handleTambah">
+                            <graphic>
+                                <StackPane>
+                                    <ImageView fitWidth="32" fitHeight="32"><Image url="@../images/laundry.png"/></ImageView>
+                                    <ImageView fitWidth="10" fitHeight="10" StackPane.alignment="TOP_LEFT" translateX="-6" translateY="-4"><Image url="@../images/plus.png"/></ImageView>
+                                </StackPane>
+                            </graphic>
+                        </Button>
+                    </HBox>
+
+                    <TableView fx:id="paketTable" styleClass="data-table" fixedCellSize="36.6" prefHeight="424" minHeight="424">
+                        <VBox.margin><Insets top="40"/></VBox.margin>
+                        <placeholder><Label text="Paket tidak ditemukan"/></placeholder>
+                        <columns>
+                            <TableColumn fx:id="idCol" text="Id Paket"/>
+                            <TableColumn fx:id="namaCol" text="Nama Paket"/>
+                            <TableColumn fx:id="hargaCol" text="Harga Paket"/>
+                            <TableColumn fx:id="estimasiCol" text="Estimasi Pengerjaan"/>
+                            <TableColumn fx:id="aksiCol" text="Aksi"/>
+                        </columns>
+                    </TableView>
+
+                    <HBox fx:id="pagerBox" alignment="CENTER_RIGHT">
+                        <VBox.margin><Insets top="18"/></VBox.margin>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

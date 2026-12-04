@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Kelola Petugas (Figma node 98:180) -->
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.kelompok4.finalproject.controller.KelolaPetugasController"
+            styleClass="page">
+    <left>
+        <fx:include fx:id="sidebar" source="sidebar.fxml"/>
+    </left>
+    <center>
+        <VBox>
+            <Region styleClass="top-bar"/>
+            <ScrollPane fitToWidth="true" styleClass="page-scroll" VBox.vgrow="ALWAYS">
+                <VBox>
+                    <padding><Insets top="149" left="72" right="40" bottom="24"/></padding>
+
+                    <TableView fx:id="petugasTable" styleClass="data-table" fixedCellSize="40" prefHeight="422" minHeight="422">
+                        <placeholder><Label text="Belum ada petugas"/></placeholder>
+                        <columns>
+                            <TableColumn fx:id="idCol" text="Id Petugas"/>
+                            <TableColumn fx:id="namaCol" text="Nama Petugas"/>
+                            <TableColumn fx:id="usernameCol" text="Username"/>
+                            <TableColumn fx:id="hpCol" text="No. HP Petugas"/>
+                            <TableColumn fx:id="emailCol" text="Email"/>
+                            <TableColumn fx:id="passwordCol" text="Password"/>
+                        </columns>
+                    </TableView>
+
+                    <HBox fx:id="pagerBox" alignment="CENTER_RIGHT">
+                        <VBox.margin><Insets top="18"/></VBox.margin>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

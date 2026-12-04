@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Pop up "Ringkasan Pesanan" setelah pesanan disimpan (Figma node 103:1681) -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.kelompok4.finalproject.controller.RingkasanController"
+      styleClass="popup, ringkasan" stylesheets="@../css/struk.css" prefWidth="529">
+    <HBox styleClass="popup-header">
+        <Label text="Ringkasan Pesanan" style="-fx-font-size: 16px;"/>
+    </HBox>
+
+    <VBox spacing="4">
+        <padding><Insets top="18" left="36" right="36" bottom="18"/></padding>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <ImageView fitWidth="31" fitHeight="32"><Image url="@../images/user-circle.png"/></ImageView>
+            <VBox HBox.hgrow="ALWAYS">
+                <Label fx:id="namaLabel" styleClass="r-bold"/>
+                <Label fx:id="idHpLabel" styleClass="r-text"/>
+            </VBox>
+            <VBox alignment="CENTER_RIGHT">
+                <Label fx:id="levelLabel" styleClass="r-bold"/>
+                <Label fx:id="tanggalLabel" styleClass="r-text"/>
+            </VBox>
+        </HBox>
+
+        <Label styleClass="r-bold" text="Paket Laundry">
+            <VBox.margin><Insets top="16"/></VBox.margin>
+        </Label>
+        <VBox fx:id="itemBox" spacing="2"/>
+
+        <Region styleClass="separator-line">
+            <VBox.margin><Insets top="6"/></VBox.margin>
+        </Region>
+        <VBox styleClass="r-summary">
+            <GridPane styleClass="r-summary-top">
+                <columnConstraints><ColumnConstraints hgrow="ALWAYS"/><ColumnConstraints/></columnConstraints>
+                <Label styleClass="r-text" text="Subtotal"/>
+                <Label fx:id="subtotalLabel" styleClass="r-text" GridPane.columnIndex="1"/>
+                <Label fx:id="diskonTitle" styleClass="r-text" GridPane.rowIndex="1"/>
+                <Label fx:id="diskonLabel" styleClass="r-text, text-red" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+            <GridPane styleClass="r-summary-total">
+                <columnConstraints><ColumnConstraints hgrow="ALWAYS"/><ColumnConstraints/></columnConstraints>
+                <Label styleClass="r-bold" text="Total"/>
+                <Label fx:id="totalLabel" styleClass="r-bold" GridPane.columnIndex="1"/>
+            </GridPane>
+        </VBox>
+
+        <Label fx:id="catatanJudul" styleClass="r-bold" text="Catatan">
+            <VBox.margin><Insets top="14"/></VBox.margin>
+        </Label>
+        <Label fx:id="catatanLabel" styleClass="r-text" wrapText="true" maxWidth="Infinity"/>
+
+        <Label styleClass="r-bold" text="Metode Pembayaran">
+            <VBox.margin><Insets top="14"/></VBox.margin>
+        </Label>
+        <Label fx:id="metodeLabel" styleClass="popup-value" maxWidth="Infinity"/>
+    </VBox>
+
+    <HBox>
+        <padding><Insets top="24" left="14" right="14" bottom="14"/></padding>
+        <Button styleClass="btn-primary, tiny" text="Kembali" onAction="#handleKembali" prefWidth="77"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button styleClass="btn-primary, tiny" text="Cetak" onAction="#handleCetak" prefWidth="77"/>
+    </HBox>
+</VBox>

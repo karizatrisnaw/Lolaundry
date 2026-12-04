@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Kelola Pelanggan (Figma node 42:40) -->
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.kelompok4.finalproject.controller.KelolaPelangganController"
+            styleClass="page">
+    <left>
+        <fx:include fx:id="sidebar" source="sidebar.fxml"/>
+    </left>
+    <center>
+        <VBox>
+            <Region styleClass="top-bar"/>
+            <ScrollPane fitToWidth="true" styleClass="page-scroll" VBox.vgrow="ALWAYS">
+                <VBox>
+                    <padding><Insets top="40" left="72" right="69" bottom="24"/></padding>
+
+                    <!-- tambahan kecil: pencarian & tombol tambah (pop up "Tambah Pelanggan" ada di desain) -->
+                    <HBox spacing="12" alignment="CENTER_RIGHT" minHeight="69">
+                        <TextField fx:id="cariField" styleClass="input" promptText="Cari nama / ID pelanggan..." prefWidth="320" prefHeight="40"/>
+                        <Button styleClass="btn-primary" text="+ Tambah Pelanggan" onAction="#handleTambah" prefHeight="40"/>
+                    </HBox>
+
+                    <TableView fx:id="pelangganTable" styleClass="data-table" fixedCellSize="40" prefHeight="422" minHeight="422">
+                        <VBox.margin><Insets top="40"/></VBox.margin>
+                        <placeholder><Label text="Pelanggan tidak ditemukan"/></placeholder>
+                        <columns>
+                            <TableColumn fx:id="idCol" text="Id Pelanggan"/>
+                            <TableColumn fx:id="namaCol" text="Nama Pelanggan"/>
+                            <TableColumn fx:id="hpCol" text="No.HP Pelanggan"/>
+                            <TableColumn fx:id="totalCol" text="Total Transaksi"/>
+                            <TableColumn fx:id="levelCol" text="Level"/>
+                            <TableColumn fx:id="aksiCol" text="Aksi"/>
+                        </columns>
+                    </TableView>
+
+                    <HBox fx:id="pagerBox" alignment="CENTER_RIGHT">
+                        <VBox.margin><Insets top="18"/></VBox.margin>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>
