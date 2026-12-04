@@ -1,43 +1,83 @@
 package com.kelompok4.finalproject.dao;
 
-import java.util.List;
-
+import com.kelompok4.finalproject.util.Koneksi;
 import com.kelompok4.finalproject.model.Paket;
 
-/**
- * Akses tabel paket.
- * Kerangka kosong — isi method-nya isi sendiri; koneksi lewat com.kelompok4.finalproject.util.Koneksi.
- * Jangan panggil class ini dari controller sebelum method-nya diisi.
- */
-public class PaketDAO {
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
-    /** SELECT * FROM paket. */
-    public List<Paket> getAll() {
-        // TODO: PreparedStatement, ResultSet, mapping ke new Paket(...)
-        throw new UnsupportedOperationException("TODO: isi PaketDAO.getAll() — pakai com.kelompok4.finalproject.util.Koneksi (file util/Koneksi.java milikmu)");
+public class PaketDAO{
+    private Paket fromResultSet (ResultSet rs) throws SQLException{
+        return new Paket(
+            rs.getString("Id_Paket"),
+            rs.getString("Nama_Paket"),
+            rs.getLong("Harga_Paket"),
+            rs.getInt("Estimasi_Pengerjaan")
+        );
     }
 
-    /** SELECT * FROM paket WHERE Id_Paket = ? */
-    public Paket findById(String idPaket) {
-        // TODO
-        throw new UnsupportedOperationException("TODO: isi PaketDAO.findById()");
+    public List<Paket> getAll() throws SQLException{
+        List<Paket> hasil = new ArrayList<>();
+        String sql = "SELECT * FROM Paket ORDER BY Id_Paket";
+        try (Connection conn = Koneksi.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery()){
+                while (rs.next()) {
+                    hasil.add(fromResultSet(rs));
+                }
+            }
+            return hasil;
     }
 
-    /** INSERT INTO paket (Id_Paket, Nama_Paket, Harga_Paket, Estimasi_Pengerjaan) VALUES (?,?,?,?) */
-    public void insert(Paket paket) {
-        // TODO: JANGAN gabung nilai ke SQL string; pakai PreparedStatement dan setString/setLong/setInt
-        throw new UnsupportedOperationException("TODO: isi PaketDAO.insert()");
+    public Paket getById(String id) throws SQLException{
+        String sql = "SELECT * FROM Paket WHERE Id_Paket = ?";
+        try (Connection conn = Koneksi.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setString(1, id);
+                try (ResultSet rs = ps.executeQuery()){
+                    if (rs.next()){
+                        return fromResultSet(rs);
+                    } else {
+                        return null;
+                    }
+                }
+            }
     }
 
-    /** UPDATE paket SET Nama_Paket=?, Harga_Paket=?, Estimasi_Pengerjaan=? WHERE Id_Paket=? */
-    public void update(Paket paket) {
-        // TODO
-        throw new UnsupportedOperationException("TODO: isi PaketDAO.update()");
+    public void insert(Paket paket) throws SQLException{
+        String sql = "INSERT INTO paket (Id_Paket, Nama_Paket, Harga_Paket, Estimasi_Pengerjaan) VALUES (?, ?, ?, ?)";
+        try (Connection conn = Koneksi.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)){
+                ps.setString(1, paket.getIdPaket());
+                ps.setString(2, paket.getNamaPaket());
+                ps.setLong(3, paket.getHargaPaket());
+                ps.setInt(4, paket.getEstimasiPengerjaan());
+                ps.executeUpdate();
+            }
     }
 
-    /** DELETE FROM paket WHERE Id_Paket=? */
-    public void delete(String idPaket) {
-        // TODO
-        throw new UnsupportedOperationException("TODO: isi PaketDAO.delete()");
+    public void update(Paket paket) throws SQLException{
+        String sql = "UPDATE Paket SET Nama_Paket = ?, Harga_Paket = ?, Estimasi_Pengerjaan = ?" + "WHERE Id_Paket = ?";
+        try (Connection conn = Koneksi.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)){
+                ps.setString(1, paket.getNamaPaket());
+                ps.setLong(2, paket.getHargaPaket());
+                ps.setInt(3, paket.getEstimasiPengerjaan());
+                ps.setString(4, paket.getIdPaket());
+                ps.executeUpdate();
+            }
+    }
+
+    public void delete(Paket paket) throws SQLException{
+        String sql = "DELETE FROM Paket WHERE Id_Paket = ?";
+        try (Connection conn = Koneksi.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)){
+                ps.setString(1, paket.getIdPaket());
+                ps.executeUpdate();
+            }
     }
 }
