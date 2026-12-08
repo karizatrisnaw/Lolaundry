@@ -29,7 +29,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Laporan pesanan & pendapatan dalam rentang tanggal, plus laporan JOIN (paket, petugas, level, transaksi). */
 public class LaporanController {
 
     @FXML private VBox sidebar;
@@ -46,7 +45,7 @@ public class LaporanController {
 
     private final LaporanService laporanService = new LaporanService();
 
-    /** Kartu ringkasan (jumlah, pendapatan, rata-rata) untuk periode yang dipilih. */
+
     private LaporanService.Laporan laporan;
 
     /** Isi CSV terakhir: baris pertama = header, sisanya data (sudah termasuk baris Total kalau ada). */
