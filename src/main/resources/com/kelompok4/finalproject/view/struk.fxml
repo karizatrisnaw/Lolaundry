@@ -29,7 +29,7 @@
     <HBox spacing="8" alignment="CENTER_RIGHT">
         <padding><Insets top="6" left="14" right="14" bottom="16"/></padding>
         <Label fx:id="infoLabel" styleClass="s-muted" HBox.hgrow="ALWAYS" maxWidth="Infinity" wrapText="true"/>
-        <Button styleClass="btn-primary, tiny" text="Kembali" onAction="#handleKembali" prefWidth="71"/>
-        <Button styleClass="btn-primary, tiny" text="Cetak" onAction="#handleCetak" prefWidth="71"/>
+        <Button styleClass="btn-primary, tiny" text="Kembali" onAction="#handleKembali" prefWidth="86" minWidth="-Infinity"/>
+        <Button styleClass="btn-primary, tiny" text="Cetak" onAction="#handleCetak" prefWidth="78" minWidth="-Infinity"/>
     </HBox>
 </VBox>

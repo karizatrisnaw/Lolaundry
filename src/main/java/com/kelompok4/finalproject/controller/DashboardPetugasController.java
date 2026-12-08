@@ -1,10 +1,10 @@
 package com.kelompok4.finalproject.controller;
 
-import com.kelompok4.finalproject.data.DataStore;
 import com.kelompok4.finalproject.model.Pesanan;
-import com.kelompok4.finalproject.model.StatusPesanan;
+import com.kelompok4.finalproject.service.DashboardService;
 import com.kelompok4.finalproject.util.Format;
 import com.kelompok4.finalproject.util.Navigator;
+import com.kelompok4.finalproject.util.Pesan;
 import com.kelompok4.finalproject.util.TableHelper;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -12,7 +12,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.VBox;
 
-import java.util.List;
+import java.sql.SQLException;
 
 public class DashboardPetugasController {
 
@@ -33,33 +33,36 @@ public class DashboardPetugasController {
     @FXML private TableColumn<Pesanan, String> statusCol;
     @FXML private TableColumn<Pesanan, String> aksiCol;
 
-    private final DataStore data = DataStore.getInstance();
+    private final DashboardService dashboardService = new DashboardService();
 
     @FXML
     private void initialize() {
         sidebarController.setActive("dashboard-petugas");
         DashboardSupport.pasangToggleSidebar(sidebar, topBarController);
 
-        List<Pesanan> semua = data.getPesananList();
-        diprosesLabel.setText(String.valueOf(hitung(semua, StatusPesanan.SEDANG_DIPROSES)));
-        siapLabel.setText(String.valueOf(hitung(semua, StatusPesanan.SIAP_DIAMBIL)));
-        selesaiLabel.setText(String.valueOf(hitung(semua, StatusPesanan.SELESAI)));
-        belumBayarLabel.setText(String.valueOf(semua.stream().filter(p -> !p.isLunas()).count()));
-
         TableHelper.teks(idCol, Pesanan::getId);
         TableHelper.teks(namaCol, p -> p.getPelanggan().getNama());
         TableHelper.teks(tanggalCol, p -> Format.tanggalPendek(p.getTanggal()));
         TableHelper.teks(totalCol, p -> Format.rupiahDesimal(p.getTotalBayar()));
         TableHelper.teks(statusCol, p -> p.getStatus().getLabel());
-        TableHelper.tombol(aksiCol, "Lihat Detail", DetailPesananController::tampilkan);
+        TableHelper.tombol(aksiCol, "Lihat Detail", p -> DetailPesananController.tampilkan(p, this::muat));
         TableHelper.lebarKolom(pesananTable, 0.14, 0.20, 0.15, 0.18, 0.15, 0.18);
 
-        // hanya 4 pesanan terbaru, sisanya lewat "Lihat Selengkapnya"
-        pesananTable.getItems().setAll(semua.subList(0, Math.min(4, semua.size())));
+        muat();
     }
 
-    private long hitung(List<Pesanan> daftar, StatusPesanan status) {
-        return daftar.stream().filter(p -> p.getStatus() == status).count();
+    /** Angka kartu dari database + 4 pesanan terbaru (sisanya lewat "Lihat Selengkapnya"). */
+    private void muat() {
+        try {
+            DashboardService.RingkasanPetugas r = dashboardService.petugas(4);
+            diprosesLabel.setText(String.valueOf(r.diproses()));
+            siapLabel.setText(String.valueOf(r.siapDiambil()));
+            belumBayarLabel.setText(String.valueOf(r.belumBayar()));
+            selesaiLabel.setText(String.valueOf(r.selesai()));
+            pesananTable.getItems().setAll(r.terbaru());
+        } catch (SQLException e) {
+            Pesan.errorSql("Gagal memuat dashboard", e);
+        }
     }
 
     @FXML private void bukaPelanggan() { Navigator.goTo("kelola-pelanggan"); }

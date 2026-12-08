@@ -1,10 +1,11 @@
 package com.kelompok4.finalproject.model;
 
 /**
- * Baris tabel users (admin dan petugas dalam satu tabel, dibedakan Role_User).
+ * Baris tabel users. Bukan turunan Pelanggan / Orang.
+ * Admin (pemilik) dan Petugas (kasir) dibedakan enum Role_User.
  * Id_User: A001 untuk admin, P001 dst. untuk petugas.
  */
-public class User extends Orang {
+public class User {
     private String idUser;
     private String username;
     private RoleUser roleUser;
@@ -46,9 +47,9 @@ public class User extends Orang {
     public void setEmailUser(String emailUser) { this.emailUser = emailUser; }
 
     /** Alias UI / inheritance. */
-    @Override public String getId() { return idUser; }
-    @Override public String getNama() { return namaUser; }
-    @Override public String getNoHp() { return noHpUser; }
+    public String getId() { return idUser; }
+    public String getNama() { return namaUser; }
+    public String getNoHp() { return noHpUser; }
 
     /** Alias singkat yang dipakai beberapa layar lama. */
     public String getEmail() { return emailUser; }
@@ -71,8 +72,13 @@ public class User extends Orang {
         return u.startsWith("@") ? u.substring(1) : u;
     }
 
-    @Override
     public String getPeran() {
         return roleUser == null ? "" : roleUser.getLabel();
     }
+
+    @Override
+    public String toString() {
+        return getId() + " - " + getNama();
+    }
 }
+

@@ -1,8 +1,10 @@
 package com.kelompok4.finalproject.util;
 
+import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
@@ -10,6 +12,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
 
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -26,20 +29,60 @@ public final class TableHelper {
         kolom.setCellValueFactory(data -> new SimpleStringProperty(ambilTeks.apply(data.getValue())));
     }
 
-    /** Kolom berisi satu tombol kecil, contoh "Lihat Detail". */
-    public static <T> void tombol(TableColumn<T, String> kolom, String teks, Consumer<T> aksi) {
+    /** Mengisi kolom dengan teks yang bisa turun baris (wrap) jika terlalu panjang. */
+    public static <T> void teksWrap(TableColumn<T, String> kolom, Function<T, String> ambilTeks) {
+        kolom.setCellValueFactory(data -> new SimpleStringProperty(ambilTeks.apply(data.getValue())));
         kolom.setCellFactory(c -> new TableCell<>() {
-            private final Button tombol = new Button(teks);
+            private final Label label = new Label();
             {
-                tombol.getStyleClass().addAll("btn-primary", "small");
-                tombol.setOnAction(e -> aksi.accept(getTableView().getItems().get(getIndex())));
+                label.setWrapText(true);
+                label.setAlignment(Pos.CENTER);
+                label.setTextAlignment(javafx.scene.text.TextAlignment.CENTER);
+                label.maxWidthProperty().bind(kolom.widthProperty().subtract(14));
+                setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
+                setAlignment(Pos.CENTER);
             }
 
             @Override
             protected void updateItem(String item, boolean empty) {
                 super.updateItem(item, empty);
-                setGraphic(empty ? null : tombol);
+                if (empty || item == null) {
+                    setGraphic(null);
+                } else {
+                    label.setText(item);
+                    label.setStyle("-fx-font-family: inherit; -fx-font-weight: inherit; -fx-font-size: inherit; -fx-text-fill: inherit;");
+                    setGraphic(label);
+                }
+            }
+        });
+    }
+
+    /** Kolom berisi satu tombol kecil, contoh "Lihat Detail". */
+    public static <T> void tombol(TableColumn<T, String> kolom, String teks, Consumer<T> aksi) {
+        kolom.setCellValueFactory(data -> new ReadOnlyObjectWrapper<>(
+            data.getValue() == null ? null : String.valueOf(System.identityHashCode(data.getValue()))));
+        kolom.setCellFactory(c -> new TableCell<>() {
+            private final Button tombol = new Button(teks);
+            {
+                tombol.getStyleClass().addAll("btn-primary", "small");
+                tombol.setMinWidth(Region.USE_PREF_SIZE);
+                tombol.setOnAction(e -> {
+                    int idx = getIndex();
+                    if (getTableView() != null && idx >= 0 && idx < getTableView().getItems().size()) {
+                        aksi.accept(getTableView().getItems().get(idx));
+                    }
+                });
+                setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
                 setAlignment(Pos.CENTER);
+            }
+
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                boolean adaData = !empty && getTableView() != null
+                    && getIndex() >= 0 && getIndex() < getTableView().getItems().size();
+                setText(null);
+                setGraphic(adaData ? tombol : null);
             }
         });
     }
@@ -47,18 +90,35 @@ public final class TableHelper {
     /** Kolom "Aksi" berisi ikon hapus (tempat sampah) dan ubah (pensil). */
     public static <T> void aksiHapusUbah(TableColumn<T, String> kolom, String ikonHapus, String ikonUbah,
                                          Consumer<T> hapus, Consumer<T> ubah) {
+        kolom.setCellValueFactory(data -> new ReadOnlyObjectWrapper<>(
+            data.getValue() == null ? null : String.valueOf(System.identityHashCode(data.getValue()))));
         kolom.setCellFactory(c -> new TableCell<>() {
             private final HBox kotak = new HBox(8,
-                ikonTombol(ikonHapus, () -> hapus.accept(getTableView().getItems().get(getIndex()))),
-                ikonTombol(ikonUbah, () -> ubah.accept(getTableView().getItems().get(getIndex()))));
+                ikonTombol(ikonHapus, () -> {
+                    int idx = getIndex();
+                    if (getTableView() != null && idx >= 0 && idx < getTableView().getItems().size()) {
+                        hapus.accept(getTableView().getItems().get(idx));
+                    }
+                }),
+                ikonTombol(ikonUbah, () -> {
+                    int idx = getIndex();
+                    if (getTableView() != null && idx >= 0 && idx < getTableView().getItems().size()) {
+                        ubah.accept(getTableView().getItems().get(idx));
+                    }
+                }));
             {
                 kotak.setAlignment(Pos.CENTER);
+                setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
+                setAlignment(Pos.CENTER);
             }
 
             @Override
             protected void updateItem(String item, boolean empty) {
                 super.updateItem(item, empty);
-                setGraphic(empty ? null : kotak);
+                boolean adaData = !empty && getTableView() != null
+                    && getIndex() >= 0 && getIndex() < getTableView().getItems().size();
+                setText(null);
+                setGraphic(adaData ? kotak : null);
             }
         });
     }

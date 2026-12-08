@@ -1,9 +1,10 @@
 package com.kelompok4.finalproject.controller;
 
-import com.kelompok4.finalproject.data.DataStore;
+import com.kelompok4.finalproject.dao.UserDAO;
 import com.kelompok4.finalproject.model.RoleUser;
 import com.kelompok4.finalproject.model.User;
 import com.kelompok4.finalproject.util.Navigator;
+import com.kelompok4.finalproject.util.Pesan;
 import com.kelompok4.finalproject.util.Session;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -12,6 +13,8 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+
+import java.sql.SQLException;
 
 public class LoginController {
 
@@ -28,10 +31,17 @@ public class LoginController {
 
     @FXML
     private void initialize() {
-        mataTertutup = new Image(getClass().getResourceAsStream(
-                "/com/kelompok4/finalproject/images/eye-closed.png"));
-        mataTerbuka = new Image(getClass().getResourceAsStream(
-                "/com/kelompok4/finalproject/images/eye.png"));
+        var closedStream = LoginController.class.getResourceAsStream("/com/kelompok4/finalproject/images/eye-closed.png");
+        if (closedStream == null) {
+            closedStream = Thread.currentThread().getContextClassLoader().getResourceAsStream("com/kelompok4/finalproject/images/eye-closed.png");
+        }
+        mataTertutup = new Image(closedStream);
+
+        var openStream = LoginController.class.getResourceAsStream("/com/kelompok4/finalproject/images/eye.png");
+        if (openStream == null) {
+            openStream = Thread.currentThread().getContextClassLoader().getResourceAsStream("com/kelompok4/finalproject/images/eye.png");
+        }
+        mataTerbuka = new Image(openStream);
         passwordVisibleField.textProperty().bindBidirectional(passwordField.textProperty());
         aturTampilanPassword(false);
     }
@@ -65,7 +75,13 @@ public class LoginController {
             return;
         }
 
-        User pengguna = DataStore.getInstance().login(username, password);
+        User pengguna;
+        try {
+            pengguna = new UserDAO().login(username, password);
+        } catch (SQLException e) {
+            Pesan.errorSql("Gagal login", e);
+            return;
+        }
         if (pengguna == null) {
             tampilkanError("Username atau password salah.");
             return;

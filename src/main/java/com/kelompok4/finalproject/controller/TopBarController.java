@@ -9,6 +9,7 @@ import java.time.LocalDate;
 
 public class TopBarController {
 
+    @FXML private Label titleLabel;
     @FXML private Label dateLabel;
     @FXML private Label userLabel;
 
@@ -19,6 +20,17 @@ public class TopBarController {
         dateLabel.setText(Format.tanggalPanjang(LocalDate.now()));
         if (Session.getPengguna() != null) {
             userLabel.setText(Session.getPengguna().getPeran());
+        }
+    }
+
+    /** Ganti judul utama dengan nama fitur dan sembunyikan label tanggal (untuk halaman selain dashboard). */
+    public void setJudulFitur(String judul) {
+        if (titleLabel != null) {
+            titleLabel.setText(judul);
+        }
+        if (dateLabel != null) {
+            dateLabel.setVisible(false);
+            dateLabel.setManaged(false);
         }
     }
 

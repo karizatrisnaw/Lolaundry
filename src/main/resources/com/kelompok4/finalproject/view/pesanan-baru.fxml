@@ -14,7 +14,7 @@
     </left>
     <center>
         <VBox>
-            <Region styleClass="top-bar"/>
+            <fx:include fx:id="topBar" source="top-bar.fxml"/>
             <ScrollPane fitToWidth="true" styleClass="page-scroll" VBox.vgrow="ALWAYS">
                 <VBox>
                     <padding><Insets top="31" left="68" right="70" bottom="40"/></padding>
@@ -26,9 +26,10 @@
                             <HBox styleClass="search-bar" alignment="CENTER_LEFT" spacing="12">
                                 <ImageView fitWidth="22" fitHeight="22"><Image url="@../images/search.png"/></ImageView>
                                 <TextField fx:id="cariPelangganField" styleClass="search-input" promptText="Cari nama / ID Pelanggan..."
-                                           HBox.hgrow="ALWAYS" onAction="#handleCariPelanggan"/>
-                                <Button styleClass="btn-primary, tiny" text="Cari" onAction="#handleCariPelanggan" prefWidth="51"/>
-                                <Button styleClass="btn-reset" text="Reset" onAction="#handleResetPelanggan" prefWidth="48"/>
+                                           prefWidth="340" maxWidth="520" HBox.hgrow="ALWAYS" onAction="#handleCariPelanggan"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button styleClass="btn-primary, tiny" text="Cari" onAction="#handleCariPelanggan" prefWidth="78" minWidth="-Infinity" prefHeight="32" minHeight="32"/>
+                                <Button styleClass="btn-reset" text="Reset" onAction="#handleResetPelanggan" prefWidth="84" minWidth="-Infinity" prefHeight="32" minHeight="32"/>
                             </HBox>
                             <Label fx:id="pelangganError" styleClass="text-red" managed="false" visible="false"/>
                             <GridPane hgap="19" vgap="2">
@@ -89,7 +90,7 @@
                             </HBox>
                             <Label fx:id="itemError" styleClass="text-red" managed="false" visible="false"/>
 
-                            <TableView fx:id="itemTable" styleClass="grid-table, order-items" prefHeight="190" fixedCellSize="46">
+                            <TableView fx:id="itemTable" styleClass="grid-table, order-items" prefHeight="190">
                                 <VBox.margin><Insets top="12"/></VBox.margin>
                                 <placeholder><Label text=""/></placeholder>
                                 <columns>
@@ -145,8 +146,8 @@
                     </VBox>
 
                     <HBox alignment="CENTER_RIGHT">
-                        <VBox.margin><Insets top="70"/></VBox.margin>
-                        <Button styleClass="btn-primary, small" text="Simpan" onAction="#handleSimpan" prefWidth="94"/>
+                        <VBox.margin><Insets top="28"/></VBox.margin>
+                        <Button styleClass="btn-primary, btn-simpan" text="Simpan" onAction="#handleSimpan" prefWidth="165" minWidth="-Infinity" prefHeight="48" minHeight="48"/>
                     </HBox>
                 </VBox>
             </ScrollPane>

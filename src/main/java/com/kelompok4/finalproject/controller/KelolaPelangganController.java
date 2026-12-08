@@ -1,21 +1,26 @@
 package com.kelompok4.finalproject.controller;
 
-import com.kelompok4.finalproject.data.DataStore;
+import com.kelompok4.finalproject.dao.PelangganDAO;
 import com.kelompok4.finalproject.model.Pelanggan;
 import com.kelompok4.finalproject.util.Format;
 import com.kelompok4.finalproject.util.Pager;
+import com.kelompok4.finalproject.util.Pesan;
 import com.kelompok4.finalproject.util.TableHelper;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 
+import java.sql.SQLException;
 import java.util.List;
 
 public class KelolaPelangganController {
 
+    @FXML private VBox sidebar;
     @FXML private SidebarController sidebarController;
+    @FXML private TopBarController topBarController;
     @FXML private TextField cariField;
     @FXML private HBox pagerBox;
 
@@ -27,12 +32,14 @@ public class KelolaPelangganController {
     @FXML private TableColumn<Pelanggan, String> levelCol;
     @FXML private TableColumn<Pelanggan, String> aksiCol;
 
-    private final DataStore data = DataStore.getInstance();
+    private final PelangganDAO pelangganDAO = new PelangganDAO();
     private Pager<Pelanggan> pager;
 
     @FXML
     private void initialize() {
         sidebarController.setActive("kelola-pelanggan");
+        topBarController.setJudulFitur("Kelola Pelanggan");
+        DashboardSupport.pasangToggle(sidebar, topBarController);
 
         TableHelper.teks(idCol, Pelanggan::getId);
         TableHelper.teks(namaCol, Pelanggan::getNama);
@@ -47,13 +54,15 @@ public class KelolaPelangganController {
         muatUlang();
     }
 
-    /** Menampilkan ulang tabel sesuai kata kunci pencarian. */
+    /** Menampilkan ulang tabel sesuai kata kunci pencarian (id, nama, atau no HP) dari database. */
     private void muatUlang() {
-        String kunci = cariField.getText().trim().toLowerCase();
-        List<Pelanggan> hasil = data.getPelangganList().stream()
-            .filter(p -> p.getNama().toLowerCase().contains(kunci) || p.getId().toLowerCase().contains(kunci))
-            .toList();
-        pager.setData(hasil);
+        try {
+            List<Pelanggan> hasil = pelangganDAO.cari(cariField.getText());
+            pager.setData(hasil);
+        } catch (SQLException e) {
+            pager.setData(List.of());
+            Pesan.errorSql("Gagal memuat pelanggan", e);
+        }
     }
 
     @FXML
@@ -71,7 +80,11 @@ public class KelolaPelangganController {
             "Menghapus pelanggan akan menghapus data diri dan seluruh riwayat transaksi yang dimiliki pelanggan. Level pelanggan akan direset.",
             "Hapus Pelanggan",
             () -> {
-                data.getPelangganList().remove(pelanggan);
+                try {
+                    pelangganDAO.deleteBesertaRiwayat(pelanggan.getId());
+                } catch (SQLException e) {
+                    Pesan.errorSql("Gagal menghapus pelanggan", e);
+                }
                 muatUlang();
             });
     }

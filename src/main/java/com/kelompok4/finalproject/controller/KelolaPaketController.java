@@ -1,9 +1,10 @@
 package com.kelompok4.finalproject.controller;
 
-import com.kelompok4.finalproject.data.DataStore;
+import com.kelompok4.finalproject.dao.PaketDAO;
 import com.kelompok4.finalproject.model.Paket;
 import com.kelompok4.finalproject.util.Format;
 import com.kelompok4.finalproject.util.Pager;
+import com.kelompok4.finalproject.util.Pesan;
 import com.kelompok4.finalproject.util.TableHelper;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
@@ -11,14 +12,18 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 
+import java.sql.SQLException;
 import java.util.List;
 
 public class KelolaPaketController {
 
     private static final String SEMUA = "Semua";
 
+    @FXML private VBox sidebar;
     @FXML private SidebarController sidebarController;
+    @FXML private TopBarController topBarController;
     @FXML private ComboBox<String> estimasiCombo;
     @FXML private TextField hargaMinField;
     @FXML private TextField hargaMaxField;
@@ -32,18 +37,15 @@ public class KelolaPaketController {
     @FXML private TableColumn<Paket, String> estimasiCol;
     @FXML private TableColumn<Paket, String> aksiCol;
 
-    private final DataStore data = DataStore.getInstance();
+    // Data paket dibaca/ditulis lewat PaketDAO.
+    private final PaketDAO paketDAO = new PaketDAO();
     private Pager<Paket> pager;
 
     @FXML
     private void initialize() {
         sidebarController.setActive("kelola-paket");
-
-        java.util.LinkedHashSet<String> opsi = new java.util.LinkedHashSet<>();
-        opsi.add(SEMUA);
-        data.getPaketList().forEach(p -> opsi.add(p.getEstimasiTeks()));
-        estimasiCombo.getItems().setAll(opsi);
-        estimasiCombo.setValue(SEMUA);
+        topBarController.setJudulFitur("Kelola Paket");
+        DashboardSupport.pasangToggle(sidebar, topBarController);
 
         TableHelper.teks(idCol, Paket::getId);
         TableHelper.teks(namaCol, Paket::getNama);
@@ -53,17 +55,46 @@ public class KelolaPaketController {
         TableHelper.lebarKolom(paketTable, 0.13, 0.29, 0.20, 0.23, 0.15);
 
         pager = new Pager<>(paketTable, pagerBox, 10);
+        isiOpsiEstimasi();
         muatUlang();
     }
 
-    /** Menerapkan filter estimasi, rentang harga, dan nama paket. */
+    /** Isi dropdown filter estimasi dari data di database. */
+    private void isiOpsiEstimasi() {
+        String terpilih = estimasiCombo.getValue();
+        java.util.LinkedHashSet<String> opsi = new java.util.LinkedHashSet<>();
+        opsi.add(SEMUA);
+        for (Paket p : ambilSemua()) {
+            opsi.add(p.getEstimasiTeks());
+        }
+        estimasiCombo.getItems().setAll(opsi);
+        if (terpilih != null && opsi.contains(terpilih)) {
+            estimasiCombo.setValue(terpilih);
+        } else {
+            estimasiCombo.setValue(SEMUA);
+        }
+    }
+
+    /** Ambil semua paket dari MySQL. Kalau gagal, tampilkan Alert dan kembalikan list kosong. */
+    private List<Paket> ambilSemua() {
+        try {
+            return paketDAO.getAll();
+        } catch (SQLException e) {
+            tampilkanErrorSql("Gagal memuat data paket", e);
+            return List.of();
+        }
+    }
+
+    /** Menerapkan filter estimasi, rentang harga, dan nama paket (filter tetap di Java). */
     private void muatUlang() {
+        isiOpsiEstimasi();
+
         String estimasi = estimasiCombo.getValue();
         double min = Format.parseAngka(hargaMinField.getText());
         double max = hargaMaxField.getText().isBlank() ? Double.MAX_VALUE : Format.parseAngka(hargaMaxField.getText());
         String kunci = cariField.getText().trim().toLowerCase();
 
-        List<Paket> hasil = data.getPaketList().stream()
+        List<Paket> hasil = ambilSemua().stream()
             .filter(p -> estimasi == null || estimasi.equals(SEMUA) || p.getEstimasiTeks().equals(estimasi))
             .filter(p -> p.getHargaPaket() >= min && p.getHargaPaket() <= max)
             .filter(p -> p.getNama().toLowerCase().contains(kunci) || p.getId().toLowerCase().contains(kunci))
@@ -101,8 +132,17 @@ public class KelolaPaketController {
             "Paket \"" + paket.getNama() + "\" akan dihapus dari daftar paket laundry.",
             "Hapus Paket",
             () -> {
-                data.getPaketList().remove(paket);
-                muatUlang();
+                try {
+                    paketDAO.delete(paket.getIdPaket());
+                    muatUlang();
+                } catch (SQLException e) {
+                    tampilkanErrorSql("Gagal menghapus paket", e);
+                }
             });
+    }
+
+    /** Dipertahankan supaya pemanggil lama tetap jalan; isinya memakai Pesan.errorSql (gaya Alert seragam). */
+    static void tampilkanErrorSql(String judul, SQLException e) {
+        Pesan.errorSql(judul, e);
     }
 }

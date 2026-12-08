@@ -38,6 +38,58 @@ public class ConfirmController {
         c.aksiOk = aksiOk;
     }
 
+    /** Pop up peringatan / error satu tombol ("Tutup") dengan ikon lebih besar & aksen menarik. */
+    public static void peringatan(String judul, String pesan) {
+        ConfirmController c = Navigator.showPopup("confirm-dialog");
+        c.iconBox.getStyleClass().add("warning-accent");
+        c.iconBox.setMinSize(56, 56);
+        c.iconBox.setPrefSize(56, 56);
+        c.iconBox.setMaxSize(56, 56);
+        c.iconView.setFitWidth(34);
+        c.iconView.setFitHeight(34);
+        c.iconView.setImage(gambar("warning"));
+        c.contentRow.setAlignment(Pos.CENTER_LEFT);
+        c.contentRow.setSpacing(16);
+        c.titleLabel.setText(judul);
+        c.messageLabel.setText(pesan);
+        c.okButton.setVisible(false);
+        c.okButton.setManaged(false);
+    }
+
+    /** Pop up peringatan terpusat di atas modal lain (seragam dengan desain pop-up Logout). */
+    public static void peringatanTengah(String judul, String pesan) {
+        tampilTengah("warning", judul, pesan);
+    }
+
+    /** Pop up info terpusat di atas modal lain. */
+    public static void infoTengah(String judul, String pesan) {
+        tampilTengah("stat-check", judul, pesan);
+    }
+
+    private static void tampilTengah(String ikon, String judul, String pesan) {
+        ConfirmController c = Navigator.pushPopup("confirm-dialog");
+        c.box.getStyleClass().add("logout");
+        c.box.setPrefWidth(435);
+        c.box.setAlignment(Pos.CENTER);
+
+        c.contentRow.getChildren().clear();
+        c.iconBox.getStyleClass().remove("icon-box");
+        c.iconView.setFitWidth(52);
+        c.iconView.setFitHeight(52);
+        c.iconView.setImage(gambar(ikon));
+        c.textBox.setAlignment(Pos.CENTER);
+        c.textBox.setSpacing(6);
+        c.textBox.getChildren().add(0, c.iconBox);
+        c.contentRow.getChildren().add(c.textBox);
+        c.messageLabel.setTextAlignment(TextAlignment.CENTER);
+
+        c.titleLabel.setText(judul);
+        c.messageLabel.setText(pesan);
+        c.okButton.setVisible(false);
+        c.okButton.setManaged(false);
+        c.buttonRow.setAlignment(Pos.CENTER);
+    }
+
     /** Pop up logout (ikon pintu ungu di tengah, sesuai Figma 139:868). */
     public static void tanyaLogout() {
         ConfirmController c = Navigator.showPopup("confirm-dialog");

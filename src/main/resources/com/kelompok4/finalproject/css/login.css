@@ -53,6 +53,7 @@
 }
 
 .login-input.password-input { -fx-padding: 0 56 0 20; }
+.password-field.login-input { -fx-font-size: 14px; }
 .eye-toggle {
     -fx-background-color: transparent;
     -fx-background-insets: 0;

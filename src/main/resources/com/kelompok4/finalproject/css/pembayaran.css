@@ -2,7 +2,7 @@
 .bayar-card {
     -fx-background-color: rgba(124,71,137,0.4);
     -fx-background-radius: 17px;
-    -fx-padding: 40 52 20 42;
+    -fx-padding: 32 40 24 40;
 }
 .bayar-title { -fx-font-family: "Poppins"; -fx-font-weight: bold; -fx-font-size: 36px; -fx-text-fill: black; }
 .bayar-input {
@@ -16,10 +16,52 @@
     -fx-text-fill: black;
     -fx-padding: 0 14;
 }
-.bayar-combo { -fx-padding: 0 6; }
-.bayar-combo .list-cell { -fx-font-family: "Poppins SemiBold"; -fx-font-size: 16px; -fx-padding: 0 0 0 12; -fx-background-color: transparent; }
-.bayar-combo .arrow-button { -fx-background-color: transparent; -fx-padding: 0 14 0 0; }
-.bayar-combo .arrow { -fx-background-color: black; -fx-padding: 5 8; }
+.bayar-card .combo-box.drop-kategori.bayar-combo {
+    -fx-background-color: #fff9f9;
+    -fx-background-insets: 0;
+    -fx-border-color: black;
+    -fx-border-width: 1px;
+    -fx-border-radius: 9px;
+    -fx-background-radius: 9px;
+    -fx-pref-height: 68px;
+    -fx-min-height: 68px;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+.bayar-card .combo-box.drop-kategori.bayar-combo:focused {
+    -fx-background-color: #fff9f9;
+    -fx-background-insets: 0;
+    -fx-border-color: black;
+    -fx-border-radius: 9px;
+    -fx-background-radius: 9px;
+}
+.bayar-card .combo-box.drop-kategori.bayar-combo:showing,
+.bayar-card .combo-box.drop-kategori.bayar-combo:showing:focused {
+    -fx-background-radius: 9px 9px 0 0;
+    -fx-border-radius: 9px 9px 0 0;
+}
+.bayar-card .combo-box.drop-kategori.bayar-combo > .list-cell,
+.bayar-card .combo-box.drop-kategori.bayar-combo > .list-cell:filled,
+.bayar-card .combo-box.drop-kategori.bayar-combo > .list-cell:filled:selected {
+    -fx-background-color: transparent;
+    -fx-font-family: "Poppins Medium";
+    -fx-font-size: 16px;
+    -fx-font-weight: normal;
+    -fx-text-fill: black;
+    -fx-padding: 0 8 0 14;
+    -fx-alignment: CENTER_LEFT;
+}
+.bayar-card .combo-box.drop-kategori.bayar-combo .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 16 0 8;
+}
+.bayar-card .combo-box.drop-kategori.bayar-combo .arrow {
+    -fx-background-color: black;
+    -fx-background-insets: 0;
+    -fx-shape: "M 0 0 L 10 0 L 5 6 Z";
+    -fx-padding: 3 5 3 5;
+    -fx-scale-shape: true;
+}
 .bayar-search {
     -fx-background-color: #fff9f9;
     -fx-border-color: #543e5c;

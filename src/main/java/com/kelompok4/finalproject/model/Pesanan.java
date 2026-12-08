@@ -1,5 +1,8 @@
 package com.kelompok4.finalproject.model;
 
+import com.kelompok4.finalproject.exception.PembayaranKurangException;
+import com.kelompok4.finalproject.exception.StatusTidakValidException;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -51,9 +54,7 @@ public class Pesanan {
             jumlah += d.getTotalBiaya();
         }
         this.totalBiaya = jumlah;
-        int persen = (pelanggan != null && pelanggan.getLevel() != null)
-            ? pelanggan.getLevel().getDiscount() : 0;
-        this.potonganHarga = jumlah * persen / 100;
+        this.potonganHarga = Pelanggan.diskonDari(pelanggan, jumlah);
         this.totalBayar = jumlah - this.potonganHarga;
     }
 
@@ -68,6 +69,14 @@ public class Pesanan {
     }
 
     public String getIdPesanan() { return idPesanan; }
+
+    /** Dipakai PesananDAO setelah insert: id final dibuat database di dalam transaksi. */
+    public void setIdPesananDariDatabase(String idPesanan) {
+        this.idPesanan = idPesanan;
+        for (DetailPesanan d : detailPesanan) {
+            d.setIdPesanan(idPesanan);
+        }
+    }
     public Pelanggan getPelanggan() { return pelanggan; }
     public User getUser() { return user; }
     public void setUser(User user) { this.user = user; }
@@ -76,7 +85,35 @@ public class Pesanan {
     public void setTanggalPemesanan(LocalDate tanggalPemesanan) { this.tanggalPemesanan = tanggalPemesanan; }
 
     public StatusPesanan getStatusPesanan() { return statusPesanan; }
+
+    /** Isi status dari dump/database (bukan transisi di UI). */
     public void setStatusPesanan(StatusPesanan statusPesanan) { this.statusPesanan = statusPesanan; }
+
+    /**
+     * Ubah status dari layar Detail Pesanan.
+     * Hanya boleh maju satu tahap; kalau loncat atau mundur, lempar StatusTidakValidException.
+     */
+    public void ubahStatus(StatusPesanan statusBaru) throws StatusTidakValidException {
+        if (statusBaru == null || statusPesanan == statusBaru) {
+            return;
+        }
+        if (statusPesanan == null || !statusPesanan.bolehMajuKe(statusBaru)) {
+            throw new StatusTidakValidException(
+                "Status tidak boleh loncat dari "
+                + (statusPesanan == null ? "-" : statusPesanan.getLabel())
+                + " ke " + statusBaru.getLabel()
+                + ". Status hanya boleh maju satu tahap: Belum Diproses -> Sedang Diproses -> Siap Diambil -> Selesai."
+            );
+        }
+        this.statusPesanan = statusBaru;
+    }
+
+    /** Cek uang diterima sebelum menandai lunas. */
+    public void validasiUangDiterima(long uang) throws PembayaranKurangException {
+        if (uang < totalBayar) {
+            throw new PembayaranKurangException();
+        }
+    }
 
     public String getCatatan() { return catatan; }
     public void setCatatan(String catatan) { this.catatan = catatan; }
@@ -102,7 +139,7 @@ public class Pesanan {
     public String getId() { return idPesanan; }
     public LocalDate getTanggal() { return tanggalPemesanan; }
     public StatusPesanan getStatus() { return statusPesanan; }
-    public void setStatus(StatusPesanan status) { this.statusPesanan = status; }
+    public void setStatus(StatusPesanan status) throws StatusTidakValidException { ubahStatus(status); }
     public User getPetugas() { return user; }
     public List<DetailPesanan> getItems() { return detailPesanan; }
     public void tambahItem(DetailPesanan detail) { tambahDetail(detail); }

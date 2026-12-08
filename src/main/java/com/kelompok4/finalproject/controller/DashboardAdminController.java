@@ -1,10 +1,10 @@
 package com.kelompok4.finalproject.controller;
 
-import com.kelompok4.finalproject.data.DataStore;
 import com.kelompok4.finalproject.model.Pesanan;
-import com.kelompok4.finalproject.model.StatusPesanan;
+import com.kelompok4.finalproject.service.DashboardService;
 import com.kelompok4.finalproject.util.Format;
 import com.kelompok4.finalproject.util.Navigator;
+import com.kelompok4.finalproject.util.Pesan;
 import com.kelompok4.finalproject.util.TableHelper;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -12,8 +12,8 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.VBox;
 
+import java.sql.SQLException;
 import java.time.LocalDate;
-import java.util.List;
 
 public class DashboardAdminController {
 
@@ -35,34 +35,13 @@ public class DashboardAdminController {
     @FXML private TableColumn<Pesanan, String> statusCol;
     @FXML private TableColumn<Pesanan, String> bayarCol;
 
-    private final DataStore data = DataStore.getInstance();
+    private final DashboardService dashboardService = new DashboardService();
 
     @FXML
     private void initialize() {
         sidebarController.setActive("dashboard-admin");
         DashboardSupport.pasangToggleSidebar(sidebar, topBarController);
 
-        LocalDate hariIni = LocalDate.now();
-        List<Pesanan> pesananHariIni = data.getPesananList().stream()
-            .filter(p -> p.getTanggal().equals(hariIni))
-            .toList();
-
-        double pendapatanBulanIni = data.getPesananList().stream()
-            .filter(p -> p.isLunas()
-                && p.getTanggal().getMonth() == hariIni.getMonth()
-                && p.getTanggal().getYear() == hariIni.getYear())
-            .mapToDouble(Pesanan::getTotalBayar)
-            .sum();
-
-        long belumSelesai = data.getPesananList().stream()
-            .filter(p -> p.getStatus() != StatusPesanan.SELESAI)
-            .count();
-
-        pesananHariIniLabel.setText(String.valueOf(pesananHariIni.size()));
-        pendapatanLabel.setText(Format.rupiah(pendapatanBulanIni));
-        totalPelangganLabel.setText(String.valueOf(data.getPelangganList().size()));
-        belumSelesaiLabel.setText(String.valueOf(belumSelesai));
-        judulPesananBaru.setText(pesananHariIni.size() + " Pesanan Baru");
 
         TableHelper.teks(idCol, Pesanan::getId);
         TableHelper.teks(tanggalCol, p -> Format.tanggal(p.getTanggal()));
@@ -74,7 +53,18 @@ public class DashboardAdminController {
         TableHelper.badge(bayarCol, p -> p.isLunas() ? "badge-green" : "badge-red");
         TableHelper.lebarKolom(pesananTable, 0.12, 0.12, 0.33, 0.13, 0.13, 0.17);
 
-        pesananTable.getItems().setAll(pesananHariIni);
+        // semua angka dari database: pesanan hari ini, pendapatan bulan ini (yang sudah dibayar)
+        try {
+            DashboardService.RingkasanAdmin r = dashboardService.admin(LocalDate.now());
+            pesananHariIniLabel.setText(String.valueOf(r.pesananHariIni()));
+            pendapatanLabel.setText(Format.rupiah(r.pendapatanBulanIni()));
+            totalPelangganLabel.setText(String.valueOf(r.totalPelanggan()));
+            belumSelesaiLabel.setText(String.valueOf(r.belumSelesai()));
+            judulPesananBaru.setText(r.pesananHariIni() + " Pesanan Baru");
+            pesananTable.getItems().setAll(r.daftarHariIni());
+        } catch (SQLException e) {
+            Pesan.errorSql("Gagal memuat dashboard", e);
+        }
     }
 
     @FXML private void bukaPaket() { Navigator.goTo("kelola-paket"); }

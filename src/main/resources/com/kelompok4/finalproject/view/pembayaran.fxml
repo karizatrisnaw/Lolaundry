@@ -14,15 +14,15 @@
     </left>
     <center>
         <VBox>
-            <Region styleClass="top-bar"/>
-            <ScrollPane fitToWidth="true" styleClass="page-scroll" VBox.vgrow="ALWAYS">
+            <fx:include fx:id="topBar" source="top-bar.fxml"/>
+            <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="page-scroll" VBox.vgrow="ALWAYS">
                 <VBox>
-                    <padding><Insets top="42" left="108" right="122" bottom="24"/></padding>
+                    <padding><Insets top="28" left="36" right="36" bottom="28"/></padding>
 
-                    <VBox styleClass="bayar-card">
-                        <HBox spacing="60" VBox.vgrow="ALWAYS">
+                    <VBox styleClass="bayar-card" VBox.vgrow="ALWAYS">
+                        <HBox spacing="48" VBox.vgrow="ALWAYS">
                             <!-- kolom kiri: data pesanan -->
-                            <VBox spacing="4" prefWidth="219" minWidth="219">
+                            <VBox spacing="4" prefWidth="260" minWidth="240">
                                 <Label styleClass="bayar-title" text="Cari Pesanan" minWidth="-Infinity"/>
                                 <Label styleClass="field-label" text="Id Pesanan"><VBox.margin><Insets top="8"/></VBox.margin></Label>
                                 <TextField fx:id="idField" styleClass="bayar-input" editable="false"/>
@@ -48,7 +48,7 @@
                                 </HBox>
                                 <Label fx:id="pesanLabel" styleClass="bayar-pesan" managed="false" visible="false"/>
 
-                                <TableView fx:id="itemTable" styleClass="grid-table" prefHeight="139" minHeight="139" fixedCellSize="30">
+                                <TableView fx:id="itemTable" styleClass="grid-table" prefHeight="160" minHeight="140" VBox.vgrow="ALWAYS" fixedCellSize="30">
                                     <VBox.margin><Insets top="24" right="5"/></VBox.margin>
                                     <placeholder><Label text=""/></placeholder>
                                     <columns>
@@ -72,7 +72,7 @@
                                     </VBox>
                                     <VBox spacing="4" HBox.hgrow="ALWAYS">
                                         <Label styleClass="field-label" text="Metode Pembayaran"/>
-                                        <ComboBox fx:id="metodeCombo" styleClass="drop-kategori" maxWidth="Infinity"/>
+                                        <ComboBox fx:id="metodeCombo" styleClass="drop-kategori, bayar-combo" maxWidth="Infinity"/>
                                         <Label styleClass="field-label" text="Uang Diterima"/>
                                         <TextField fx:id="uangField" styleClass="bayar-input" promptText="0"/>
                                         <Label styleClass="field-label" text="Kembalian"/>
@@ -84,9 +84,9 @@
 
                         <HBox>
                             <VBox.margin><Insets top="16"/></VBox.margin>
-                            <Button styleClass="btn-primary" text="Batal" onAction="#handleBatal" prefWidth="110" prefHeight="45"/>
+                            <Button styleClass="btn-primary" text="Kembali" onAction="#handleBatal" prefWidth="145" minWidth="-Infinity" prefHeight="45"/>
                             <Region HBox.hgrow="ALWAYS"/>
-                            <Button fx:id="bayarButton" styleClass="btn-primary" text="Bayar" onAction="#handleBayar" prefWidth="110" prefHeight="45"/>
+                            <Button fx:id="bayarButton" styleClass="btn-primary" text="Bayar" onAction="#handleBayar" prefWidth="130" minWidth="-Infinity" prefHeight="45"/>
                         </HBox>
                     </VBox>
                 </VBox>

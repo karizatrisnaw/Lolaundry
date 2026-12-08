@@ -28,6 +28,18 @@ public enum StatusPesanan {
         throw new IllegalArgumentException("Status_Pesanan tidak dikenali: " + nilai);
     }
 
+    /**
+     * Status hanya boleh tetap di tempat, atau maju tepat satu tahap:
+     * Belum Diproses -> Sedang Diproses -> Siap Diambil -> Selesai.
+     */
+    public boolean bolehMajuKe(StatusPesanan tujuan) {
+        if (tujuan == null) {
+            return false;
+        }
+        return tujuan == this || tujuan.ordinal() == this.ordinal() + 1;
+    }
+
     @Override
     public String toString() { return label; }
 }
+

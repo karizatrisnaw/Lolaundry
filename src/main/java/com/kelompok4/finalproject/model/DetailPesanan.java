@@ -1,5 +1,7 @@
 package com.kelompok4.finalproject.model;
 
+import com.kelompok4.finalproject.exception.BeratTidakValidException;
+
 /**
  * Baris tabel detail_pesanan (satu item paket dalam sebuah pesanan).
  * Id_Detail berformat DT001. Berat_Pesanan adalah int. Harga_Detail adalah
@@ -14,21 +16,30 @@ public class DetailPesanan {
     private int beratPesanan;
 
     public DetailPesanan(String idDetail, String idPesanan, Paket paket,
-                         long hargaDetail, long totalBiaya, int beratPesanan) {
+                         long hargaDetail, long totalBiaya, int beratPesanan)
+            throws BeratTidakValidException {
         this.idDetail = idDetail;
         this.idPesanan = idPesanan;
         this.paket = paket;
         this.hargaDetail = hargaDetail;
         this.totalBiaya = totalBiaya;
-        this.beratPesanan = beratPesanan;
+        this.beratPesanan = wajibPositif(beratPesanan);
     }
 
     /** Item baru: Harga_Detail diambil dari paket, Total_Biaya = harga × berat. */
-    public DetailPesanan(String idDetail, String idPesanan, Paket paket, int beratPesanan) {
+    public DetailPesanan(String idDetail, String idPesanan, Paket paket, int beratPesanan)
+            throws BeratTidakValidException {
         this(idDetail, idPesanan, paket,
             paket.getHargaPaket(),
-            paket.getHargaPaket() * (long) beratPesanan,
+            paket.getHargaPaket() * (long) wajibPositif(beratPesanan),
             beratPesanan);
+    }
+
+    private static int wajibPositif(int berat) throws BeratTidakValidException {
+        if (berat <= 0) {
+            throw new BeratTidakValidException();
+        }
+        return berat;
     }
 
     public String getIdDetail() { return idDetail; }
@@ -49,7 +60,9 @@ public class DetailPesanan {
     public void setTotalBiaya(long totalBiaya) { this.totalBiaya = totalBiaya; }
 
     public int getBeratPesanan() { return beratPesanan; }
-    public void setBeratPesanan(int beratPesanan) { this.beratPesanan = beratPesanan; }
+    public void setBeratPesanan(int beratPesanan) throws BeratTidakValidException {
+        this.beratPesanan = wajibPositif(beratPesanan);
+    }
 
     /** Alias UI. */
     public int getBerat() { return beratPesanan; }

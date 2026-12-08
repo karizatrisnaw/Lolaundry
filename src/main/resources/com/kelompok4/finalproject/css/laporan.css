@@ -7,41 +7,117 @@
 .lap-label { -fx-font-family: "Poppins Medium"; -fx-font-size: 16px; -fx-text-fill: black; -fx-padding: 0 0 0 8; }
 .lap-date {
     -fx-background-color: #fff6f6;
+    -fx-background-insets: 0;
     -fx-border-color: #543e5c;
+    -fx-border-width: 1px;
     -fx-border-radius: 20px;
     -fx-background-radius: 20px;
     -fx-pref-height: 48px;
+    -fx-min-height: 48px;
+    -fx-max-height: 48px;
 }
-.lap-date .text-field { -fx-background-color: transparent; -fx-font-family: "Poppins Light"; -fx-font-size: 22px; -fx-padding: 0 0 0 18; }
+.lap-date .text-field { -fx-background-color: transparent; -fx-font-family: "Poppins Light"; -fx-font-size: 20px; -fx-padding: 0 0 0 18; }
 .lap-date .arrow-button { -fx-background-color: transparent; -fx-padding: 0 16 0 4; }
-.lap-date .arrow { -fx-background-color: #7c4789; }
+.lap-date .arrow { 
+    -fx-background-color: #7c4789; 
+    -fx-padding: 9px;
+    -fx-scale-shape: true;
+}
 .lap-btn-primary {
     -fx-background-color: #7c4789;
     -fx-border-color: #543e5c;
+    -fx-border-width: 1px;
     -fx-border-radius: 20px;
     -fx-background-radius: 20px;
-    -fx-pref-height: 48px; -fx-pref-width: 121px;
+    -fx-pref-height: 48px;
+    -fx-min-height: 48px;
+    -fx-max-height: 48px;
     -fx-text-fill: #fff6f6;
-    -fx-font-family: "Poppins Medium"; -fx-font-size: 20px;
-    -fx-padding: 0;
+    -fx-font-family: "Poppins Medium"; -fx-font-size: 18px;
+    -fx-padding: 0 24;
+    -fx-alignment: center;
     -fx-cursor: hand;
 }
 .lap-btn {
     -fx-background-color: #fff6f6;
     -fx-border-color: #543e5c;
+    -fx-border-width: 1px;
     -fx-border-radius: 20px;
     -fx-background-radius: 20px;
-    -fx-pref-height: 48px; -fx-pref-width: 225px;
+    -fx-pref-height: 48px;
+    -fx-min-height: 48px;
+    -fx-max-height: 48px;
     -fx-text-fill: black;
-    -fx-font-family: "Poppins Light"; -fx-font-size: 22px;
+    -fx-font-family: "Poppins Medium"; -fx-font-size: 18px;
+    -fx-padding: 0 26;
+    -fx-alignment: center;
     -fx-cursor: hand;
 }
-.lap-stat { -fx-min-height: 141px; -fx-pref-width: 328px; -fx-spacing: 6; -fx-padding: 24 10 16 2; }
-.lap-value { -fx-font-family: "Poppins"; -fx-font-weight: bold; -fx-font-size: 40px; -fx-text-fill: #433a45; -fx-padding: 0 0 0 20; }
-.lap-rekap { -fx-padding: 20 0 16 0; -fx-min-height: 300px; }
-.lap-rekap-title { -fx-font-family: "Poppins Medium"; -fx-font-size: 18px; -fx-text-fill: black; -fx-padding: 0 0 20 12; }
-.lap-head { -fx-font-family: "Poppins Medium"; -fx-font-size: 16px; -fx-text-fill: black; -fx-padding: 8 12; }
-.lap-cell { -fx-font-family: "Poppins Light"; -fx-font-size: 20px; -fx-text-fill: black; -fx-padding: 10 12; }
-.lap-row-line { -fx-border-color: transparent transparent rgba(0,0,0,0.25) transparent; -fx-border-width: 0 0 2 0; }
+.lap-stat {
+    -fx-min-height: 152px;
+    -fx-pref-width: 320px;
+    -fx-spacing: 10;
+    -fx-padding: 22 20;
+    -fx-alignment: CENTER;
+}
+.lap-stat-title {
+    -fx-font-family: "Poppins SemiBold";
+    -fx-font-size: 18px;
+    -fx-text-fill: #7c4789;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+}
+.lap-value {
+    -fx-font-family: "Poppins";
+    -fx-font-weight: bold;
+    -fx-font-size: 40px;
+    -fx-text-fill: #433a45;
+    -fx-padding: 0;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+}
+.lap-rekap {
+    -fx-padding: 24 28 26 28;
+    -fx-min-height: 300px;
+}
+.lap-rekap-title { -fx-font-family: "Poppins SemiBold"; -fx-font-size: 18px; -fx-text-fill: #433a45; -fx-padding: 0 0 16 4; }
+.lap-head { -fx-font-family: "Poppins SemiBold"; -fx-font-size: 16px; -fx-text-fill: black; -fx-padding: 10 14; }
+.lap-cell { -fx-font-family: "Poppins Light"; -fx-font-size: 19px; -fx-text-fill: black; -fx-padding: 11 14; }
+.lap-row-line { -fx-border-color: transparent transparent rgba(0,0,0,0.22) transparent; -fx-border-width: 0 0 1.5 0; }
 .lap-total { -fx-background-color: rgba(196,175,240,0.4); }
-.lap-total-label { -fx-font-family: "Poppins Medium"; -fx-font-size: 16px; -fx-text-fill: black; -fx-padding: 12 12; }
+.lap-total-label { -fx-font-family: "Poppins SemiBold"; -fx-font-size: 19px; -fx-text-fill: black; -fx-padding: 12 14; }
+
+/* ComboBox "Jenis Laporan": gaya drop-kategori (abu-abu, sudut membulat),
+   tingginya disamakan dengan DatePicker di kartu filter (48px). */
+.lap-card .combo-box.drop-kategori {
+    -fx-background-color: #fff6f6;
+    -fx-background-insets: 0;
+    -fx-border-color: #543e5c;
+    -fx-border-width: 1px;
+    -fx-border-radius: 20px;
+    -fx-pref-height: 48px;
+    -fx-min-height: 48px;
+    -fx-max-height: 48px;
+    -fx-pref-width: 245px;
+    -fx-background-radius: 20px;
+}
+.lap-card .combo-box.drop-kategori:focused {
+    -fx-background-color: #fff6f6;
+    -fx-background-insets: 0;
+    -fx-background-radius: 20px;
+    -fx-border-radius: 20px;
+}
+.lap-card .combo-box.drop-kategori:showing,
+.lap-card .combo-box.drop-kategori:showing:focused {
+    -fx-background-radius: 20px 20px 0 0;
+    -fx-border-radius: 20px 20px 0 0;
+}
+.lap-card .combo-box.drop-kategori > .list-cell,
+.lap-card .combo-box.drop-kategori > .list-cell:filled,
+.lap-card .combo-box.drop-kategori > .list-cell:filled:selected {
+    -fx-font-family: "Poppins Light", "Sora", "Arial";
+    -fx-font-size: 18px;
+    -fx-padding: 0 8 0 18;
+}
+.lap-card .combo-box.drop-kategori .arrow-button { -fx-padding: 0 16 0 4; }
+.lap-card .combo-box.drop-kategori .arrow { -fx-background-color: #7c4789; }

@@ -72,7 +72,7 @@
         <padding><Insets top="20" left="12" right="12" bottom="16"/></padding>
         <ComboBox fx:id="statusCombo" styleClass="drop-kategori" promptText="Pilih Kategori" prefWidth="300" minWidth="280"/>
         <Region HBox.hgrow="ALWAYS"/>
-        <Button fx:id="simpanButton" styleClass="btn-primary, small" text="Simpan" onAction="#handleSimpan" prefWidth="94"/>
-        <Button styleClass="btn-primary, small" text="Kembali" onAction="#handleKembali" prefWidth="94"/>
+        <Button fx:id="simpanButton" styleClass="btn-primary, small" text="Simpan" onAction="#handleSimpan" prefWidth="96" minWidth="-Infinity"/>
+        <Button styleClass="btn-primary, small" text="Kembali" onAction="#handleKembali" prefWidth="96" minWidth="-Infinity"/>
     </HBox>
 </VBox>

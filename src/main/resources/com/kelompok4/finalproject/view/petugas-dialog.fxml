@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Pop up Tambah / Edit Petugas. Gaya sama dengan pop up pelanggan (134:793 / 135:838).
+     Password hanya bisa dilihat & diubah di sini (disamarkan, ada tombol mata seperti di Login 20:2). -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.kelompok4.finalproject.controller.PetugasDialogController"
+      styleClass="popup" prefWidth="560">
+    <HBox styleClass="popup-header">
+        <Label fx:id="judulLabel" text="Tambah Petugas"/>
+    </HBox>
+
+    <GridPane hgap="30" vgap="4">
+        <padding><Insets top="24" left="22" right="22" bottom="10"/></padding>
+        <columnConstraints>
+            <ColumnConstraints percentWidth="50"/>
+            <ColumnConstraints percentWidth="50"/>
+        </columnConstraints>
+
+        <Label styleClass="field-label" text="Id Petugas" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="idField" styleClass="popup-input" editable="false" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+
+        <Label styleClass="field-label" text="Nama Petugas" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <TextField fx:id="namaField" styleClass="popup-input" promptText="Nama lengkap" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label styleClass="field-label" text="Username" GridPane.rowIndex="2" GridPane.columnIndex="0">
+            <GridPane.margin><Insets top="10"/></GridPane.margin>
+        </Label>
+        <TextField fx:id="usernameField" styleClass="popup-input" promptText="\@username" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+
+        <Label styleClass="field-label" text="No. HP Petugas" GridPane.rowIndex="2" GridPane.columnIndex="1">
+            <GridPane.margin><Insets top="10"/></GridPane.margin>
+        </Label>
+        <TextField fx:id="hpField" styleClass="popup-input" promptText="08xxxxxxxxxx" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label styleClass="field-label" text="Email" GridPane.rowIndex="4" GridPane.columnIndex="0">
+            <GridPane.margin><Insets top="10"/></GridPane.margin>
+        </Label>
+        <TextField fx:id="emailField" styleClass="popup-input" promptText="nama@gmail.com" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+
+        <Label styleClass="field-label" text="Password" GridPane.rowIndex="4" GridPane.columnIndex="1">
+            <GridPane.margin><Insets top="10"/></GridPane.margin>
+        </Label>
+        <StackPane GridPane.rowIndex="5" GridPane.columnIndex="1">
+            <PasswordField fx:id="passwordField" styleClass="popup-input, password-input"/>
+            <TextField fx:id="passwordVisibleField" styleClass="popup-input, password-input" visible="false" managed="false"/>
+            <Button fx:id="mataButton" styleClass="eye-toggle" focusTraversable="false" onAction="#togglePassword"
+                    StackPane.alignment="CENTER_RIGHT">
+                <StackPane.margin><Insets right="8"/></StackPane.margin>
+                <graphic>
+                    <ImageView fx:id="mataImage" fitWidth="22" fitHeight="22" preserveRatio="true" smooth="true">
+                        <Image url="@../images/eye-closed.png"/>
+                    </ImageView>
+                </graphic>
+            </Button>
+        </StackPane>
+    </GridPane>
+
+    <Label fx:id="errorLabel" styleClass="text-red" managed="false" visible="false" wrapText="true">
+        <VBox.margin><Insets left="22" right="22"/></VBox.margin>
+    </Label>
+
+    <HBox>
+        <padding><Insets top="10" left="22" right="22" bottom="22"/></padding>
+        <Button fx:id="kembaliButton" styleClass="btn-primary, small" text="Kembali" onAction="#handleKembali" prefWidth="112" minWidth="112" prefHeight="36" minHeight="36"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="simpanButton" styleClass="btn-primary, small" text="Tambah" onAction="#handleSimpan" prefWidth="112" minWidth="112" prefHeight="36" minHeight="36" defaultButton="true"/>
+    </HBox>
+</VBox>

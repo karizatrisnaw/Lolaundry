@@ -64,8 +64,8 @@
 
     <HBox>
         <padding><Insets top="24" left="14" right="14" bottom="14"/></padding>
-        <Button styleClass="btn-primary, tiny" text="Kembali" onAction="#handleKembali" prefWidth="77"/>
+        <Button styleClass="btn-primary, tiny" text="Kembali" onAction="#handleKembali" prefWidth="86" minWidth="-Infinity"/>
         <Region HBox.hgrow="ALWAYS"/>
-        <Button styleClass="btn-primary, tiny" text="Cetak" onAction="#handleCetak" prefWidth="77"/>
+        <Button styleClass="btn-primary, tiny" text="Lanjut" onAction="#handleCetak" prefWidth="86" minWidth="-Infinity"/>
     </HBox>
 </VBox>

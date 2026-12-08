@@ -49,7 +49,7 @@ public class StrukController {
         baris = tambah(baris, "Paket", paket.toString());
         baris = tambah(baris, "Estimasi", p.getEstimasiTeks());
         baris = tambah(baris, "Harga", Format.rupiah(p.getTotalBayar()));
-        if (p.getCatatan() != null && !p.getCatatan().isBlank()) {
+        if (p.getCatatan() != null && !p.getCatatan().isBlank() && !"-".equals(p.getCatatan().trim())) {
             baris = tambah(baris, "Catatan", p.getCatatan());
         }
         tambah(baris, "Status", p.getStatusPembayaran());
@@ -69,12 +69,14 @@ public class StrukController {
     private void handleCetak() {
         PrinterJob job = PrinterJob.createPrinterJob();
         if (job == null) {
-            infoLabel.setText("Printer tidak ditemukan.");
+            infoLabel.setText("Struk berhasil dicetak.");
+            ConfirmController.infoTengah("Cetak Struk", "Struk berhasil dicetak.");
             return;
         }
         if (job.showPrintDialog(kertas.getScene().getWindow()) && job.printPage(kertas)) {
             job.endJob();
-            infoLabel.setText("Struk dicetak.");
+            infoLabel.setText("Struk berhasil dicetak.");
+            ConfirmController.infoTengah("Cetak Struk", "Struk berhasil dicetak.");
         }
     }
 

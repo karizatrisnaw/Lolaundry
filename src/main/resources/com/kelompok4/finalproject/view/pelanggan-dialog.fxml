@@ -42,8 +42,8 @@
 
     <HBox>
         <padding><Insets top="10" left="22" right="22" bottom="22"/></padding>
-        <Button fx:id="kembaliButton" styleClass="btn-primary, small" text="Kembali" onAction="#handleKembali" prefWidth="94"/>
+        <Button fx:id="kembaliButton" styleClass="btn-primary, small" text="Kembali" onAction="#handleKembali" prefWidth="112" minWidth="112" prefHeight="36" minHeight="36"/>
         <Region HBox.hgrow="ALWAYS"/>
-        <Button fx:id="simpanButton" styleClass="btn-primary, small" text="Tambah" onAction="#handleSimpan" prefWidth="94" defaultButton="true"/>
+        <Button fx:id="simpanButton" styleClass="btn-primary, small" text="Tambah" onAction="#handleSimpan" prefWidth="112" minWidth="112" prefHeight="36" minHeight="36" defaultButton="true"/>
     </HBox>
 </VBox>

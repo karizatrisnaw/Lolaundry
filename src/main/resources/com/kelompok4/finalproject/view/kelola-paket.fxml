@@ -14,38 +14,36 @@
     </left>
     <center>
         <VBox>
-            <Region styleClass="top-bar"/>
-            <ScrollPane fitToWidth="true" styleClass="page-scroll" VBox.vgrow="ALWAYS">
-                <VBox>
-                    <padding><Insets top="46" left="80" right="70" bottom="24"/></padding>
+            <fx:include fx:id="topBar" source="top-bar.fxml"/>
+            <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="page-scroll" VBox.vgrow="ALWAYS">
+                <VBox spacing="20">
+                    <padding><Insets top="28" left="56" right="56" bottom="24"/></padding>
 
                     <HBox spacing="28">
                         <!-- kotak filter -->
                         <HBox styleClass="filter-box" spacing="14" alignment="BOTTOM_LEFT" HBox.hgrow="ALWAYS">
                             <VBox spacing="1">
                                 <Label styleClass="filter-label" text="Estimasi (Hari)"/>
-                                <ComboBox fx:id="estimasiCombo" styleClass="input, filter-input" prefWidth="108" minWidth="108"/>
+                                <ComboBox fx:id="estimasiCombo" styleClass="input, filter-input" prefWidth="112" minWidth="112"/>
                             </VBox>
                             <VBox spacing="1">
                                 <Label styleClass="filter-label" text="Rentang Harga"/>
                                 <HBox spacing="13">
-                                    <TextField fx:id="hargaMinField" styleClass="input, filter-input" promptText="min" prefWidth="72"/>
-                                    <TextField fx:id="hargaMaxField" styleClass="input, filter-input" promptText="maks" prefWidth="72"/>
+                                    <TextField fx:id="hargaMinField" styleClass="input, filter-input" promptText="Min." prefWidth="72"/>
+                                    <TextField fx:id="hargaMaxField" styleClass="input, filter-input" promptText="Max." prefWidth="72"/>
                                 </HBox>
                             </VBox>
-                            <VBox spacing="1" HBox.hgrow="ALWAYS">
+                            <VBox spacing="1" HBox.hgrow="ALWAYS" minWidth="140">
                                 <Label styleClass="filter-label" text="Cari Paket"/>
-                                <HBox styleClass="search-pill" alignment="CENTER_LEFT" spacing="6">
+                                <HBox styleClass="search-pill" alignment="CENTER_LEFT" spacing="6" maxWidth="280">
                                     <ImageView fitWidth="17" fitHeight="17"><Image url="@../images/search.png"/></ImageView>
-                                    <TextField fx:id="cariField" styleClass="search-field" HBox.hgrow="ALWAYS" onAction="#handleCari"/>
+                                    <TextField fx:id="cariField" styleClass="search-field" prefWidth="140" HBox.hgrow="ALWAYS" onAction="#handleCari"/>
                                 </HBox>
                             </VBox>
-                            <Button styleClass="btn-primary, tiny" text="Cari" onAction="#handleCari" prefWidth="53" minWidth="53">
-                                <HBox.margin><Insets bottom="3" left="4"/></HBox.margin>
+                            <Button styleClass="btn-primary, tiny" text="Cari" onAction="#handleCari" prefWidth="72" minWidth="-Infinity" prefHeight="31" minHeight="31">
+                                <HBox.margin><Insets left="4"/></HBox.margin>
                             </Button>
-                            <Button styleClass="btn-light" text="Reset" onAction="#handleReset" prefWidth="64" minWidth="64">
-                                <HBox.margin><Insets bottom="3"/></HBox.margin>
-                            </Button>
+                            <Button styleClass="btn-light" text="Reset" onAction="#handleReset" prefWidth="84" minWidth="-Infinity" prefHeight="31" minHeight="31"/>
                         </HBox>
 
                         <!-- tombol tambah paket -->
@@ -59,8 +57,7 @@
                         </Button>
                     </HBox>
 
-                    <TableView fx:id="paketTable" styleClass="data-table" fixedCellSize="36.6" prefHeight="424" minHeight="424">
-                        <VBox.margin><Insets top="40"/></VBox.margin>
+                    <TableView fx:id="paketTable" styleClass="data-table" fixedCellSize="36.6" minHeight="360" maxHeight="Infinity" VBox.vgrow="ALWAYS">
                         <placeholder><Label text="Paket tidak ditemukan"/></placeholder>
                         <columns>
                             <TableColumn fx:id="idCol" text="Id Paket"/>

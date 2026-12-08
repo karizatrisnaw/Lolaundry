@@ -3,9 +3,9 @@ package com.kelompok4.finalproject.model;
 /**
  * Status_Bayar di tabel pesanan.
  *
- * Perhatian: di dump MySQL nilainya tertulis 'Belum DIbayar' (huruf I kapital).
- * Tampilan di UI memakai ejaan yang benar: "Belum Dibayar".
- * Saat menulis ke database, pakai toDb() supaya cocok dengan enum MySQL.
+ * laundry.sql di zip ini sudah dibetulkan menjadi 'Belum Dibayar'.
+ * Dump lama menulis 'Belum DIbayar' (huruf I kapital); fromDb() tetap menerima dua-duanya,
+ * dan karena collation MySQL tidak membedakan huruf besar/kecil, toDb() juga aman untuk dump lama.
  */
 public enum StatusBayar {
     SUDAH_DIBAYAR("Sudah Dibayar"),
@@ -18,9 +18,9 @@ public enum StatusBayar {
     /** Teks untuk tampilan (ejaan benar). */
     public String getLabel() { return label; }
 
-    /** Nilai yang ditulis ke kolom Status_Bayar (termasuk typo dump). */
+    /** Nilai yang ditulis ke kolom Status_Bayar. */
     public String toDb() {
-        return this == BELUM_DIBAYAR ? "Belum DIbayar" : "Sudah Dibayar";
+        return label;
     }
 
     public static StatusBayar fromDb(String nilai) {

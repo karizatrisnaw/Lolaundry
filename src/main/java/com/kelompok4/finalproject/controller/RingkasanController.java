@@ -1,9 +1,14 @@
 package com.kelompok4.finalproject.controller;
 
 import com.kelompok4.finalproject.model.DetailPesanan;
+import com.kelompok4.finalproject.model.Pelanggan;
 import com.kelompok4.finalproject.model.Pesanan;
+import com.kelompok4.finalproject.service.PesananService;
 import com.kelompok4.finalproject.util.Format;
 import com.kelompok4.finalproject.util.Navigator;
+import com.kelompok4.finalproject.util.Pesan;
+
+import java.sql.SQLException;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.ColumnConstraints;
@@ -28,11 +33,15 @@ public class RingkasanController {
     @FXML private Label catatanLabel;
 
     private Pesanan pesanan;
+    private boolean bayarSekarang;
+    private boolean sudahTersimpan;
     private Runnable setelahTutup;
 
     public static void tampilkan(Pesanan pesanan, boolean bayarSekarang, Runnable setelahTutup) {
         RingkasanController c = Navigator.showPopup("ringkasan");
         c.pesanan = pesanan;
+        c.bayarSekarang = bayarSekarang;
+        c.sudahTersimpan = false;
         c.setelahTutup = setelahTutup;
         c.isi(bayarSekarang);
     }
@@ -61,11 +70,12 @@ public class RingkasanController {
         }
 
         subtotalLabel.setText(Format.rupiah(pesanan.getSubtotal()));
-        diskonTitle.setText("Diskon Level " + pesanan.getPelanggan().getNomorLevel() + (pesanan.getPelanggan().getLevel() == null ? "" : " (" + pesanan.getPelanggan().getLevel().getDiscount() + "%)"));
+        double persen = Pelanggan.persenDiskonDari(pesanan.getPelanggan());
+        diskonTitle.setText("Diskon Level " + pesanan.getPelanggan().getNomorLevel() + (persen == 0 ? "" : " (" + (int) persen + "%)"));
         diskonLabel.setText("-" + Format.rupiah(pesanan.getDiskon()));
         totalLabel.setText(Format.rupiah(pesanan.getTotalBayar()));
         String catatan = pesanan.getCatatan();
-        boolean adaCatatan = catatan != null && !catatan.isBlank();
+        boolean adaCatatan = catatan != null && !catatan.isBlank() && !"-".equals(catatan.trim());
         catatanJudul.setVisible(adaCatatan);
         catatanJudul.setManaged(adaCatatan);
         catatanLabel.setVisible(adaCatatan);
@@ -85,12 +95,29 @@ public class RingkasanController {
 
     @FXML
     private void handleKembali() {
+        // Hanya tutup pop-up tanpa menyimpan ke database, supaya form Pesanan Baru tetap utuh
         Navigator.closePopup();
-        setelahTutup.run();
     }
 
     @FXML
     private void handleCetak() {
-        StrukController.tampilkan(pesanan, setelahTutup);
+        if (!sudahTersimpan) {
+            try {
+                new PesananService().simpanPesanan(pesanan);
+                sudahTersimpan = true;
+            } catch (SQLException e) {
+                Pesan.errorSql("Gagal menyimpan pesanan", e);
+                return;
+            }
+        }
+        if (bayarSekarang) {
+            Navigator.closePopup();
+            if (setelahTutup != null) {
+                setelahTutup.run();
+            }
+        } else {
+            PesananBaruController.hapusDraft();
+            StrukController.tampilkan(pesanan, setelahTutup);
+        }
     }
 }

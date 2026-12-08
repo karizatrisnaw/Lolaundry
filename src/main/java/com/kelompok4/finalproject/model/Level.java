@@ -35,8 +35,23 @@ public class Level {
         return angka.isEmpty() ? 0 : Integer.parseInt(angka);
     }
 
+    /**
+     * Level untuk tampilan UI kalau pemanggil belum punya baris dari tabel level.
+     * Angka Discount di sini hanya data tampilan; hitung diskon tetap lewat interface Discount.
+     */
+    public static Level untukTampilan(String idLevel) {
+        String id = idLevel == null ? "L000" : idLevel.trim().toUpperCase();
+        return switch (id) {
+            case "L001" -> new Level("L001", "Level 1", 10, 250_000);
+            case "L002" -> new Level("L002", "Level 2", 15, 500_000);
+            case "L003" -> new Level("L003", "Level 3", 20, 750_000);
+            default -> new Level("L000", "Level 0", 0, 0);
+        };
+    }
+
     @Override
     public String toString() {
         return namaLevel;
     }
 }
+

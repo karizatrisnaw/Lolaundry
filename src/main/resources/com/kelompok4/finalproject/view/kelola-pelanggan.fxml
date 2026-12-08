@@ -14,19 +14,18 @@
     </left>
     <center>
         <VBox>
-            <Region styleClass="top-bar"/>
-            <ScrollPane fitToWidth="true" styleClass="page-scroll" VBox.vgrow="ALWAYS">
-                <VBox>
-                    <padding><Insets top="40" left="72" right="69" bottom="24"/></padding>
+            <fx:include fx:id="topBar" source="top-bar.fxml"/>
+            <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="page-scroll" VBox.vgrow="ALWAYS">
+                <VBox spacing="20">
+                    <padding><Insets top="28" left="56" right="56" bottom="24"/></padding>
 
                     <!-- tambahan kecil: pencarian & tombol tambah (pop up "Tambah Pelanggan" ada di desain) -->
-                    <HBox spacing="12" alignment="CENTER_RIGHT" minHeight="69">
+                    <HBox spacing="12" alignment="CENTER_RIGHT" minHeight="48">
                         <TextField fx:id="cariField" styleClass="input" promptText="Cari nama / ID pelanggan..." prefWidth="320" prefHeight="40"/>
                         <Button styleClass="btn-primary" text="+ Tambah Pelanggan" onAction="#handleTambah" prefHeight="40"/>
                     </HBox>
 
-                    <TableView fx:id="pelangganTable" styleClass="data-table" fixedCellSize="40" prefHeight="422" minHeight="422">
-                        <VBox.margin><Insets top="40"/></VBox.margin>
+                    <TableView fx:id="pelangganTable" styleClass="data-table" fixedCellSize="40" minHeight="360" maxHeight="Infinity" VBox.vgrow="ALWAYS">
                         <placeholder><Label text="Pelanggan tidak ditemukan"/></placeholder>
                         <columns>
                             <TableColumn fx:id="idCol" text="Id Pelanggan"/>

@@ -13,12 +13,12 @@
     </left>
     <center>
         <VBox>
-            <Region styleClass="top-bar"/>
+            <fx:include fx:id="topBar" source="top-bar.fxml"/>
             <ScrollPane fitToWidth="true" styleClass="page-scroll" VBox.vgrow="ALWAYS">
-                <VBox>
-                    <padding><Insets top="45" left="67" right="73" bottom="24"/></padding>
+                <VBox spacing="14">
+                    <padding><Insets top="22" left="56" right="56" bottom="18"/></padding>
 
-                    <TableView fx:id="pesananTable" styleClass="data-table" fixedCellSize="40" prefHeight="502" minHeight="502">
+                    <TableView fx:id="pesananTable" styleClass="data-table" fixedCellSize="46">
                         <placeholder><Label text="Belum ada pesanan"/></placeholder>
                         <columns>
                             <TableColumn fx:id="idCol" text="Id Pesanan"/>
@@ -30,9 +30,7 @@
                         </columns>
                     </TableView>
 
-                    <HBox fx:id="pagerBox" alignment="CENTER_RIGHT">
-                        <VBox.margin><Insets top="18"/></VBox.margin>
-                    </HBox>
+                    <HBox fx:id="pagerBox" alignment="CENTER_RIGHT"/>
                 </VBox>
             </ScrollPane>
         </VBox>

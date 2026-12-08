@@ -2,9 +2,12 @@ package com.kelompok4.finalproject.controller;
 
 import com.kelompok4.finalproject.model.DetailPesanan;
 import com.kelompok4.finalproject.model.Pesanan;
+import com.kelompok4.finalproject.exception.StatusTidakValidException;
 import com.kelompok4.finalproject.model.StatusPesanan;
+import com.kelompok4.finalproject.service.PesananService;
 import com.kelompok4.finalproject.util.Format;
 import com.kelompok4.finalproject.util.Navigator;
+import com.kelompok4.finalproject.util.Pesan;
 import com.kelompok4.finalproject.util.DropKategori;
 import com.kelompok4.finalproject.util.Session;
 import com.kelompok4.finalproject.util.TableHelper;
@@ -14,6 +17,8 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+
+import java.sql.SQLException;
 
 /** Pop up detail pesanan. Petugas bisa mengubah status, admin hanya melihat. */
 public class DetailPesananController {
@@ -43,6 +48,7 @@ public class DetailPesananController {
 
     private Pesanan pesanan;
     private Runnable setelahSimpan = () -> { };
+    private boolean modeBayarLangsung;
 
     public static void tampilkan(Pesanan pesanan) {
         tampilkan(pesanan, () -> { });
@@ -52,6 +58,20 @@ public class DetailPesananController {
         DetailPesananController c = Navigator.showPopup("detail-pesanan");
         c.pesanan = pesanan;
         c.setelahSimpan = setelahSimpan;
+        c.isi();
+    }
+
+    /** Mode khusus dari Pesanan Baru (Bayar Sekarang): tombol "Lanjut" ke halaman Pembayaran. */
+    public static void tampilkanBayarLangsung(Pesanan pesanan, Runnable aksiLanjut) {
+        DetailPesananController c = Navigator.showPopup("detail-pesanan");
+        c.pesanan = pesanan;
+        c.modeBayarLangsung = true;
+        c.setelahSimpan = aksiLanjut;
+        c.statusCombo.setVisible(false);
+        c.statusCombo.setManaged(false);
+        c.simpanButton.setVisible(true);
+        c.simpanButton.setManaged(true);
+        c.simpanButton.setText("Lanjut");
         c.isi();
     }
 
@@ -82,15 +102,16 @@ public class DetailPesananController {
         levelLabel.setText("Level " + pesanan.getPelanggan().getNomorLevel());
         statusLabel.setText(pesanan.getStatus().getLabel());
         bayarLabel.setText(pesanan.getStatusPembayaran());
-        petugasLabel.setText(pesanan.getPetugas().getNama());
+        petugasLabel.setText(pesanan.getPetugas() == null ? "-" : pesanan.getPetugas().getNama());
 
         String catatan = pesanan.getCatatan();
         catatanLabel.setText(catatan == null || catatan.isBlank() ? "-" : catatan);
+        diskonTitle.setText(pesanan.getDiskon() > 0
+            ? "Diskon Level " + pesanan.getPelanggan().getNomorLevel() : "Diskon");
 
         itemTable.getItems().setAll(pesanan.getItems());
 
         totalLabel.setText(Format.rupiah(pesanan.getSubtotal()));
-        diskonTitle.setText("Diskon");
         diskonLabel.setText("- " + Format.rupiah(pesanan.getDiskon()));
         totalBayarLabel.setText(Format.rupiah(pesanan.getTotalBayar()));
         statusCombo.setValue(pesanan.getStatus());
@@ -98,8 +119,23 @@ public class DetailPesananController {
 
     @FXML
     private void handleSimpan() {
+        if (modeBayarLangsung) {
+            Navigator.closePopup();
+            setelahSimpan.run();
+            return;
+        }
         if (statusCombo.getValue() != null) {
-            pesanan.setStatus(statusCombo.getValue());
+            try {
+                // aturan maju satu tahap dicek di Pesanan.ubahStatus, lalu disimpan ke database
+                new PesananService().ubahStatus(pesanan, statusCombo.getValue());
+            } catch (StatusTidakValidException e) {
+                ConfirmController.peringatanTengah("Status Tidak Valid", e.getMessage());
+                statusCombo.setValue(pesanan.getStatus());
+                return;
+            } catch (SQLException e) {
+                Pesan.errorSql("Gagal mengubah status", e);
+                return;
+            }
         }
         Navigator.closePopup();
         setelahSimpan.run();

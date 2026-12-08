@@ -1,12 +1,16 @@
 package com.kelompok4.finalproject.controller;
 
-import com.kelompok4.finalproject.data.DataStore;
+import com.kelompok4.finalproject.dao.PelangganDAO;
 import com.kelompok4.finalproject.model.Pelanggan;
 import com.kelompok4.finalproject.util.Navigator;
+import com.kelompok4.finalproject.util.Pesan;
+import com.kelompok4.finalproject.util.Validasi;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+
+import java.sql.SQLException;
 
 /** Pop up tambah / edit pelanggan. */
 public class PelangganDialogController {
@@ -20,6 +24,7 @@ public class PelangganDialogController {
     @FXML private Button kembaliButton;
     @FXML private Button simpanButton;
 
+    private final PelangganDAO pelangganDAO = new PelangganDAO();
     private Pelanggan pelanggan;   // null = mode tambah
     private Runnable setelahSimpan;
 
@@ -30,7 +35,11 @@ public class PelangganDialogController {
         c.setelahSimpan = setelahSimpan;
 
         if (pelanggan == null) {
-            c.idField.setText(DataStore.getInstance().idPelangganBaru());
+            try {
+                c.idField.setText(c.pelangganDAO.generateNextId());
+            } catch (SQLException e) {
+                c.idField.setText("(otomatis)");
+            }
             c.levelField.setText("Level 0");
         } else {
             c.judulLabel.setText("Edit Informasi Pelanggan");
@@ -47,19 +56,27 @@ public class PelangganDialogController {
     private void handleSimpan() {
         String nama = namaField.getText().trim();
         String hp = hpField.getText().trim();
-        if (nama.isEmpty() || hp.isEmpty()) {
-            errorLabel.setText("Nama dan No. HP wajib diisi.");
+        String err = Validasi.wajib(nama, "Nama pelanggan");
+        if (err == null) err = Validasi.noHp(hp);
+        if (err != null) {
+            errorLabel.setText(err);
             errorLabel.setManaged(true);
             errorLabel.setVisible(true);
             return;
         }
 
-        if (pelanggan == null) {
-            DataStore store = DataStore.getInstance();
-            store.getPelangganList().add(new Pelanggan(idField.getText(), nama, hp, store.cariLevel("L000"), 0));
-        } else {
-            pelanggan.setNama(nama);
-            pelanggan.setNoHp(hp);
+        try {
+            if (pelanggan == null) {
+                // id dibuat ulang saat simpan supaya tidak bentrok kalau ada yang menambah bersamaan
+                pelangganDAO.insert(pelangganDAO.generateNextId(), nama, hp);
+            } else {
+                pelangganDAO.update(pelanggan.getId(), nama, hp);
+                pelanggan.setNama(nama);
+                pelanggan.setNoHp(hp);
+            }
+        } catch (SQLException e) {
+            Pesan.errorSql("Gagal menyimpan pelanggan", e);
+            return;
         }
         Navigator.closePopup();
         setelahSimpan.run();

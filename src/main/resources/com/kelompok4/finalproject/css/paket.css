@@ -8,12 +8,41 @@
     -fx-padding: 6 16 10 18;
 }
 .filter-label { -fx-font-family: "Poppins SemiBold"; -fx-font-size: 9px; -fx-text-fill: black; }
-.filter-input {
+.filter-input,
+.combo-box.input.filter-input,
+.text-field.input.filter-input {
     -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-border-color: #543e5c;
+    -fx-border-width: 1px;
     -fx-background-radius: 4px;
     -fx-border-radius: 4px;
     -fx-pref-height: 31px;
+    -fx-min-height: 31px;
+    -fx-max-height: 31px;
+    -fx-font-family: "Poppins Medium";
     -fx-font-size: 12px;
+}
+.combo-box.input.filter-input:focused,
+.text-field.input.filter-input:focused {
+    -fx-border-color: #7c4789;
+    -fx-border-width: 1.5px;
+}
+.combo-box.input.filter-input {
+    -fx-padding: 0;
+}
+.combo-box.input.filter-input > .list-cell {
+    -fx-font-family: "Poppins Medium";
+    -fx-font-size: 12px;
+    -fx-text-fill: #322c2c;
+    -fx-padding: 0 4 0 8;
+    -fx-background-color: transparent;
+}
+.combo-box.input.filter-input .arrow-button {
+    -fx-padding: 0 8 0 2;
+}
+.text-field.input.filter-input {
+    -fx-padding: 0 8;
 }
 .search-pill {
     -fx-background-color: white;
@@ -24,6 +53,14 @@
     -fx-padding: 0 8;
 }
 .search-field { -fx-background-color: transparent; -fx-font-size: 13px; -fx-padding: 0; }
+.filter-box .btn-primary.tiny,
+.filter-box .btn-light {
+    -fx-pref-height: 31px;
+    -fx-min-height: 31px;
+    -fx-padding: 0 12;
+    -fx-font-size: 12px;
+    -fx-alignment: center;
+}
 .tambah-paket {
     -fx-background-color: #eee5ff;
     -fx-border-color: black;
@@ -39,36 +76,3 @@
     -fx-cursor: hand;
 }
 .tambah-paket:hover { -fx-background-color: #e2d4fb; }
-
-/* pop up form paket */
-.form-paket {
-    -fx-background-color: #e3e2e3;
-    -fx-background-radius: 20px;
-    -fx-padding: 14 30 14 30;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 18, 0, 0, 4);
-}
-.form-title { -fx-font-family: "Poppins"; -fx-font-weight: bold; -fx-font-size: 18px; -fx-text-fill: black; }
-.form-label { -fx-font-family: "Poppins Light"; -fx-font-size: 10px; -fx-text-fill: black; -fx-padding: 6 0 0 6; }
-.form-input {
-    -fx-background-color: #fff6f6;
-    -fx-border-color: #7c4789;
-    -fx-border-radius: 20px;
-    -fx-background-radius: 20px;
-    -fx-pref-height: 46px;
-    -fx-font-family: "Poppins";
-    -fx-font-size: 20px;
-    -fx-padding: 0 18;
-}
-.pill {
-    -fx-background-color: #fff6f6;
-    -fx-border-color: #7c4789;
-    -fx-border-radius: 20px;
-    -fx-background-radius: 20px;
-    -fx-pref-width: 150px; -fx-pref-height: 46px;
-    -fx-font-family: "Poppins Medium";
-    -fx-font-size: 20px;
-    -fx-text-fill: black;
-    -fx-cursor: hand;
-}
-.pill-primary { -fx-background-color: #7c4789; -fx-text-fill: #fff6f6; }
-.pill-danger  { -fx-border-color: #a00000; -fx-text-fill: #a00000; }

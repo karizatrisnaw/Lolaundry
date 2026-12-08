@@ -13,44 +13,51 @@
     </left>
     <center>
         <VBox>
-            <Region styleClass="top-bar"/>
+            <fx:include fx:id="topBar" source="top-bar.fxml"/>
             <ScrollPane fitToWidth="true" styleClass="page-scroll" VBox.vgrow="ALWAYS">
-                <VBox spacing="40">
-                    <padding><Insets top="38" left="52" right="57" bottom="24"/></padding>
+                <VBox spacing="28">
+                    <padding><Insets top="30" left="48" right="52" bottom="36"/></padding>
 
                     <!-- filter tanggal -->
-                    <HBox styleClass="lap-card" alignment="BOTTOM_LEFT" spacing="19" minHeight="141">
-                        <VBox spacing="8">
+                    <HBox styleClass="lap-card" alignment="BOTTOM_LEFT" spacing="16" minHeight="132">
+                        <VBox spacing="8" alignment="BOTTOM_LEFT">
                             <Label styleClass="lap-label" text="Dari tanggal"/>
-                            <DatePicker fx:id="dariPicker" styleClass="lap-date" prefWidth="225"/>
+                            <DatePicker fx:id="dariPicker" styleClass="lap-date" prefWidth="190"/>
                         </VBox>
-                        <VBox spacing="8">
+                        <VBox spacing="8" alignment="BOTTOM_LEFT">
                             <Label styleClass="lap-label" text="Sampai tanggal"/>
-                            <DatePicker fx:id="sampaiPicker" styleClass="lap-date" prefWidth="225"/>
+                            <DatePicker fx:id="sampaiPicker" styleClass="lap-date" prefWidth="190"/>
                         </VBox>
-                        <Button styleClass="lap-btn-primary" text="Tampilkan" onAction="#handleTampilkan"/>
+                        <VBox spacing="8" alignment="BOTTOM_LEFT">
+                            <Label styleClass="lap-label" text="Jenis Laporan"/>
+                            <ComboBox fx:id="jenisCombo" prefWidth="245"/>
+                        </VBox>
                         <Region HBox.hgrow="ALWAYS"/>
-                        <Button styleClass="lap-btn" text="Cetak/Ekspor" onAction="#handleEkspor"/>
+                        <HBox spacing="12" alignment="BOTTOM_RIGHT">
+                            <Button styleClass="lap-btn-primary" text="Tampilkan" onAction="#handleTampilkan" minWidth="-Infinity"/>
+                            <Button styleClass="lap-btn" text="Export" onAction="#handleEkspor" minWidth="-Infinity"/>
+                        </HBox>
                     </HBox>
 
-                    <!-- tiga kartu ringkasan -->
-                    <HBox spacing="25">
-                        <VBox styleClass="lap-card, lap-stat" HBox.hgrow="ALWAYS">
-                            <Label styleClass="lap-label" text="Jumlah Pesanan"/>
+                    <!-- tiga kartu ringkasan (rata tengah & seimbang) -->
+                    <HBox spacing="24" alignment="CENTER">
+                        <VBox styleClass="lap-card, lap-stat" alignment="CENTER" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                            <Label styleClass="lap-stat-title" text="Jumlah Pesanan" wrapText="true"/>
                             <Label fx:id="jumlahLabel" styleClass="lap-value" text="0"/>
                         </VBox>
-                        <VBox styleClass="lap-card, lap-stat" HBox.hgrow="ALWAYS">
-                            <Label styleClass="lap-label" text="Jumlah Pendapatan"/>
+                        <VBox styleClass="lap-card, lap-stat" alignment="CENTER" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                            <Label styleClass="lap-stat-title" text="Jumlah Pendapatan" wrapText="true"/>
                             <Label fx:id="pendapatanLabel" styleClass="lap-value" text="Rp 0"/>
                         </VBox>
-                        <VBox styleClass="lap-card, lap-stat" HBox.hgrow="ALWAYS">
-                            <Label styleClass="lap-label" text="Rata-rata Pendapatan (per-pesanan)" wrapText="true"/>
+                        <VBox styleClass="lap-card, lap-stat" alignment="CENTER" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                            <Label styleClass="lap-stat-title" text="Rata-rata Pendapatan (per-pesanan)" wrapText="true"/>
                             <Label fx:id="rataLabel" styleClass="lap-value" text="Rp 0"/>
                         </VBox>
                     </HBox>
 
                     <!-- rekap per tanggal -->
                     <VBox styleClass="lap-card, lap-rekap">
+                        <VBox.margin><Insets bottom="8"/></VBox.margin>
                         <Label fx:id="rekapJudul" styleClass="lap-rekap-title"/>
                         <GridPane fx:id="rekapGrid" styleClass="lap-grid">
                             <columnConstraints>

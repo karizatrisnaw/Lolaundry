@@ -19,7 +19,7 @@
         </VBox>
     </HBox>
     <HBox fx:id="buttonRow" spacing="20" alignment="CENTER_RIGHT">
-        <Button styleClass="btn-cancel" text="Batal" onAction="#handleBatal" cancelButton="true"/>
+        <Button styleClass="btn-cancel" text="Tutup" onAction="#handleBatal" cancelButton="true"/>
         <Button fx:id="okButton" styleClass="btn-ok" onAction="#handleOk"/>
     </HBox>
 </VBox>

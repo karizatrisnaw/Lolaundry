@@ -9,6 +9,8 @@ import javafx.scene.layout.StackPane;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
 /**
  * Mengatur perpindahan layar dan pop up.
@@ -20,7 +22,9 @@ import java.net.URL;
 public final class Navigator {
     private static StackPane root;
     private static Node halamanAktif;
-    private static Node lapisanPopup;
+    private static final Deque<Node> popupStack = new ArrayDeque<>();
+    private static String namaHalamanAktif;
+    private static String halamanSebelumnya;
 
     private Navigator() { }
 
@@ -28,19 +32,29 @@ public final class Navigator {
         root = appRoot;
     }
 
+    public static String getNamaHalamanAktif() { return namaHalamanAktif; }
+    public static String getHalamanSebelumnya() { return halamanSebelumnya; }
+
     /** Pindah ke layar lain, contoh: Navigator.goTo("dashboard-admin"). */
     public static <T> T goTo(String namaFxml) {
+        halamanSebelumnya = namaHalamanAktif;
+        namaHalamanAktif = namaFxml;
         FXMLLoader loader = loader(namaFxml);
         Parent halaman = load(loader);
         root.getChildren().setAll(halaman);
         halamanAktif = halaman;
-        lapisanPopup = null;
+        popupStack.clear();
         return loader.getController();
     }
 
-    /** Menampilkan pop up dan mengembalikan controller-nya. */
+    /** Menampilkan pop up utama (menggantikan pop up sebelumnya jika ada) dan mengembalikan controller-nya. */
     public static <T> T showPopup(String namaFxml) {
-        closePopup();
+        closeAllPopups();
+        return pushPopup(namaFxml);
+    }
+
+    /** Menumpuk pop up baru di atas pop up yang sedang terbuka (misal alert validasi di atas modal). */
+    public static <T> T pushPopup(String namaFxml) {
         FXMLLoader loader = loader(namaFxml);
         Parent popup = load(loader);
         if (popup instanceof Region region) {
@@ -49,16 +63,26 @@ public final class Navigator {
 
         StackPane overlay = new StackPane(popup);
         overlay.getStyleClass().add("popup-overlay");
-        halamanAktif.setEffect(new GaussianBlur(8));
+        if (halamanAktif != null && popupStack.isEmpty()) {
+            halamanAktif.setEffect(new GaussianBlur(8));
+        }
         root.getChildren().add(overlay);
-        lapisanPopup = overlay;
+        popupStack.push(overlay);
         return loader.getController();
     }
 
     public static void closePopup() {
-        if (lapisanPopup != null) {
-            root.getChildren().remove(lapisanPopup);
-            lapisanPopup = null;
+        if (!popupStack.isEmpty()) {
+            root.getChildren().remove(popupStack.pop());
+        }
+        if (popupStack.isEmpty() && halamanAktif != null) {
+            halamanAktif.setEffect(null);
+        }
+    }
+
+    private static void closeAllPopups() {
+        while (!popupStack.isEmpty()) {
+            root.getChildren().remove(popupStack.pop());
         }
         if (halamanAktif != null) {
             halamanAktif.setEffect(null);

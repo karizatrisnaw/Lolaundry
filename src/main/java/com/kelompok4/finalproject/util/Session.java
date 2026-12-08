@@ -16,5 +16,8 @@ public final class Session {
         return penggunaAktif != null && penggunaAktif.getRoleUser() == RoleUser.ADMIN;
     }
 
-    public static void logout() { penggunaAktif = null; }
+    public static void logout() {
+        penggunaAktif = null;
+        com.kelompok4.finalproject.controller.PesananBaruController.hapusDraft();
+    }
 }

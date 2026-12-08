@@ -47,7 +47,14 @@ public class Pager<T> {
 
     private void buatTombol() {
         wadah.getChildren().clear();
-        for (int i = 0; i < jumlahHalaman(); i++) {
+        int totalHalaman = jumlahHalaman();
+        boolean perluPager = totalHalaman > 1;
+        wadah.setVisible(perluPager);
+        wadah.setManaged(perluPager);
+        if (!perluPager) {
+            return;
+        }
+        for (int i = 0; i < totalHalaman; i++) {
             int nomor = i;
             Button b = new Button(String.valueOf(i + 1));
             b.getStyleClass().add("page-btn");
@@ -63,7 +70,7 @@ public class Pager<T> {
         panah.setFitWidth(7);
         panah.setFitHeight(12);
         next.setGraphic(panah);
-        next.setDisable(halaman >= jumlahHalaman() - 1);
+        next.setDisable(halaman >= totalHalaman - 1);
         next.setOnAction(e -> { halaman++; tampilkan(); });
         wadah.getChildren().add(next);
     }
