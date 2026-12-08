@@ -70,8 +70,8 @@ public class RingkasanController {
         }
 
         subtotalLabel.setText(Format.rupiah(pesanan.getSubtotal()));
-        double persen = Pelanggan.persenDiskonDari(pesanan.getPelanggan());
-        diskonTitle.setText("Diskon Level " + pesanan.getPelanggan().getNomorLevel() + (persen == 0 ? "" : " (" + (int) persen + "%)"));
+        int persen = Pelanggan.persenDiskonDari(pesanan.getPelanggan());
+        diskonTitle.setText("Diskon Level " + pesanan.getPelanggan().getNomorLevel() + (persen == 0 ? "" : " (" + persen + "%)"));
         diskonLabel.setText("-" + Format.rupiah(pesanan.getDiskon()));
         totalLabel.setText(Format.rupiah(pesanan.getTotalBayar()));
         String catatan = pesanan.getCatatan();

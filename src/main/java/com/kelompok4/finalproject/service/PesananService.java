@@ -68,7 +68,7 @@ public class PesananService {
         return 0;
     }
 
-    public double persenDiskon(Pelanggan pelanggan) {
+    public int persenDiskon(Pelanggan pelanggan) {
         return pelanggan instanceof Discount d ? d.getPersenDiskon() : 0;
     }
 

@@ -1,0 +1,51 @@
+@startuml
+top to bottom direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #333333
+skinparam ClassHeaderBackgroundColor #EEEEEE
+skinparam ArrowColor #333333
+skinparam nodesep 25
+skinparam ranksep 35
+hide circle
+
+class DashboardService {
+    - pesananDAO : PesananDAO
+    - pelangganDAO : PelangganDAO
+    - laporanDAO : LaporanDAO
+    --
+    + admin(LocalDate) : RingkasanAdmin
+    + petugas(int) : RingkasanPetugas
+}
+
+class PesananService {
+    - pesananDAO : PesananDAO
+    --
+    + buatItem(Paket, int) : DetailPesanan
+    + buatItem(Paket, String) : DetailPesanan
+    + hitungSubtotal(List) : long
+    + hitungDiskon(Pelanggan, long) : long
+    + hitungTotal(Pelanggan, long) : long
+    + siapkanPesanan(...) : Pesanan
+    + simpanPesanan(Pesanan) : Pesanan
+    + ubahStatus(Pesanan, StatusPesanan) : void
+    + bayar(Pesanan, long, MetodePembayaran) : long
+    + batalkanDraftPesanan(String) : void
+}
+
+class LaporanService {
+    - laporanDAO : LaporanDAO
+    --
+    + normalisasi(LocalDate, LocalDate) : LocalDate[]
+    + buat(LocalDate, LocalDate) : Laporan
+    + pendapatanPerPaket(LocalDate, LocalDate) : List
+    + pesananPerPetugas(LocalDate, LocalDate) : List
+    + pesananPerLevel(LocalDate, LocalDate) : List
+    + daftarTransaksi(LocalDate, LocalDate) : List
+}
+
+@enduml

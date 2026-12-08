@@ -1,5 +1,9 @@
 package com.kelompok4.finalproject.service;
 
+import java.sql.SQLException;
+import java.time.LocalDate;
+import java.util.List;
+
 import com.kelompok4.finalproject.dao.LaporanDAO;
 import com.kelompok4.finalproject.dao.LaporanDAO.PendapatanPaket;
 import com.kelompok4.finalproject.dao.LaporanDAO.PesananLevel;
@@ -7,21 +11,8 @@ import com.kelompok4.finalproject.dao.LaporanDAO.PesananPetugas;
 import com.kelompok4.finalproject.dao.LaporanDAO.RekapHarian;
 import com.kelompok4.finalproject.dao.LaporanDAO.Transaksi;
 
-import java.sql.SQLException;
-import java.time.LocalDate;
-import java.util.List;
-
-/**
- * Laporan pendapatan per periode. Query-nya dikerjakan LaporanDAO
- * (termasuk yang memakai JOIN ke paket, users, pelanggan, dan level).
- * Pendapatan hanya dari pesanan yang Status_Bayar-nya Sudah Dibayar.
- */
 public class LaporanService {
 
-    /**
-     * Pilihan "Jenis Laporan" di layar admin.
-     * toString() dipakai ComboBox, jadi teksnya langsung tampil di dropdown.
-     */
     public enum JenisLaporan {
         REKAP_TANGGAL("Rekap per Tanggal"),
         PER_PAKET("Pendapatan per Paket"),

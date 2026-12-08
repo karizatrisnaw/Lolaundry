@@ -107,11 +107,11 @@ public class PelangganDAO {
         }
     }
 
-    public int count() throws SQLException {
+    public long count() throws SQLException {
         try (Connection conn = Koneksi.getConnection();
              PreparedStatement ps = conn.prepareStatement("SELECT COUNT(*) FROM pelanggan");
              ResultSet rs = ps.executeQuery()) {
-            return rs.next() ? rs.getInt(1) : 0;
+            return rs.next() ? rs.getLong(1) : 0;
         }
     }
 

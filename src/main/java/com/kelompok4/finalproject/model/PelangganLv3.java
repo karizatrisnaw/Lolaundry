@@ -5,7 +5,7 @@ package com.kelompok4.finalproject.model;
  */
 public class PelangganLv3 extends Pelanggan implements Discount {
 
-    public static final double PERSEN = 20;
+    public static final int PERSEN = 20;
 
     public PelangganLv3(String idPelanggan, String namaPelanggan, String noHpPelanggan,
                         Level level, long totalTransaksi) {
@@ -13,7 +13,7 @@ public class PelangganLv3 extends Pelanggan implements Discount {
     }
 
     @Override
-    public double getPersenDiskon() {
+    public int getPersenDiskon() {
         return PERSEN;
     }
 

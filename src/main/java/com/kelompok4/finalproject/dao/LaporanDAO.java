@@ -1,8 +1,5 @@
 package com.kelompok4.finalproject.dao;
 
-import com.kelompok4.finalproject.model.StatusBayar;
-import com.kelompok4.finalproject.util.Koneksi;
-
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
@@ -14,36 +11,23 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * DAO khusus layar Laporan (admin).
- *
- * Kenapa tidak ada tabel "laporan" di database?
- * Karena laporan bukan data master yang disimpan, melainkan hasil HITUNG dari data yang sudah ada
- * (pesanan, detail_pesanan, paket, pelanggan, level, users). Cukup SELECT + JOIN + GROUP BY,
- * tidak perlu tabel baru (kalau ada tabel laporan, datanya malah bisa basi).
- *
- * Semua query di bawah dibatasi rentang tanggal (Tanggal_Pemesanan BETWEEN dari AND sampai).
- * Kolom pendapatan / diskon hanya menghitung pesanan yang Status_Bayar-nya Sudah Dibayar.
- */
+import com.kelompok4.finalproject.model.StatusBayar;
+import com.kelompok4.finalproject.util.Koneksi;
+
 public class LaporanDAO {
 
-    /** Satu baris rekap harian (tanpa JOIN; cukup GROUP BY tanggal di tabel pesanan). */
     public record RekapHarian(LocalDate tanggal, long jumlahPesanan, long pendapatan) { }
 
-    /** Hasil JOIN detail_pesanan + paket + pesanan, dikelompokkan per paket. */
     public record PendapatanPaket(String namaPaket, long jumlahItem, long beratTotal, long pendapatan) { }
 
-    /** Hasil JOIN pesanan + users, dikelompokkan per petugas. */
     public record PesananPetugas(String namaPetugas, long jumlahPesanan, long pendapatan) { }
 
-    /** Hasil JOIN pesanan + pelanggan + level, dikelompokkan per level pelanggan. */
+
     public record PesananLevel(String namaLevel, long jumlahPesanan, long totalDiskon, long pendapatan) { }
 
-    /** Satu baris transaksi: JOIN pesanan + pelanggan + users (tanpa GROUP BY). */
     public record Transaksi(String idPesanan, LocalDate tanggal, String namaPelanggan,
                             String namaPetugas, long totalBayar, StatusBayar statusBayar) { }
 
-    // ------------------------------------------------------------------ angka ringkasan (kartu di atas tabel)
 
     private long angka(String sql, Object... nilai) throws SQLException {
         try (Connection conn = Koneksi.getConnection();
@@ -57,20 +41,17 @@ public class LaporanDAO {
         }
     }
 
-    /** Jumlah semua pesanan dalam rentang tanggal (yang belum dibayar ikut dihitung). */
     public long countByTanggal(LocalDate dari, LocalDate sampai) throws SQLException {
         return angka("SELECT COUNT(*) FROM pesanan WHERE Tanggal_Pemesanan BETWEEN ? AND ?",
             Date.valueOf(dari), Date.valueOf(sampai));
     }
 
-    /** Pendapatan = jumlah Total_Bayar dari pesanan yang sudah dibayar dalam rentang tanggal. */
     public long sumPendapatan(LocalDate dari, LocalDate sampai) throws SQLException {
         return angka("SELECT COALESCE(SUM(Total_Bayar), 0) FROM pesanan"
                 + " WHERE Status_Bayar = ? AND Tanggal_Pemesanan BETWEEN ? AND ?",
             StatusBayar.SUDAH_DIBAYAR.toDb(), Date.valueOf(dari), Date.valueOf(sampai));
     }
 
-    /** Tanggal pesanan paling awal (untuk default filter). null kalau tabel kosong. */
     public LocalDate tanggalPertama() throws SQLException {
         try (Connection conn = Koneksi.getConnection();
              PreparedStatement ps = conn.prepareStatement("SELECT MIN(Tanggal_Pemesanan) FROM pesanan");
@@ -80,10 +61,6 @@ public class LaporanDAO {
         }
     }
 
-    /**
-     * Rekap per tanggal: tanggal -> {jumlah pesanan, pendapatan (yang sudah dibayar)}.
-     * Tidak perlu JOIN; cukup GROUP BY Tanggal_Pemesanan di tabel pesanan.
-     */
     public Map<LocalDate, long[]> rekapPerTanggal(LocalDate dari, LocalDate sampai) throws SQLException {
         Map<LocalDate, long[]> hasil = new LinkedHashMap<>();
         String sql = "SELECT Tanggal_Pemesanan, COUNT(*),"
@@ -112,20 +89,7 @@ public class LaporanDAO {
         return hasil;
     }
 
-    // ------------------------------------------------------------------ laporan dengan JOIN
 
-    /**
-     * Pendapatan per paket.
-     *
-     * JOIN-nya:
-     *   detail_pesanan  d  -- baris item (berat, Total_Biaya item)
-     *   JOIN paket      pk ON pk.Id_Paket   = d.Id_Paket    -- ambil Nama_Paket
-     *   JOIN pesanan    p  ON p.Id_Pesanan  = d.Id_Pesanan  -- filter tanggal & status bayar
-     *
-     * Pendapatan paket dihitung proporsional: Total_Bayar pesanan (sudah dipotong diskon)
-     * dibagi ke item sesuai porsi Total_Biaya item, supaya jumlah semua paket = total pendapatan periode.
-     * Hanya pesanan Sudah Dibayar yang dihitung.
-     */
     public List<PendapatanPaket> pendapatanPerPaket(LocalDate dari, LocalDate sampai) throws SQLException {
         String sql =
             "SELECT pk.Nama_Paket,"
@@ -159,16 +123,6 @@ public class LaporanDAO {
         return hasil;
     }
 
-    /**
-     * Pesanan per petugas.
-     *
-     * JOIN-nya:
-     *   pesanan p
-     *   JOIN users u ON u.Id_User = p.Id_User   -- ambil Nama_User (petugas / admin yang mencatat)
-     *
-     * Jumlah pesanan menghitung semua status bayar (kerja petugas tetap dihitung),
-     * tapi kolom pendapatan hanya menjumlahkan Total_Bayar yang Sudah Dibayar.
-     */
     public List<PesananPetugas> pesananPerPetugas(LocalDate dari, LocalDate sampai) throws SQLException {
         String sql =
             "SELECT u.Nama_User,"
@@ -197,17 +151,6 @@ public class LaporanDAO {
         return hasil;
     }
 
-    /**
-     * Pesanan per level pelanggan.
-     *
-     * JOIN-nya (dua kali, berjenjang):
-     *   pesanan   p
-     *   JOIN pelanggan pl ON pl.Id_Pelanggan = p.Id_Pelanggan  -- tahu pelanggan mana
-     *   JOIN level     lv ON lv.Id_Level     = pl.Id_Level     -- tahu NamaLevel-nya (Level 0..3)
-     *
-     * Jumlah pesanan dihitung semua, sedangkan Total_Diskon (Potongan_Harga) dan pendapatan
-     * hanya dari pesanan yang sudah dibayar.
-     */
     public List<PesananLevel> pesananPerLevel(LocalDate dari, LocalDate sampai) throws SQLException {
         String sql =
             "SELECT lv.NamaLevel,"
@@ -241,18 +184,6 @@ public class LaporanDAO {
         return hasil;
     }
 
-    /**
-     * Daftar transaksi (satu baris per pesanan, tidak digabung).
-     *
-     * JOIN-nya:
-     *   pesanan   p
-     *   JOIN pelanggan pl ON pl.Id_Pelanggan = p.Id_Pelanggan  -- Nama_Pelanggan
-     *   JOIN users     u  ON u.Id_User       = p.Id_User       -- Nama_User (petugas)
-     *
-     * Semua status bayar ditampilkan (kolom Status_Bayar dibaca lewat StatusBayar.fromDb,
-     * jadi typo dump lama 'Belum DIbayar' tetap dikenali). Tidak ada filter lunas,
-     * karena ini daftar, bukan ringkasan pendapatan.
-     */
     public List<Transaksi> daftarTransaksi(LocalDate dari, LocalDate sampai) throws SQLException {
         String sql =
             "SELECT p.Id_Pesanan, p.Tanggal_Pemesanan, pl.Nama_Pelanggan, u.Nama_User,"

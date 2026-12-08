@@ -130,8 +130,8 @@ public class PembayaranController {
             // transfer selalu pas, jadi uang diterima = total bayar
             uangField.setText(Format.angka(pesanan.getTotalBayar()));
         }
-        double uang = Format.parseAngka(uangField.getText());
-        double kembali = uang - pesanan.getTotalBayar();
+        long uang = Format.parseAngka(uangField.getText());
+        long kembali = uang - pesanan.getTotalBayar();
         kembalianField.setText(uang == 0 ? "" : Format.rupiah(Math.max(0, kembali)));
     }
 
@@ -148,7 +148,7 @@ public class PembayaranController {
             ConfirmController.peringatan("Input tidak valid", "Uang diterima harus berupa angka.");
             return;
         }
-        long uang = Math.round(Format.parseAngka(teksUang));
+        long uang = Format.parseAngka(teksUang);
         long kembalian;
         try {
             // cek uang cukup (PembayaranKurangException) + simpan lunas & total transaksi pelanggan ke database

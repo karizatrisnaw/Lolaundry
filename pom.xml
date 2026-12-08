@@ -36,19 +36,23 @@
     <build>
         <plugins>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.13.0</version>
+                <groupId>de.elnarion.maven</groupId>
+                <artifactId>plantuml-generator-maven-plugin</artifactId>
+                <version>2.2.1</version>
                 <configuration>
-                    <release>17</release>
-                </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.openjfx</groupId>
-                <artifactId>javafx-maven-plugin</artifactId>
-                <version>0.0.8</version>
-                <configuration>
-                    <mainClass>com.kelompok4.finalproject.Main</mainClass>
+                    <scanPackages>
+                        <scanPackage>com.kelompok4.finalproject.model</scanPackage>
+                        <scanPackage>com.kelompok4.finalproject.dao</scanPackage>
+                        <scanPackage>com.kelompok4.finalproject.service</scanPackage>
+                    </scanPackages>
+                    <outputDirectory>${project.basedir}</outputDirectory>
+                    <outputFilename>diagram-kelas.puml</outputFilename>
+                    <useShortClassNamesInFieldsAndMethods>true</useShortClassNamesInFieldsAndMethods>
+                    <additionalPlantUmlConfigs>
+                        top to bottom direction
+                        skinparam classAttributeIconSize 0
+                        skinparam linetype ortho
+                    </additionalPlantUmlConfigs>
                 </configuration>
             </plugin>
         </plugins>

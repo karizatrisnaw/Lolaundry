@@ -278,11 +278,11 @@ public class PesananBaruController {
     private void hitungTotal() {
         // hitungan lewat service (diskon dari interface Discount pelanggan)
         long subtotal = pesananService.hitungSubtotal(itemTable.getItems());
-        double persen = pesananService.persenDiskon(pelanggan);
+        int persen = pesananService.persenDiskon(pelanggan);
         long potongan = pesananService.hitungDiskon(pelanggan, subtotal);
 
         subtotalLabel.setText(Format.rupiah(subtotal));
-        diskonTitle.setText(persen == 0 ? "Diskon" : "Diskon Level " + pelanggan.getNomorLevel() + " (" + (int) persen + "%)");
+        diskonTitle.setText(persen == 0 ? "Diskon" : "Diskon Level " + pelanggan.getNomorLevel() + " (" + persen + "%)");
         diskonLabel.setText("-" + Format.rupiah(potongan));
         totalLabel.setText(Format.rupiah(subtotal - potongan));
     }

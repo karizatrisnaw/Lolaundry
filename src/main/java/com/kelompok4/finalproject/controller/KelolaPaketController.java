@@ -90,8 +90,8 @@ public class KelolaPaketController {
         isiOpsiEstimasi();
 
         String estimasi = estimasiCombo.getValue();
-        double min = Format.parseAngka(hargaMinField.getText());
-        double max = hargaMaxField.getText().isBlank() ? Double.MAX_VALUE : Format.parseAngka(hargaMaxField.getText());
+        long min = Format.parseAngka(hargaMinField.getText());
+        long max = hargaMaxField.getText().isBlank() ? Long.MAX_VALUE : Format.parseAngka(hargaMaxField.getText());
         String kunci = cariField.getText().trim().toLowerCase();
 
         List<Paket> hasil = ambilSemua().stream()

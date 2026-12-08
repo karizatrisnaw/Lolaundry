@@ -8,7 +8,7 @@ package com.kelompok4.finalproject.model;
 public interface Discount {
 
     /** Persen diskon (10, 15, atau 20 sesuai dump level). */
-    double getPersenDiskon();
+    int getPersenDiskon();
 
     /** Potongan rupiah dari total biaya, dihitung dari persen di atas. */
     long hitungDiskon(long total);

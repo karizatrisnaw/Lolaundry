@@ -56,7 +56,7 @@ public class PaketDialogController {
     @FXML
     private void handleSimpan() {
         String nama = namaField.getText().trim();
-        long harga = Math.round(Format.parseAngka(hargaField.getText()));
+        long harga = Format.parseAngka(hargaField.getText());
         int estimasi = Paket.parseEstimasi(estimasiField.getText());
 
         String err = Validasi.wajib(nama, "Nama paket");

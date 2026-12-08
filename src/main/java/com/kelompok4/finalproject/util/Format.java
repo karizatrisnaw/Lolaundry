@@ -18,13 +18,13 @@ public final class Format {
     private Format() { }
 
     /** Contoh: 45000 -> "Rp 45.000" */
-    public static String rupiah(double nilai) {
+    public static String rupiah(long nilai) {
         NumberFormat nf = NumberFormat.getIntegerInstance(INDONESIA);
-        return "Rp " + nf.format(Math.round(nilai));
+        return "Rp " + nf.format(nilai);
     }
 
     /** Contoh: 45000 -> "Rp. 45.000,00" (gaya tabel di desain) */
-    public static String rupiahDesimal(double nilai) {
+    public static String rupiahDesimal(long nilai) {
         NumberFormat nf = NumberFormat.getNumberInstance(INDONESIA);
         nf.setMinimumFractionDigits(2);
         nf.setMaximumFractionDigits(2);
@@ -45,17 +45,14 @@ public final class Format {
         return tanggal.format(TANGGAL_PANJANG);
     }
 
-    public static String angka(double nilai) {
-        if (nilai == Math.floor(nilai)) {
-            return String.valueOf((long) nilai);
-        }
+    public static String angka(long nilai) {
         return String.valueOf(nilai);
     }
 
-    /** Mengubah teks seperti "45.000" atau "45000" menjadi angka. Kosong = 0. */
-    public static double parseAngka(String teks) {
+    /** Mengubah teks seperti "45.000" atau "45000" menjadi angka bulat (long). Kosong = 0. */
+    public static long parseAngka(String teks) {
         String bersih = teks == null ? "" : teks.replaceAll("[^0-9]", "");
-        return bersih.isEmpty() ? 0 : Double.parseDouble(bersih);
+        return bersih.isEmpty() ? 0 : Long.parseLong(bersih);
     }
 
     /** Membuat DatePicker menampilkan tanggal dengan format dd/MM/yyyy. */

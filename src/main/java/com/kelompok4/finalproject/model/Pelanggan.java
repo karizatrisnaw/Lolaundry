@@ -73,7 +73,7 @@ public abstract class Pelanggan {
     }
 
     /** Persen diskon (0 untuk Lv0 atau null). */
-    public static double persenDiskonDari(Pelanggan pelanggan) {
+    public static int persenDiskonDari(Pelanggan pelanggan) {
         if (pelanggan instanceof Discount diskon) {
             return diskon.getPersenDiskon();
         }
@@ -97,8 +97,8 @@ public abstract class Pelanggan {
     public long getTotalTransaksi() { return totalTransaksi; }
     public void setTotalTransaksi(long totalTransaksi) { this.totalTransaksi = totalTransaksi; }
 
-    public void tambahTransaksi(double jumlah) {
-        this.totalTransaksi += Math.round(jumlah);
+    public void tambahTransaksi(long jumlah) {
+        this.totalTransaksi += jumlah;
     }
 
     public String getId() { return idPelanggan; }
