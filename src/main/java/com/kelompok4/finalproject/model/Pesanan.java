@@ -7,10 +7,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Baris tabel pesanan. Id_Pesanan berformat PS001.
- * Rincian paket ada di list detailPesanan (tabel detail_pesanan).
- */
 public class Pesanan {
     private String idPesanan;
     private Pelanggan pelanggan;
@@ -25,9 +21,6 @@ public class Pesanan {
 
     private final List<DetailPesanan> detailPesanan = new ArrayList<>();
 
-    /**
-     * Metode pembayaran hanya untuk layar Pembayaran, bukan kolom dump.
-     */
     private MetodePembayaran metodePembayaran;
 
     public Pesanan(String idPesanan, Pelanggan pelanggan, User user, LocalDate tanggalPemesanan) {
@@ -44,10 +37,6 @@ public class Pesanan {
         detailPesanan.add(detail);
     }
 
-    /**
-     * Hitung ulang Total_Biaya, Potongan_Harga, dan Total_Bayar
-     * dari detail + Discount level pelanggan.
-     */
     public void hitungUlang() {
         long jumlah = 0;
         for (DetailPesanan d : detailPesanan) {
@@ -70,7 +59,6 @@ public class Pesanan {
 
     public String getIdPesanan() { return idPesanan; }
 
-    /** Dipakai PesananDAO setelah insert: id final dibuat database di dalam transaksi. */
     public void setIdPesananDariDatabase(String idPesanan) {
         this.idPesanan = idPesanan;
         for (DetailPesanan d : detailPesanan) {
@@ -86,13 +74,8 @@ public class Pesanan {
 
     public StatusPesanan getStatusPesanan() { return statusPesanan; }
 
-    /** Isi status dari dump/database (bukan transisi di UI). */
     public void setStatusPesanan(StatusPesanan statusPesanan) { this.statusPesanan = statusPesanan; }
 
-    /**
-     * Ubah status dari layar Detail Pesanan.
-     * Hanya boleh maju satu tahap; kalau loncat atau mundur, lempar StatusTidakValidException.
-     */
     public void ubahStatus(StatusPesanan statusBaru) throws StatusTidakValidException {
         if (statusBaru == null || statusPesanan == statusBaru) {
             return;
@@ -108,7 +91,6 @@ public class Pesanan {
         this.statusPesanan = statusBaru;
     }
 
-    /** Cek uang diterima sebelum menandai lunas. */
     public void validasiUangDiterima(long uang) throws PembayaranKurangException {
         if (uang < totalBayar) {
             throw new PembayaranKurangException();
@@ -135,7 +117,6 @@ public class Pesanan {
     public MetodePembayaran getMetodePembayaran() { return metodePembayaran; }
     public void setMetodePembayaran(MetodePembayaran metodePembayaran) { this.metodePembayaran = metodePembayaran; }
 
-    /** Alias UI supaya controller lama tetap pendek. */
     public String getId() { return idPesanan; }
     public LocalDate getTanggal() { return tanggalPemesanan; }
     public StatusPesanan getStatus() { return statusPesanan; }

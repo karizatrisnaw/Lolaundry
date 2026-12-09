@@ -9,13 +9,8 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 
-/**
- * Titik awal aplikasi Lolaundry (JavaFX).
- * Main class untuk mvn javafx:run.
- */
 public class Main extends Application {
 
-    /** Ukuran frame di Figma. */
     public static final double LEBAR_DESAIN = 1440;
     public static final double TINGGI_DESAIN = 1024;
 
@@ -24,7 +19,6 @@ public class Main extends Application {
         StackPane root = new StackPane();
         Navigator.init(root);
 
-        // Ukuran jendela mengikuti desain, tapi tidak lebih besar dari layar
         Rectangle2D layar = Screen.getPrimary().getVisualBounds();
         double lebar = Math.min(LEBAR_DESAIN, layar.getWidth());
         double tinggi = Math.min(TINGGI_DESAIN, layar.getHeight());

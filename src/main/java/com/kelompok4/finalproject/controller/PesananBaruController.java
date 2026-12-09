@@ -39,7 +39,6 @@ public class PesananBaruController {
     @FXML private SidebarController sidebarController;
     @FXML private TopBarController topBarController;
 
-    // 1. Data pelanggan
     @FXML private javafx.scene.control.TextField cariPelangganField;
     @FXML private Label pelangganError;
     @FXML private Label idPelangganLabel;
@@ -47,7 +46,6 @@ public class PesananBaruController {
     @FXML private Label hpPelangganLabel;
     @FXML private Label levelPelangganLabel;
 
-    // 2. Buat pesanan
     @FXML private ComboBox<Paket> paketCombo;
     @FXML private Spinner<Integer> beratSpinner;
     @FXML private DatePicker tanggalPicker;
@@ -104,13 +102,11 @@ public class PesananBaruController {
         TableHelper.aksiHapusUbah(aksiCol, "trash-gray", "edit-gray", this::hapusItem, this::ubahItem);
         TableHelper.lebarKolom(itemTable, 0.06, 0.28, 0.18, 0.14, 0.20, 0.14);
 
-        // catatan maksimal 100 karakter + penghitung
         catatanArea.setTextFormatter(new TextFormatter<String>(c ->
             c.getControlNewText().length() <= MAKS_CATATAN ? c : null));
         catatanArea.textProperty().addListener((o, lama, baru) ->
             catatanCounter.setText(baru.length() + "/" + MAKS_CATATAN));
 
-        // ikon radio di tombol pilihan pembayaran
         bayarSekarangButton.selectedProperty().addListener((o, a, b) -> perbaruiRadio());
         bayarNantiButton.selectedProperty().addListener((o, a, b) -> perbaruiRadio());
         perbaruiRadio();
@@ -197,8 +193,6 @@ public class PesananBaruController {
         hitungTotal();
     }
 
-    // ------------------------------------------------------------ pelanggan
-
     @FXML
     private void handleCariPelanggan() {
         String kunci = cariPelangganField.getText();
@@ -234,8 +228,6 @@ public class PesananBaruController {
         levelPelangganLabel.setText(pelanggan == null ? "-" : "lvl " + pelanggan.getNomorLevel());
     }
 
-    // ------------------------------------------------------------ item pesanan
-
     @FXML
     private void handleTambahItem() {
         Paket paket = paketCombo.getValue();
@@ -243,12 +235,10 @@ public class PesananBaruController {
             tampilkanError(itemError, "Pilih paket terlebih dahulu.");
             return;
         }
-        // kalau spinner diketik manual, teksnya yang dicek (bisa huruf / 0 / minus)
         String beratTeks = beratSpinner.isEditable()
             ? beratSpinner.getEditor().getText()
             : String.valueOf(beratSpinner.getValue());
         try {
-            // id detail dibuat database saat pesanan disimpan
             itemTable.getItems().add(pesananService.buatItem(paket, beratTeks));
         } catch (BeratTidakValidException e) {
             tampilkanError(itemError, e.getMessage());
@@ -268,7 +258,6 @@ public class PesananBaruController {
         hitungTotal();
     }
 
-    /** Mengubah item: datanya dikembalikan ke form lalu dihapus dari tabel. */
     private void ubahItem(DetailPesanan item) {
         paketCombo.setValue(item.getPaket());
         beratSpinner.getValueFactory().setValue(item.getBerat());
@@ -276,7 +265,6 @@ public class PesananBaruController {
     }
 
     private void hitungTotal() {
-        // hitungan lewat service (diskon dari interface Discount pelanggan)
         long subtotal = pesananService.hitungSubtotal(itemTable.getItems());
         int persen = pesananService.persenDiskon(pelanggan);
         long potongan = pesananService.hitungDiskon(pelanggan, subtotal);
@@ -290,7 +278,6 @@ public class PesananBaruController {
     private void perbaruiRadio() {
         bayarSekarangButton.setGraphic(radio(bayarSekarangButton.isSelected()));
         bayarNantiButton.setGraphic(radio(bayarNantiButton.isSelected()));
-        // salah satu harus selalu terpilih
         if (!bayarSekarangButton.isSelected() && !bayarNantiButton.isSelected()) {
             bayarNantiButton.setSelected(true);
         }
@@ -302,8 +289,6 @@ public class PesananBaruController {
         img.setFitHeight(40);
         return img;
     }
-
-    // ------------------------------------------------------------ simpan
 
     @FXML
     private void handleSimpan() {
@@ -344,7 +329,6 @@ public class PesananBaruController {
 
         Pesanan pesanan;
         try {
-            // hanya siapkan objek di memori (belum INSERT ke database sampai tombol "Lanjut" ditekan)
             pesanan = pesananService.siapkanPesanan(pelanggan, Session.getPengguna(), tgl,
                 catatanArea.getText(), List.copyOf(itemTable.getItems()));
         } catch (SQLException e) {

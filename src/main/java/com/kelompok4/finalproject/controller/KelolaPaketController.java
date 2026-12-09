@@ -37,7 +37,6 @@ public class KelolaPaketController {
     @FXML private TableColumn<Paket, String> estimasiCol;
     @FXML private TableColumn<Paket, String> aksiCol;
 
-    // Data paket dibaca/ditulis lewat PaketDAO.
     private final PaketDAO paketDAO = new PaketDAO();
     private Pager<Paket> pager;
 
@@ -59,7 +58,6 @@ public class KelolaPaketController {
         muatUlang();
     }
 
-    /** Isi dropdown filter estimasi dari data di database. */
     private void isiOpsiEstimasi() {
         String terpilih = estimasiCombo.getValue();
         java.util.LinkedHashSet<String> opsi = new java.util.LinkedHashSet<>();
@@ -75,7 +73,6 @@ public class KelolaPaketController {
         }
     }
 
-    /** Ambil semua paket dari MySQL. Kalau gagal, tampilkan Alert dan kembalikan list kosong. */
     private List<Paket> ambilSemua() {
         try {
             return paketDAO.getAll();
@@ -85,7 +82,6 @@ public class KelolaPaketController {
         }
     }
 
-    /** Menerapkan filter estimasi, rentang harga, dan nama paket (filter tetap di Java). */
     private void muatUlang() {
         isiOpsiEstimasi();
 
@@ -141,7 +137,6 @@ public class KelolaPaketController {
             });
     }
 
-    /** Dipertahankan supaya pemanggil lama tetap jalan; isinya memakai Pesan.errorSql (gaya Alert seragam). */
     static void tampilkanErrorSql(String judul, SQLException e) {
         Pesan.errorSql(judul, e);
     }

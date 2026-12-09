@@ -16,7 +16,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Kelola Petugas (khusus admin): lihat, cari, tambah, ubah, hapus petugas dari tabel users. */
 public class KelolaPetugasController {
 
     @FXML private VBox sidebar;
@@ -48,7 +47,6 @@ public class KelolaPetugasController {
         TableHelper.teks(usernameCol, u -> UserDAO.denganAt(u.getUsername()));
         TableHelper.teks(hpCol, User::getNoHp);
         TableHelper.teks(emailCol, User::getEmail);
-        // kolom Aksi: ikon & ukuran sama persis dengan Kelola Pelanggan
         TableHelper.aksiHapusUbah(aksiCol, "trash", "edit", this::hapus, this::ubah);
         TableHelper.lebarKolom(petugasTable, 0.12, 0.21, 0.18, 0.18, 0.21, 0.10);
 
@@ -57,7 +55,6 @@ public class KelolaPetugasController {
         muatUlang();
     }
 
-    /** Ambil ulang dari database. */
     private void muatUlang() {
         try {
             semua = userDAO.getAllPetugas();
@@ -68,7 +65,6 @@ public class KelolaPetugasController {
         saring();
     }
 
-    /** Saring sesuai kata kunci tanpa query ulang. */
     private void saring() {
         String k = cariField.getText().trim().toLowerCase();
         pager.setData(semua.stream()

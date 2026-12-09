@@ -4,9 +4,6 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<!-- Kelola Petugas (Figma node 98:180).
-     Perubahan: kolom Password diganti kolom Aksi (ikon hapus & ubah) seperti Kelola Pelanggan (116:277).
-     Password hanya ada di pop up petugas, disamarkan. -->
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.kelompok4.finalproject.controller.KelolaPetugasController"
             styleClass="page">
@@ -20,7 +17,6 @@
                 <VBox spacing="20">
                     <padding><Insets top="28" left="56" right="56" bottom="24"/></padding>
 
-                    <!-- pencarian & tombol tambah, sama seperti Kelola Pelanggan -->
                     <HBox spacing="12" alignment="CENTER_RIGHT" minHeight="48">
                         <TextField fx:id="cariField" styleClass="input" promptText="Cari nama / ID / username..." prefWidth="320" prefHeight="40"/>
                         <Button styleClass="btn-primary" text="+ Tambah Petugas" onAction="#handleTambah" prefHeight="40"/>

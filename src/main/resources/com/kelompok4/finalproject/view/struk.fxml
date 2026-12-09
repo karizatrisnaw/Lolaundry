@@ -4,7 +4,6 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<!-- Pop up struk "Cetak sebelum bayar" (Figma node 115:1939) -->
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.kelompok4.finalproject.controller.StrukController"
       styleClass="popup, struk" stylesheets="@../css/struk.css" prefWidth="397">

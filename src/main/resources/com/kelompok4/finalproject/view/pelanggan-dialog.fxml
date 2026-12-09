@@ -4,7 +4,6 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<!-- Pop up "Tambah Pelanggan" (134:793) dan "Edit Informasi Pelanggan" (135:838) -->
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.kelompok4.finalproject.controller.PelangganDialogController"
       styleClass="popup" prefWidth="494">

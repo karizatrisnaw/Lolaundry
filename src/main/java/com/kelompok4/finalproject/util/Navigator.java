@@ -12,13 +12,7 @@ import java.net.URL;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
-/**
- * Mengatur perpindahan layar dan pop up.
- *
- * Semua layar ditaruh di dalam satu StackPane (root). Pop up ditampilkan
- * di atas layar yang sedang aktif, dan layar di belakangnya dibuat blur
- * seperti di desain Figma.
- */
+
 public final class Navigator {
     private static StackPane root;
     private static Node halamanAktif;
@@ -35,7 +29,6 @@ public final class Navigator {
     public static String getNamaHalamanAktif() { return namaHalamanAktif; }
     public static String getHalamanSebelumnya() { return halamanSebelumnya; }
 
-    /** Pindah ke layar lain, contoh: Navigator.goTo("dashboard-admin"). */
     public static <T> T goTo(String namaFxml) {
         halamanSebelumnya = namaHalamanAktif;
         namaHalamanAktif = namaFxml;
@@ -47,13 +40,11 @@ public final class Navigator {
         return loader.getController();
     }
 
-    /** Menampilkan pop up utama (menggantikan pop up sebelumnya jika ada) dan mengembalikan controller-nya. */
     public static <T> T showPopup(String namaFxml) {
         closeAllPopups();
         return pushPopup(namaFxml);
     }
 
-    /** Menumpuk pop up baru di atas pop up yang sedang terbuka (misal alert validasi di atas modal). */
     public static <T> T pushPopup(String namaFxml) {
         FXMLLoader loader = loader(namaFxml);
         Parent popup = load(loader);

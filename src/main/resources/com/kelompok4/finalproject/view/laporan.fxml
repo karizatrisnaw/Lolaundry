@@ -4,7 +4,6 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<!-- Laporan (Figma node 82:121) -->
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.kelompok4.finalproject.controller.LaporanController"
             styleClass="page" stylesheets="@../css/laporan.css">
@@ -18,7 +17,6 @@
                 <VBox spacing="28">
                     <padding><Insets top="30" left="48" right="52" bottom="36"/></padding>
 
-                    <!-- filter tanggal -->
                     <HBox styleClass="lap-card" alignment="BOTTOM_LEFT" spacing="16" minHeight="132">
                         <VBox spacing="8" alignment="BOTTOM_LEFT">
                             <Label styleClass="lap-label" text="Dari tanggal"/>
@@ -39,7 +37,6 @@
                         </HBox>
                     </HBox>
 
-                    <!-- tiga kartu ringkasan (rata tengah & seimbang) -->
                     <HBox spacing="24" alignment="CENTER">
                         <VBox styleClass="lap-card, lap-stat" alignment="CENTER" HBox.hgrow="ALWAYS" maxWidth="Infinity">
                             <Label styleClass="lap-stat-title" text="Jumlah Pesanan" wrapText="true"/>
@@ -55,7 +52,6 @@
                         </VBox>
                     </HBox>
 
-                    <!-- rekap per tanggal -->
                     <VBox styleClass="lap-card, lap-rekap">
                         <VBox.margin><Insets bottom="8"/></VBox.margin>
                         <Label fx:id="rekapJudul" styleClass="lap-rekap-title"/>

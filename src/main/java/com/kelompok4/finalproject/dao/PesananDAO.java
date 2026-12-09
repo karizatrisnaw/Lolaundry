@@ -19,13 +19,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Tabel pesanan (JOIN pelanggan, level, users) + detail_pesanan.
- * Id pesanan: PS001, PS002, ...
- *
- * Yang paling penting di sini: insert() menyimpan pesanan DAN semua detailnya dalam SATU transaksi.
- * Kalau salah satu detail gagal, pesanan ikut dibatalkan (rollback), jadi tidak ada pesanan tanpa isi.
- */
 public class PesananDAO {
 
     private final DetailPesananDAO detailDAO = new DetailPesananDAO();
@@ -55,7 +48,6 @@ public class PesananDAO {
         return p;
     }
 
-    /** Jalankan query pesanan, lalu tempelkan detailnya. */
     private List<Pesanan> query(String where, Object... nilai) throws SQLException {
         Map<String, Pesanan> hasil = new LinkedHashMap<>();
         try (Connection conn = Koneksi.getConnection()) {
@@ -83,7 +75,6 @@ public class PesananDAO {
         return new ArrayList<>(hasil.values());
     }
 
-    /** Semua pesanan, terbaru di atas. */
     public List<Pesanan> getAll() throws SQLException {
         return query("");
     }
@@ -96,7 +87,6 @@ public class PesananDAO {
         return hasil.isEmpty() ? null : hasil.get(0);
     }
 
-    /** Pesanan dengan tanggal di antara dari..sampai (termasuk kedua tanggal). */
     public List<Pesanan> getByTanggal(LocalDate dari, LocalDate sampai) throws SQLException {
         return query(" WHERE ps.Tanggal_Pemesanan BETWEEN ? AND ?", Date.valueOf(dari), Date.valueOf(sampai));
     }
@@ -107,10 +97,6 @@ public class PesananDAO {
         }
     }
 
-    /**
-     * Simpan pesanan baru + semua detailnya dalam satu transaksi.
-     * Id pesanan dan id detail dibuat otomatis di dalam transaksi lalu diisikan ke objek.
-     */
     public void insert(Pesanan p) throws SQLException {
         try (Connection conn = Koneksi.getConnection()) {
             conn.setAutoCommit(false);
@@ -146,10 +132,6 @@ public class PesananDAO {
         }
     }
 
-    /**
-     * Hapus pesanan yang masih Belum Dibayar beserta detailnya (dipakai saat pengguna kembali
-     * dari halaman Pembayaran ke form Pesanan Baru untuk mengedit ulang draft).
-     */
     public void deleteBelumDibayar(String idPesanan) throws SQLException {
         if (idPesanan == null || idPesanan.isBlank()) {
             return;
@@ -200,11 +182,6 @@ public class PesananDAO {
         }
     }
 
-    /**
-     * Tandai pesanan lunas + tambah Total_Transaksi pelanggan (dan naik level kalau ambangnya tercapai).
-     * Dua tabel diubah, jadi satu transaksi. Hanya mengubah pesanan yang masih Belum Dibayar,
-     * supaya pesanan yang sama tidak bisa dibayar dua kali.
-     */
     public void updateBayar(Pesanan p) throws SQLException {
         try (Connection conn = Koneksi.getConnection()) {
             conn.setAutoCommit(false);
@@ -233,8 +210,6 @@ public class PesananDAO {
         }
     }
 
-    // ------------------------------------------------------------------ angka ringkasan dashboard (laporan pindah ke LaporanDAO)
-
     private long angka(String sql, Object... nilai) throws SQLException {
         try (Connection conn = Koneksi.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -246,8 +221,6 @@ public class PesananDAO {
             }
         }
     }
-
-
 
     public long countByStatus(StatusPesanan status) throws SQLException {
         return angka("SELECT COUNT(*) FROM pesanan WHERE Status_Pesanan = ?", status.toDb());

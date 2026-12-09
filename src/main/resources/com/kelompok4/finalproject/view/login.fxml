@@ -5,24 +5,20 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<!-- Layar Login (Figma node 20:2) -->
 <AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.kelompok4.finalproject.controller.LoginController"
             styleClass="page" stylesheets="@../css/login.css">
 
-    <!-- teks sambutan di kiri -->
     <VBox spacing="40" AnchorPane.leftAnchor="71" AnchorPane.topAnchor="238">
         <Label styleClass="welcome-title" text="Selamat Datang di Lolaundry" wrapText="true" prefWidth="395"/>
         <Label styleClass="welcome-subtitle" text="Kelola pesanan laundry dengan mudah dan cepat!" wrapText="true" prefWidth="437"/>
     </VBox>
 
-    <!-- dua bentuk ungu membulat di kanan -->
     <Region styleClass="shape-back" prefWidth="1028" prefHeight="1025"
             AnchorPane.rightAnchor="-131" AnchorPane.topAnchor="67"/>
     <Region styleClass="shape-front" prefWidth="1028" prefHeight="1025"
             AnchorPane.rightAnchor="-200" AnchorPane.topAnchor="-3"/>
 
-    <!-- form login -->
     <VBox alignment="TOP_CENTER" prefWidth="630" AnchorPane.rightAnchor="90" AnchorPane.topAnchor="218">
         <ImageView fitWidth="152" fitHeight="152" preserveRatio="true">
             <Image url="@../images/account-circle.png"/>

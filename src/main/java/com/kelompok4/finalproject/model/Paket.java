@@ -1,10 +1,5 @@
 package com.kelompok4.finalproject.model;
 
-/**
- * Baris tabel paket.
- * Id_Paket berformat PA001. Estimasi_Pengerjaan di dump adalah int (hari),
- * tanpa satuan jam/hari terpisah.
- */
 public class Paket {
     private String idPaket;
     private String namaPaket;
@@ -30,20 +25,14 @@ public class Paket {
     public int getEstimasiPengerjaan() { return estimasiPengerjaan; }
     public void setEstimasiPengerjaan(int estimasiPengerjaan) { this.estimasiPengerjaan = estimasiPengerjaan; }
 
-    /** Alias UI. */
     public String getId() { return idPaket; }
     public String getNama() { return namaPaket; }
     public void setNama(String nama) { this.namaPaket = nama; }
 
-    /** Teks tabel/form: "2 Hari". Dump hanya menyimpan angkanya. */
     public String getEstimasiTeks() {
         return estimasiPengerjaan + " Hari";
     }
 
-    /**
-     * Membaca isian form seperti "2", "2 Hari", atau "3 hari".
-     * Angka saja dianggap hari.
-     */
     public void setEstimasiDariTeks(String teks) {
         this.estimasiPengerjaan = parseEstimasi(teks);
     }

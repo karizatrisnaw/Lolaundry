@@ -11,15 +11,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Tabel pelanggan JOIN level.
- * Objek dibuat lewat factory Pelanggan.buat(Id_Level, ...), jadi hasilnya otomatis
- * PelangganLv0 / Lv1 / Lv2 / Lv3 sesuai levelnya (inilah polimorfisme dari database).
- * Id pelanggan: LA001, LA002, ...
- */
 public class PelangganDAO {
 
-    /** Kolom yang dipilih di semua query pelanggan (dipakai juga oleh PesananDAO). */
     static final String KOLOM =
         "pl.Id_Pelanggan, pl.Nama_Pelanggan, pl.NoHP_Pelanggan, pl.Id_Level, pl.Total_Transaksi,"
         + " lv.NamaLevel, lv.Discount, lv.MinTransaksi";
@@ -83,10 +76,6 @@ public class PelangganDAO {
         }
     }
 
-    /**
-     * Dipakai layar Pesanan Baru: isian bisa id (LA001) atau no HP persis.
-     * Kalau tidak ketemu, coba nama yang mengandung kata kunci (ambil yang pertama).
-     */
     public Pelanggan cariSatu(String kunci) throws SQLException {
         if (kunci == null || kunci.isBlank()) {
             return null;
@@ -107,11 +96,11 @@ public class PelangganDAO {
         }
     }
 
-    public long count() throws SQLException {
+    public int count() throws SQLException {
         try (Connection conn = Koneksi.getConnection();
              PreparedStatement ps = conn.prepareStatement("SELECT COUNT(*) FROM pelanggan");
              ResultSet rs = ps.executeQuery()) {
-            return rs.next() ? rs.getLong(1) : 0;
+            return rs.next() ? rs.getInt(1) : 0;
         }
     }
 
@@ -121,7 +110,6 @@ public class PelangganDAO {
         }
     }
 
-    /** Pelanggan baru selalu mulai dari Level 0 dengan Total_Transaksi 0. */
     public void insert(String id, String nama, String noHp) throws SQLException {
         String sql = "INSERT INTO pelanggan (Id_Pelanggan, Nama_Pelanggan, NoHP_Pelanggan, Id_Level, Total_Transaksi)"
             + " VALUES (?, ?, ?, 'L000', 0)";
@@ -134,7 +122,6 @@ public class PelangganDAO {
         }
     }
 
-    /** Edit hanya nama dan no HP; level & total transaksi diatur sistem lewat pembayaran. */
     public void update(String id, String nama, String noHp) throws SQLException {
         String sql = "UPDATE pelanggan SET Nama_Pelanggan = ?, NoHP_Pelanggan = ? WHERE Id_Pelanggan = ?";
         try (Connection conn = Koneksi.getConnection();

@@ -42,7 +42,6 @@ public class DashboardAdminController {
         sidebarController.setActive("dashboard-admin");
         DashboardSupport.pasangToggleSidebar(sidebar, topBarController);
 
-
         TableHelper.teks(idCol, Pesanan::getId);
         TableHelper.teks(tanggalCol, p -> Format.tanggal(p.getTanggal()));
         TableHelper.teks(namaCol, p -> p.getPelanggan().getNama());
@@ -53,7 +52,6 @@ public class DashboardAdminController {
         TableHelper.badge(bayarCol, p -> p.isLunas() ? "badge-green" : "badge-red");
         TableHelper.lebarKolom(pesananTable, 0.12, 0.12, 0.33, 0.13, 0.13, 0.17);
 
-        // semua angka dari database: pesanan hari ini, pendapatan bulan ini (yang sudah dibayar)
         try {
             DashboardService.RingkasanAdmin r = dashboardService.admin(LocalDate.now());
             pesananHariIniLabel.setText(String.valueOf(r.pesananHariIni()));

@@ -25,10 +25,8 @@ public class LaporanService {
         @Override public String toString() { return label; }
     }
 
-    /** Hasil kartu ringkasan + rekap per tanggal (tampilan default). */
     public record Laporan(LocalDate dari, LocalDate sampai, long jumlahPesanan, long pendapatan,
                           List<RekapHarian> perTanggal) {
-        /** Rata-rata pendapatan per pesanan (pesanan yang belum dibayar ikut dihitung sebagai pembagi). */
         public long rataRata() {
             return jumlahPesanan == 0 ? 0 : pendapatan / jumlahPesanan;
         }
@@ -36,7 +34,6 @@ public class LaporanService {
 
     private final LaporanDAO laporanDAO = new LaporanDAO();
 
-    /** Kalau tanggal terbalik, ditukar dulu supaya dari <= sampai. */
     public LocalDate[] normalisasi(LocalDate dari, LocalDate sampai) {
         if (dari.isAfter(sampai)) {
             return new LocalDate[]{sampai, dari};
@@ -84,7 +81,6 @@ public class LaporanService {
         return laporanDAO.countByTanggal(t[0], t[1]);
     }
 
-    /** Default awal filter: tanggal pesanan pertama di database (atau awal bulan ini kalau kosong). */
     public LocalDate tanggalAwalDefault() throws SQLException {
         LocalDate pertama = laporanDAO.tanggalPertama();
         LocalDate awalBulan = LocalDate.now().withDayOfMonth(1);

@@ -5,7 +5,6 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<!-- Dashboard Petugas (Figma node 39:298) -->
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.kelompok4.finalproject.controller.DashboardPetugasController"
             styleClass="page" stylesheets="@../css/dashboard.css">
@@ -22,7 +21,6 @@
                     <Label styleClass="greeting" text="Selamat datang, Petugas!"/>
                     <Label styleClass="greeting-sub" text="Kelola pesanan laundry dengan mudah dan cepat"/>
 
-                    <!-- 4 kartu jumlah pesanan per status -->
                     <HBox spacing="24">
                         <VBox.margin><Insets top="22" left="5"/></VBox.margin>
                         <HBox styleClass="stat-card" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
@@ -55,7 +53,6 @@
                         </HBox>
                     </HBox>
 
-                    <!-- 4 kartu menu cepat -->
                     <HBox spacing="24">
                         <VBox.margin><Insets top="28" left="5"/></VBox.margin>
                         <VBox styleClass="card, card-clickable, menu-card" HBox.hgrow="ALWAYS" onMouseClicked="#bukaPelanggan">
@@ -84,7 +81,6 @@
                         </VBox>
                     </HBox>
 
-                    <!-- tabel pesanan terbaru dengan tombol "Lihat Selengkapnya" di bagian bawah -->
                     <VBox styleClass="card, recent-card">
                         <VBox.margin><Insets top="34" left="2" right="3"/></VBox.margin>
                         <Label styleClass="recent-title" text="Pesanan Terbaru"/>

@@ -1,11 +1,5 @@
 package com.kelompok4.finalproject.model;
 
-/**
- * Kelas induk PELANGGAN (slide Hierarki Pelanggan).
- * Pelanggan bukan user: tidak login, hanya data master + level.
- * Turunannya: PelangganLv0, PelangganLv1, PelangganLv2, PelangganLv3.
- * Buat objek lewat factory buat(...), jangan mengetik new PelangganLvX di controller.
- */
 public abstract class Pelanggan {
 
     private String idPelanggan;
@@ -23,11 +17,6 @@ public abstract class Pelanggan {
         this.totalTransaksi = totalTransaksi;
     }
 
-    /**
-     * Factory: pilih subclass yang tepat menurut Id_Level (L000–L003).
-     * Dipakai PelangganDAO saat membaca baris pelanggan JOIN level.
-     * Parameter level boleh null; kalau null, dibuatkan Level tampilan dari id-nya.
-     */
     public static Pelanggan buat(String idLevel, String idPelanggan, String namaPelanggan,
                                  String noHpPelanggan, long totalTransaksi) {
         return buat(idLevel, idPelanggan, namaPelanggan, noHpPelanggan, totalTransaksi, null);
@@ -45,7 +34,6 @@ public abstract class Pelanggan {
         };
     }
 
-    /** L001, l001, atau 1 dianggap L001. Kosong atau tidak dikenali menjadi L000. */
     public static String normalisasiIdLevel(String idLevel) {
         if (idLevel == null) {
             return "L000";
@@ -61,10 +49,6 @@ public abstract class Pelanggan {
         return "L000";
     }
 
-    /**
-     * Hitung potongan lewat interface Discount.
-     * Lv0 tidak mengimplementasi Discount, jadi hasilnya 0.
-     */
     public static long diskonDari(Pelanggan pelanggan, long total) {
         if (pelanggan instanceof Discount diskon) {
             return diskon.hitungDiskon(total);
@@ -72,7 +56,6 @@ public abstract class Pelanggan {
         return 0;
     }
 
-    /** Persen diskon (0 untuk Lv0 atau null). */
     public static int persenDiskonDari(Pelanggan pelanggan) {
         if (pelanggan instanceof Discount diskon) {
             return diskon.getPersenDiskon();
@@ -89,7 +72,6 @@ public abstract class Pelanggan {
     public String getNoHpPelanggan() { return noHpPelanggan; }
     public void setNoHpPelanggan(String noHpPelanggan) { this.noHpPelanggan = noHpPelanggan; }
 
-    /** Level untuk tampilan (nama, nomor). Perhitungan diskon tidak lewat sini. */
     public Level getLevel() { return level; }
 
     public String getIdLevel() { return level == null ? null : level.getIdLevel(); }
@@ -108,7 +90,6 @@ public abstract class Pelanggan {
     public void setNama(String nama) { this.namaPelanggan = nama; }
     public void setNoHp(String noHp) { this.noHpPelanggan = noHp; }
 
-    /** Nomor level untuk teks UI "lvl 1" / "Level 1". */
     public int getNomorLevel() {
         return level == null ? 0 : level.getNomor();
     }

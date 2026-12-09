@@ -9,15 +9,10 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 
-/**
- * Sidebar yang dipakai di semua layar.
- * Menu admin dan petugas berbeda, sesuai desain Figma.
- */
 public class SidebarController {
 
     @FXML private VBox menuBox;
 
-    /** Data satu menu: teks, ikon, dan nama file FXML tujuannya. */
     private record Menu(String teks, String ikon, String halaman) { }
 
     private static final Menu[] MENU_ADMIN = {
@@ -57,7 +52,6 @@ public class SidebarController {
         }
     }
 
-    /** Menandai menu yang sedang dibuka (warna latar lebih terang). */
     public void setActive(String halaman) {
         for (var node : menuBox.getChildren()) {
             node.getStyleClass().remove("active");

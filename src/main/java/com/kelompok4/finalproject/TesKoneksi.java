@@ -4,7 +4,6 @@ import java.sql.Connection;
 
 import com.kelompok4.finalproject.util.Koneksi;
 
-
 public class TesKoneksi {
     public static void main(String[] args) {
         try (Connection c = Koneksi.getConnection()) {

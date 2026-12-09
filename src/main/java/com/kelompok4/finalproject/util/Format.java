@@ -8,7 +8,6 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
-/** Kumpulan fungsi bantu untuk memformat angka dan tanggal. */
 public final class Format {
     private static final Locale INDONESIA = Locale.forLanguageTag("id-ID");
     private static final DateTimeFormatter TANGGAL = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -17,13 +16,11 @@ public final class Format {
 
     private Format() { }
 
-    /** Contoh: 45000 -> "Rp 45.000" */
     public static String rupiah(long nilai) {
         NumberFormat nf = NumberFormat.getIntegerInstance(INDONESIA);
         return "Rp " + nf.format(nilai);
     }
 
-    /** Contoh: 45000 -> "Rp. 45.000,00" (gaya tabel di desain) */
     public static String rupiahDesimal(long nilai) {
         NumberFormat nf = NumberFormat.getNumberInstance(INDONESIA);
         nf.setMinimumFractionDigits(2);
@@ -35,12 +32,10 @@ public final class Format {
         return tanggal.format(TANGGAL);
     }
 
-    /** Format pendek seperti di tabel Figma Dashboard Petugas / Daftar Pesanan: 21/10/26. */
     public static String tanggalPendek(LocalDate tanggal) {
         return tanggal.format(TANGGAL_PENDEK);
     }
 
-    /** Contoh: "Sabtu, 12 Mei 2027" */
     public static String tanggalPanjang(LocalDate tanggal) {
         return tanggal.format(TANGGAL_PANJANG);
     }
@@ -49,13 +44,11 @@ public final class Format {
         return String.valueOf(nilai);
     }
 
-    /** Mengubah teks seperti "45.000" atau "45000" menjadi angka bulat (long). Kosong = 0. */
     public static long parseAngka(String teks) {
         String bersih = teks == null ? "" : teks.replaceAll("[^0-9]", "");
         return bersih.isEmpty() ? 0 : Long.parseLong(bersih);
     }
 
-    /** Membuat DatePicker menampilkan tanggal dengan format dd/MM/yyyy. */
     public static void pasangFormatTanggal(DatePicker picker) {
         picker.setConverter(new StringConverter<>() {
             @Override

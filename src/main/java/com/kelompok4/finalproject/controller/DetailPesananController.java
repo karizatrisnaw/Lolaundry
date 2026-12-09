@@ -20,7 +20,6 @@ import javafx.scene.control.TableView;
 
 import java.sql.SQLException;
 
-/** Pop up detail pesanan. Petugas bisa mengubah status, admin hanya melihat. */
 public class DetailPesananController {
 
     @FXML private Label idLabel;
@@ -61,7 +60,6 @@ public class DetailPesananController {
         c.isi();
     }
 
-    /** Mode khusus dari Pesanan Baru (Bayar Sekarang): tombol "Lanjut" ke halaman Pembayaran. */
     public static void tampilkanBayarLangsung(Pesanan pesanan, Runnable aksiLanjut) {
         DetailPesananController c = Navigator.showPopup("detail-pesanan");
         c.pesanan = pesanan;
@@ -87,7 +85,6 @@ public class DetailPesananController {
         statusCombo.getItems().setAll(StatusPesanan.values());
         DropKategori.pasang(statusCombo);
 
-        // admin hanya melihat, yang boleh mengubah status adalah petugas
         boolean bolehUbah = !Session.isAdmin();
         statusCombo.setVisible(bolehUbah);
         simpanButton.setVisible(bolehUbah);
@@ -126,7 +123,6 @@ public class DetailPesananController {
         }
         if (statusCombo.getValue() != null) {
             try {
-                // aturan maju satu tahap dicek di Pesanan.ubahStatus, lalu disimpan ke database
                 new PesananService().ubahStatus(pesanan, statusCombo.getValue());
             } catch (StatusTidakValidException e) {
                 ConfirmController.peringatanTengah("Status Tidak Valid", e.getMessage());

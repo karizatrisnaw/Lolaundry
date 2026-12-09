@@ -4,7 +4,6 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<!-- Pop up "Tambah Paket" dan "Edit Informasi Paket" (seragam dengan pelanggan-dialog & petugas-dialog) -->
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.kelompok4.finalproject.controller.PaketDialogController"
       styleClass="popup" prefWidth="520">

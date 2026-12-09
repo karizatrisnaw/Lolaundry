@@ -13,7 +13,6 @@ import javafx.scene.layout.VBox;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
-/** Pop up struk yang bisa dicetak ke printer. */
 public class StrukController {
 
     @FXML private VBox kertas;

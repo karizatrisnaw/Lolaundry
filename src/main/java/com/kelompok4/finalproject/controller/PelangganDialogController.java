@@ -12,7 +12,6 @@ import javafx.scene.control.TextField;
 
 import java.sql.SQLException;
 
-/** Pop up tambah / edit pelanggan. */
 public class PelangganDialogController {
 
     @FXML private Label judulLabel;
@@ -25,10 +24,9 @@ public class PelangganDialogController {
     @FXML private Button simpanButton;
 
     private final PelangganDAO pelangganDAO = new PelangganDAO();
-    private Pelanggan pelanggan;   // null = mode tambah
+    private Pelanggan pelanggan;
     private Runnable setelahSimpan;
 
-    /** pelanggan == null berarti menambah pelanggan baru. */
     public static void tampilkan(Pelanggan pelanggan, Runnable setelahSimpan) {
         PelangganDialogController c = Navigator.showPopup("pelanggan-dialog");
         c.pelanggan = pelanggan;
@@ -67,7 +65,6 @@ public class PelangganDialogController {
 
         try {
             if (pelanggan == null) {
-                // id dibuat ulang saat simpan supaya tidak bentrok kalau ada yang menambah bersamaan
                 pelangganDAO.insert(pelangganDAO.generateNextId(), nama, hp);
             } else {
                 pelangganDAO.update(pelanggan.getId(), nama, hp);

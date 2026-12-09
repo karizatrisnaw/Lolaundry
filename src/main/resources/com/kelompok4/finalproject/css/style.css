@@ -1,22 +1,11 @@
 @import url("fonts.css");
 
-/* =====================================================================
-   Lolaundry - style global (warna & font diambil dari Figma)
-   ---------------------------------------------------------------------
-   Ungu utama      #7c4789      Ungu gelap (border)  #543e5c
-   Lilac header    #c4aff0      Ungu terang (aksen)  #a980e4
-   Latar halaman   #f9f5f7      Kartu abu            #e3e2e3
-   Baris tabel     #d9d9d9      Input                #fff6f6
-   Teks terang     #f4ecff      Teks gelap           #433a45
-   ===================================================================== */
-
 .root {
     -fx-font-family: "Poppins Medium", "Poppins", "Arial";
     -fx-font-size: 14px;
     -fx-background-color: #f9f5f7;
 }
 
-/* ---------- jenis huruf (Poppins) ---------- */
 .f-light     { -fx-font-family: "Poppins Light"; }
 .f-regular   { -fx-font-family: "Poppins"; -fx-font-weight: normal; }
 .f-medium    { -fx-font-family: "Poppins Medium"; }
@@ -34,7 +23,6 @@
 .page-scroll, .page-scroll > .viewport { -fx-background-color: #f9f5f7; -fx-background: #f9f5f7; }
 .page-scroll { -fx-padding: 0; -fx-background-insets: 0; }
 
-/* ---------- header lilac di atas ---------- */
 .top-bar {
     -fx-background-color: #c4aff0;
     -fx-min-height: 125px;
@@ -44,7 +32,6 @@
 .top-bar .date  { -fx-font-family: "Poppins Medium"; -fx-font-size: 15px; -fx-text-fill: rgba(255, 255, 255, 0.85); }
 .top-bar .user  { -fx-font-family: "Poppins"; -fx-font-weight: bold; -fx-font-size: 20px; -fx-text-fill: #f4ecff; }
 
-/* ---------- sidebar ---------- */
 .sidebar {
     -fx-background-color: #7c4789;
     -fx-background-radius: 0 4 4 0;
@@ -77,7 +64,6 @@
     -fx-cursor: hand;
 }
 
-/* ---------- tombol ---------- */
 .btn-primary {
     -fx-background-color: #7c4789;
     -fx-background-radius: 4px;
@@ -140,7 +126,6 @@
 .badge-red    { -fx-background-color: #c00f0c; }
 .badge-green  { -fx-background-color: #009951; }
 
-/* ---------- input ---------- */
 .input {
     -fx-background-color: #fff6f6;
     -fx-background-radius: 9px;
@@ -197,7 +182,6 @@
     -fx-text-fill: #000000;
 }
 
-/* ---------- kartu ---------- */
 .card {
     -fx-background-color: #e3e2e3;
     -fx-background-radius: 36px;
@@ -206,7 +190,6 @@
 .card-clickable { -fx-cursor: hand; }
 .card-clickable:hover { -fx-background-color: #dcd6e3; }
 
-/* ---------- tabel (gaya Figma: header ungu, baris abu) ---------- */
 .data-table {
     -fx-background-color: #d9d9d9;
     -fx-background-radius: 32 32 0 0;
@@ -259,7 +242,6 @@
 .data-table .scroll-bar:horizontal { -fx-pref-height: 0; -fx-opacity: 0; }
 .data-table .corner { -fx-background-color: transparent; }
 
-/* tabel kecil (dashboard admin, laporan, ringkasan) */
 .plain-table {
     -fx-background-color: transparent;
     -fx-table-cell-border-color: transparent;
@@ -279,7 +261,6 @@
 .plain-table .scroll-bar { -fx-opacity: 0; -fx-pref-width: 0; -fx-pref-height: 0; }
 .plain-table .placeholder .label { -fx-font-size: 15px; -fx-text-fill: #636363; }
 
-/* tabel berbingkai (pembayaran & pesanan baru) */
 .grid-table {
     -fx-background-color: white;
     -fx-border-color: black;
@@ -308,7 +289,6 @@
 .grid-table.order-items .table-cell { -fx-font-family: "Poppins"; -fx-font-weight: bold; -fx-font-size: 18px; -fx-text-fill: #636363; -fx-padding: 6 6; }
 .grid-table.order-items .table-cell .label { -fx-font-family: "Poppins"; -fx-font-weight: bold; -fx-font-size: 17px; -fx-text-fill: #636363; }
 
-/* ---------- pagination 1 2 3 Next ---------- */
 .page-btn {
     -fx-background-color: white;
     -fx-background-radius: 2.8px;
@@ -332,7 +312,6 @@
     -fx-cursor: hand;
 }
 
-/* ---------- pop up ---------- */
 .popup-overlay { -fx-background-color: rgba(0,0,0,0.18); }
 .popup {
     -fx-background-color: white;
@@ -368,7 +347,6 @@
 }
 .separator-line { -fx-background-color: black; -fx-min-height: 1; -fx-pref-height: 1; -fx-max-height: 1; }
 
-/* kotak konfirmasi (hapus / logout) */
 .confirm {
     -fx-background-color: #f8fafc;
     -fx-background-radius: 20px;
@@ -437,15 +415,12 @@
     -fx-effect: dropshadow(gaussian, rgba(64,103,159,0.75), 8, 0, 0, 0);
 }
 
-/* ---------- scroll bar tipis ---------- */
 .scroll-bar:vertical { -fx-background-color: transparent; -fx-pref-width: 10; }
 .scroll-bar .thumb { -fx-background-color: rgba(124,71,137,0.35); -fx-background-radius: 5; }
 .scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-padding: 0; }
 .scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-shape: " "; -fx-padding: 0; }
 
-/* nilai di pop up detail */
 .detail-value { -fx-padding: 0 12; -fx-font-size: 16px; }
-/* Dropdown Figma "Drop Down Pembayaran" / "Drop Down Status" (shared) */
 .combo-box.drop-kategori {
     -fx-background-color: #d9d9d9;
     -fx-background-radius: 11px;
@@ -491,7 +466,6 @@
     -fx-scale-shape: true;
 }
 
-/* Popup terpisah dari kontrol: class dipasang di ListView lewat DropKategori.pasang */
 .combo-box-popup .list-view.drop-kategori-popup {
     -fx-background-color: #e3e2e3;
     -fx-background-radius: 0 0 11px 11px;
@@ -541,7 +515,6 @@
     -fx-padding: 0;
 }
 
-/* tombol mata di pop up petugas (gaya sama dengan login) */
 .popup-input.password-input { -fx-padding: 0 40 0 8; }
 .password-field.popup-input { -fx-font-size: 13px; }
 .popup .eye-toggle {

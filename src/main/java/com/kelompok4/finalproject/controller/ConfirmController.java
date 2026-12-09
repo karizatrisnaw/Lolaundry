@@ -13,7 +13,6 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.TextAlignment;
 
-/** Pop up konfirmasi "Ya / Batal" yang bisa dipakai ulang. */
 public class ConfirmController {
 
     @FXML private VBox box;
@@ -28,7 +27,6 @@ public class ConfirmController {
 
     private Runnable aksiOk;
 
-    /** Pop up hapus (ikon peringatan merah di kiri). */
     public static void tanyaHapus(String judul, String pesan, String teksTombol, Runnable aksiOk) {
         ConfirmController c = Navigator.showPopup("confirm-dialog");
         c.iconView.setImage(gambar("warning"));
@@ -38,7 +36,6 @@ public class ConfirmController {
         c.aksiOk = aksiOk;
     }
 
-    /** Pop up peringatan / error satu tombol ("Tutup") dengan ikon lebih besar & aksen menarik. */
     public static void peringatan(String judul, String pesan) {
         ConfirmController c = Navigator.showPopup("confirm-dialog");
         c.iconBox.getStyleClass().add("warning-accent");
@@ -56,12 +53,10 @@ public class ConfirmController {
         c.okButton.setManaged(false);
     }
 
-    /** Pop up peringatan terpusat di atas modal lain (seragam dengan desain pop-up Logout). */
     public static void peringatanTengah(String judul, String pesan) {
         tampilTengah("warning", judul, pesan);
     }
 
-    /** Pop up info terpusat di atas modal lain. */
     public static void infoTengah(String judul, String pesan) {
         tampilTengah("stat-check", judul, pesan);
     }
@@ -90,14 +85,12 @@ public class ConfirmController {
         c.buttonRow.setAlignment(Pos.CENTER);
     }
 
-    /** Pop up logout (ikon pintu ungu di tengah, sesuai Figma 139:868). */
     public static void tanyaLogout() {
         ConfirmController c = Navigator.showPopup("confirm-dialog");
         c.box.getStyleClass().add("logout");
         c.box.setPrefWidth(435);
         c.box.setAlignment(Pos.CENTER);
 
-        // susun ulang: ikon di atas, teks di tengah
         c.contentRow.getChildren().clear();
         c.iconBox.getStyleClass().remove("icon-box");
         c.iconView.setFitWidth(55);

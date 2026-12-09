@@ -1,18 +1,19 @@
 package com.kelompok4.finalproject.controller;
 
+import java.sql.SQLException;
+
 import com.kelompok4.finalproject.model.Pesanan;
 import com.kelompok4.finalproject.service.DashboardService;
 import com.kelompok4.finalproject.util.Format;
 import com.kelompok4.finalproject.util.Navigator;
 import com.kelompok4.finalproject.util.Pesan;
 import com.kelompok4.finalproject.util.TableHelper;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.VBox;
-
-import java.sql.SQLException;
 
 public class DashboardPetugasController {
 
@@ -51,7 +52,6 @@ public class DashboardPetugasController {
         muat();
     }
 
-    /** Angka kartu dari database + 4 pesanan terbaru (sisanya lewat "Lihat Selengkapnya"). */
     private void muat() {
         try {
             DashboardService.RingkasanPetugas r = dashboardService.petugas(4);

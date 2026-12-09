@@ -4,7 +4,6 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<!-- Pop up "Detail Pesanan" (86:784) + "Detail Pesanan (Petugas)" (99:1622) + "Drop Down Status" (99:1684) -->
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.kelompok4.finalproject.controller.DetailPesananController"
       styleClass="popup" prefWidth="560">

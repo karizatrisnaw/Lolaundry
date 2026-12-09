@@ -9,9 +9,6 @@ import javafx.scene.layout.HBox;
 
 import java.util.List;
 
-/**
- * Pagination sederhana seperti di desain: [1] [2] [3]  Next >
- */
 public class Pager<T> {
     private final TableView<T> tabel;
     private final HBox wadah;

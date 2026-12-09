@@ -45,10 +45,8 @@ public class LaporanController {
 
     private final LaporanService laporanService = new LaporanService();
 
-
     private LaporanService.Laporan laporan;
 
-    /** Isi CSV terakhir: baris pertama = header, sisanya data (sudah termasuk baris Total kalau ada). */
     private List<String[]> csvBaris = new ArrayList<>();
     private String namaFileCsv = "laporan-lolaundry.csv";
 
@@ -65,11 +63,10 @@ public class LaporanController {
         DropKategori.pasang(jenisCombo);
         jenisCombo.valueProperty().addListener((o, lama, baru) -> {
             if (baru != null && laporan != null) {
-                isiTabel();   // ganti jenis tanpa tekan Tampilkan lagi
+                isiTabel();
             }
         });
 
-        // default: dari pesanan pertama di database sampai hari ini, supaya data langsung terlihat
         LocalDate awal;
         try {
             awal = laporanService.tanggalAwalDefault();
@@ -90,7 +87,7 @@ public class LaporanController {
             return;
         }
         try {
-            laporan = laporanService.buat(dari, sampai);   // service menukar sendiri kalau terbalik
+            laporan = laporanService.buat(dari, sampai);
         } catch (SQLException e) {
             Pesan.errorSql("Gagal memuat laporan", e);
             return;
@@ -102,7 +99,6 @@ public class LaporanController {
         isiTabel();
     }
 
-    /** Mengisi tabel sesuai Jenis Laporan yang sedang dipilih. */
     private void isiTabel() {
         if (laporan == null) {
             return;
@@ -208,7 +204,6 @@ public class LaporanController {
             csvBaris.add(new String[]{r.idPesanan(), Format.tanggal(r.tanggal()), r.namaPelanggan(),
                 r.namaPetugas(), String.valueOf(r.totalBayar()), status});
         }
-        // daftar transaksi tidak punya baris Total (campuran lunas & belum)
     }
 
     private void mulaiTabel(String... header) {
@@ -249,7 +244,6 @@ public class LaporanController {
         return sel;
     }
 
-    /** Menyimpan laporan yang sedang tampil ke file CSV (bisa dibuka di Excel). */
     @FXML
     private void handleEkspor() {
         if (csvBaris.isEmpty()) {

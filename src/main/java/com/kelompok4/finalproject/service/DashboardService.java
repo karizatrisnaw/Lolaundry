@@ -10,14 +10,11 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
 
-/** Angka-angka kartu dashboard, semuanya langsung dari database. */
 public class DashboardService {
 
-    /** Kartu dashboard admin. */
     public record RingkasanAdmin(long pesananHariIni, long pendapatanBulanIni, long totalPelanggan,
                                  long belumSelesai, List<Pesanan> daftarHariIni) { }
 
-    /** Kartu dashboard petugas. */
     public record RingkasanPetugas(long diproses, long siapDiambil, long belumBayar, long selesai,
                                    List<Pesanan> terbaru) { }
 
@@ -37,7 +34,7 @@ public class DashboardService {
     }
 
     public RingkasanPetugas petugas(int jumlahTerbaru) throws SQLException {
-        List<Pesanan> semua = pesananDAO.getAll();   // sudah urut terbaru dulu
+        List<Pesanan> semua = pesananDAO.getAll();
         return new RingkasanPetugas(
             pesananDAO.countByStatus(StatusPesanan.SEDANG_DIPROSES),
             pesananDAO.countByStatus(StatusPesanan.SIAP_DIAMBIL),

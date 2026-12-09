@@ -1,4 +1,3 @@
-/* Ringkasan pesanan & struk */
 .ringkasan .popup-header { -fx-background-radius: 27 27 0 0; }
 .r-bold { -fx-font-family: "Poppins"; -fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: #373636; }
 .r-text { -fx-font-family: "Poppins Medium"; -fx-font-size: 13px; -fx-text-fill: #5e5e5e; }

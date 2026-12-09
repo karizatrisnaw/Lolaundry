@@ -3,7 +3,6 @@ package com.kelompok4.finalproject.util;
 import com.kelompok4.finalproject.model.RoleUser;
 import com.kelompok4.finalproject.model.User;
 
-/** Menyimpan siapa yang sedang login (baris tabel users). */
 public final class Session {
     private static User penggunaAktif;
 

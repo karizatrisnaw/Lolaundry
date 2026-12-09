@@ -1,10 +1,5 @@
 package com.kelompok4.finalproject.model;
 
-/**
- * Baris tabel users. Bukan turunan Pelanggan / Orang.
- * Admin (pemilik) dan Petugas (kasir) dibedakan enum Role_User.
- * Id_User: A001 untuk admin, P001 dst. untuk petugas.
- */
 public class User {
     private String idUser;
     private String username;
@@ -46,19 +41,13 @@ public class User {
     public String getEmailUser() { return emailUser; }
     public void setEmailUser(String emailUser) { this.emailUser = emailUser; }
 
-    /** Alias UI / inheritance. */
     public String getId() { return idUser; }
     public String getNama() { return namaUser; }
     public String getNoHp() { return noHpUser; }
 
-    /** Alias singkat yang dipakai beberapa layar lama. */
     public String getEmail() { return emailUser; }
     public String getPassword() { return passwordUser; }
 
-    /**
-     * Cek login. Username di dump biasanya diawali @ (contoh @adminlola).
-     * Input dengan atau tanpa @ dianggap sama.
-     */
     public boolean cocok(String usernameIsian, String password) {
         return normalisasi(this.username).equalsIgnoreCase(normalisasi(usernameIsian))
             && this.passwordUser.equals(password);

@@ -5,7 +5,6 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<!-- Kelola Paket (Figma node 145:1411) -->
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.kelompok4.finalproject.controller.KelolaPaketController"
             styleClass="page" stylesheets="@../css/paket.css">
@@ -20,7 +19,6 @@
                     <padding><Insets top="28" left="56" right="56" bottom="24"/></padding>
 
                     <HBox spacing="28">
-                        <!-- kotak filter -->
                         <HBox styleClass="filter-box" spacing="14" alignment="BOTTOM_LEFT" HBox.hgrow="ALWAYS">
                             <VBox spacing="1">
                                 <Label styleClass="filter-label" text="Estimasi (Hari)"/>
@@ -46,7 +44,6 @@
                             <Button styleClass="btn-light" text="Reset" onAction="#handleReset" prefWidth="84" minWidth="-Infinity" prefHeight="31" minHeight="31"/>
                         </HBox>
 
-                        <!-- tombol tambah paket -->
                         <Button styleClass="tambah-paket" text="Tambah Paket" onAction="#handleTambah">
                             <graphic>
                                 <StackPane>

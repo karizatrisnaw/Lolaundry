@@ -16,7 +16,6 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
-/** Pop up ringkasan setelah pesanan baru disimpan. */
 public class RingkasanController {
 
     @FXML private Label namaLabel;
@@ -95,7 +94,6 @@ public class RingkasanController {
 
     @FXML
     private void handleKembali() {
-        // Hanya tutup pop-up tanpa menyimpan ke database, supaya form Pesanan Baru tetap utuh
         Navigator.closePopup();
     }
 

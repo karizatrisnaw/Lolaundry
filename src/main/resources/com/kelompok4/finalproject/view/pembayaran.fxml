@@ -5,7 +5,6 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<!-- Pembayaran (Figma node 89:812) + "Drop Down Pembayaran" (111:2438) -->
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.kelompok4.finalproject.controller.PembayaranController"
             styleClass="page" stylesheets="@../css/pembayaran.css">
@@ -21,7 +20,6 @@
 
                     <VBox styleClass="bayar-card" VBox.vgrow="ALWAYS">
                         <HBox spacing="48" VBox.vgrow="ALWAYS">
-                            <!-- kolom kiri: data pesanan -->
                             <VBox spacing="4" prefWidth="260" minWidth="240">
                                 <Label styleClass="bayar-title" text="Cari Pesanan" minWidth="-Infinity"/>
                                 <Label styleClass="field-label" text="Id Pesanan"><VBox.margin><Insets top="8"/></VBox.margin></Label>
@@ -36,7 +34,6 @@
                                 <TextField fx:id="hpField" styleClass="bayar-input" editable="false"/>
                             </VBox>
 
-                            <!-- kolom kanan -->
                             <VBox spacing="4" HBox.hgrow="ALWAYS">
                                 <HBox spacing="8" alignment="CENTER_LEFT">
                                     <HBox styleClass="bayar-search" alignment="CENTER_LEFT" spacing="12" HBox.hgrow="ALWAYS">

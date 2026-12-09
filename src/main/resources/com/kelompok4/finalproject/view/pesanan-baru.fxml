@@ -5,7 +5,6 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<!-- Pesanan Baru (Figma node 131:348 / 79:312) -->
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.kelompok4.finalproject.controller.PesananBaruController"
             styleClass="page" stylesheets="@../css/pesanan-baru.css">
@@ -19,7 +18,6 @@
                 <VBox>
                     <padding><Insets top="31" left="68" right="70" bottom="40"/></padding>
 
-                    <!-- ===================== 1. Data Pelanggan ===================== -->
                     <VBox styleClass="section">
                         <Label styleClass="section-header" text="1. Data Pelanggan" maxWidth="Infinity"/>
                         <VBox styleClass="section-body" spacing="6">
@@ -65,7 +63,6 @@
                         </VBox>
                     </VBox>
 
-                    <!-- ===================== 2. Buat Pesanan ===================== -->
                     <VBox styleClass="section">
                         <VBox.margin><Insets top="32"/></VBox.margin>
                         <Label styleClass="section-header" text="2. Buat Pesanan" maxWidth="Infinity"/>
@@ -114,7 +111,6 @@
                                 </Label>
                             </StackPane>
 
-                            <!-- ringkasan harga -->
                             <VBox styleClass="summary-box">
                                 <VBox.margin><Insets top="22"/></VBox.margin>
                                 <GridPane styleClass="summary-top" hgap="10">
@@ -131,7 +127,6 @@
                                 </GridPane>
                             </VBox>
 
-                            <!-- pilihan pembayaran -->
                             <Label styleClass="pb-label" text="Pembayaran">
                                 <VBox.margin><Insets top="24" left="4"/></VBox.margin>
                             </Label>

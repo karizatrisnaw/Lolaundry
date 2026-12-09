@@ -1,8 +1,5 @@
 package com.kelompok4.finalproject.model;
 
-/**
- * Pelanggan Level 2. Mengimplementasi interface Discount (15% sesuai dump L002).
- */
 public class PelangganLv2 extends Pelanggan implements Discount {
 
     public static final int PERSEN = 15;

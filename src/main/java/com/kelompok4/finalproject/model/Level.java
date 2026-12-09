@@ -1,9 +1,5 @@
 package com.kelompok4.finalproject.model;
 
-/**
- * Baris tabel level (Id_Level L000–L003).
- * Discount adalah persen (0, 10, 15, 20). MinTransaksi adalah ambang rupiah.
- */
 public class Level {
     private String idLevel;
     private String namaLevel;
@@ -29,16 +25,11 @@ public class Level {
     public long getMinTransaksi() { return minTransaksi; }
     public void setMinTransaksi(long minTransaksi) { this.minTransaksi = minTransaksi; }
 
-    /** Angka level dari Id_Level, contoh L003 -> 3. Dipakai teks "lvl 3" di UI. */
     public int getNomor() {
         String angka = idLevel == null ? "" : idLevel.replaceAll("[^0-9]", "");
         return angka.isEmpty() ? 0 : Integer.parseInt(angka);
     }
 
-    /**
-     * Level untuk tampilan UI kalau pemanggil belum punya baris dari tabel level.
-     * Angka Discount di sini hanya data tampilan; hitung diskon tetap lewat interface Discount.
-     */
     public static Level untukTampilan(String idLevel) {
         String id = idLevel == null ? "L000" : idLevel.trim().toUpperCase();
         return switch (id) {

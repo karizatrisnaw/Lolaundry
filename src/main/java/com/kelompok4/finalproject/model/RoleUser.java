@@ -1,6 +1,5 @@
 package com.kelompok4.finalproject.model;
 
-/** Role_User di tabel users: enum MySQL ('Admin','Petugas'). */
 public enum RoleUser {
     ADMIN("Admin"),
     PETUGAS("Petugas");
@@ -11,7 +10,6 @@ public enum RoleUser {
 
     public String getLabel() { return label; }
 
-    /** Nilai yang ditulis ke kolom Role_User. */
     public String toDb() { return label; }
 
     public static RoleUser fromDb(String nilai) {

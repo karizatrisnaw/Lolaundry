@@ -1,6 +1,5 @@
 package com.kelompok4.finalproject.model;
 
-/** Status_Pesanan di tabel pesanan. */
 public enum StatusPesanan {
     BELUM_DIPROSES("Belum Diproses"),
     SEDANG_DIPROSES("Sedang Diproses"),
@@ -28,10 +27,6 @@ public enum StatusPesanan {
         throw new IllegalArgumentException("Status_Pesanan tidak dikenali: " + nilai);
     }
 
-    /**
-     * Status hanya boleh tetap di tempat, atau maju tepat satu tahap:
-     * Belum Diproses -> Sedang Diproses -> Siap Diambil -> Selesai.
-     */
     public boolean bolehMajuKe(StatusPesanan tujuan) {
         if (tujuan == null) {
             return false;

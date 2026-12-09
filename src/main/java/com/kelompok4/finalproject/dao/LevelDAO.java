@@ -10,7 +10,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Tabel level (L000–L003): nama level, persen diskon, dan batas minimal transaksi. */
 public class LevelDAO {
 
     static Level dariResultSet(ResultSet rs) throws SQLException {
@@ -28,7 +27,6 @@ public class LevelDAO {
         }
     }
 
-    /** Versi yang memakai koneksi yang sudah terbuka (dipakai di dalam transaksi). */
     List<Level> getAll(Connection conn) throws SQLException {
         List<Level> hasil = new ArrayList<>();
         String sql = "SELECT * FROM level ORDER BY MinTransaksi, Id_Level";
@@ -51,11 +49,6 @@ public class LevelDAO {
             }
         }
     }
-
-    /**
-     * Level tertinggi yang MinTransaksi-nya sudah tercapai oleh totalTransaksi.
-     * Contoh: total 520.000 -> L002 (min 500.000).
-     */
     String levelUntukTotal(Connection conn, long totalTransaksi) throws SQLException {
         String terpilih = "L000";
         for (Level l : getAll(conn)) {

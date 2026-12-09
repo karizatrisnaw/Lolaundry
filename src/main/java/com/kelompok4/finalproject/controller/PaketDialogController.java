@@ -12,7 +12,6 @@ import javafx.scene.control.TextField;
 
 import java.sql.SQLException;
 
-/** Pop up tambah / edit paket (seragam dengan dialog pelanggan & petugas). */
 public class PaketDialogController {
 
     @FXML private Label judulLabel;
@@ -25,7 +24,7 @@ public class PaketDialogController {
     @FXML private Button simpanButton;
 
     private final PaketDAO paketDAO = new PaketDAO();
-    private Paket paket;          // null = paket baru
+    private Paket paket;
     private Runnable setelahSimpan;
 
     public static void tampilkan(Paket paket, Runnable setelahSimpan) {

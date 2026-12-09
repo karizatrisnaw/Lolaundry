@@ -1,12 +1,3 @@
-/*
- * Font dimuat dari CSS, bukan dari folder fonts/.
- * JavaFX 21 bisa memuat file .ttf lewat @font-face (URL https).
- * @import Google Fonts css2 biasanya mengirim woff2 (ke browser);
- * format itu tidak bisa dimuat JavaFX, jadi URL .ttf ditulis langsung.
- * Perlu koneksi internet saat font di-load. Cadangan: Arial / system.
- * Nama family mengikuti nama di dalam file TTF (bukan alias CSS),
- * supaya aturan lama seperti "Poppins Medium" tetap cocok.
- */
 @font-face {
     font-family: "Poppins Light";
     src: url("https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLDz8Z1xlEA.ttf");

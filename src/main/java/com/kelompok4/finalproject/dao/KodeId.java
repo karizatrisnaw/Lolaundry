@@ -5,11 +5,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-/**
- * Pembuat id berikutnya, contoh PS005 -> PS006.
- * Mencari angka terbesar di belakang awalan, lalu +1, lalu diformat 3 digit.
- * Nama tabel/kolom berasal dari kode kita sendiri (bukan isian user), jadi aman ditempel ke SQL.
- */
 final class KodeId {
 
     private KodeId() { }

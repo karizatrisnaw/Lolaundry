@@ -5,7 +5,6 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<!-- Pop up "Ringkasan Pesanan" setelah pesanan disimpan (Figma node 103:1681) -->
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.kelompok4.finalproject.controller.RingkasanController"
       styleClass="popup, ringkasan" stylesheets="@../css/struk.css" prefWidth="529">

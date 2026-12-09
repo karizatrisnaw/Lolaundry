@@ -52,7 +52,6 @@ public class PembayaranController {
     private Pesanan pesanan;
     private String halamanAsal;
 
-    /** Dipakai dari layar Pesanan Baru: buka pembayaran dan langsung isi id pesanan. */
     public static void bukaDenganPesanan(String idPesanan) {
         PembayaranController c = Navigator.goTo("pembayaran");
         c.cariField.setText(idPesanan);
@@ -127,7 +126,6 @@ public class PembayaranController {
             return;
         }
         if (metodeCombo.getValue() == MetodePembayaran.TRANSFER) {
-            // transfer selalu pas, jadi uang diterima = total bayar
             uangField.setText(Format.angka(pesanan.getTotalBayar()));
         }
         long uang = Format.parseAngka(uangField.getText());
@@ -151,7 +149,6 @@ public class PembayaranController {
         long uang = Format.parseAngka(teksUang);
         long kembalian;
         try {
-            // cek uang cukup (PembayaranKurangException) + simpan lunas & total transaksi pelanggan ke database
             kembalian = pesananService.bayar(pesanan, uang, metodeCombo.getValue());
         } catch (PembayaranKurangException e) {
             tampilkanPesan(e.getMessage(), true);
@@ -163,7 +160,6 @@ public class PembayaranController {
         }
         bayarButton.setDisable(true);
         tampilkanPesan("Pembayaran berhasil. Kembalian " + Format.rupiah(kembalian), false);
-        // struk memakai data yang dibaca ulang dari database (status bayar sudah Sudah Dibayar)
         Pesanan dariDb = pesanan;
         try {
             Pesanan ulang = pesananService.cari(pesanan.getId());
@@ -172,7 +168,6 @@ public class PembayaranController {
                 dariDb = ulang;
             }
         } catch (SQLException ignored) {
-            // kalau gagal baca ulang, pakai objek yang ada (sudah ditandai lunas)
         }
         PesananBaruController.hapusDraft();
         StrukController.tampilkan(dariDb, () -> Navigator.goTo("daftar-pesanan"));

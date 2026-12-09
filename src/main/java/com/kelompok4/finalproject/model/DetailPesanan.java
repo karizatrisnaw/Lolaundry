@@ -2,11 +2,6 @@ package com.kelompok4.finalproject.model;
 
 import com.kelompok4.finalproject.exception.BeratTidakValidException;
 
-/**
- * Baris tabel detail_pesanan (satu item paket dalam sebuah pesanan).
- * Id_Detail berformat DT001. Berat_Pesanan adalah int. Harga_Detail adalah
- * harga per kg pada saat pesanan dibuat (bisa berbeda dari harga paket sekarang).
- */
 public class DetailPesanan {
     private String idDetail;
     private String idPesanan;
@@ -26,7 +21,6 @@ public class DetailPesanan {
         this.beratPesanan = wajibPositif(beratPesanan);
     }
 
-    /** Item baru: Harga_Detail diambil dari paket, Total_Biaya = harga × berat. */
     public DetailPesanan(String idDetail, String idPesanan, Paket paket, int beratPesanan)
             throws BeratTidakValidException {
         this(idDetail, idPesanan, paket,
@@ -64,7 +58,6 @@ public class DetailPesanan {
         this.beratPesanan = wajibPositif(beratPesanan);
     }
 
-    /** Alias UI. */
     public int getBerat() { return beratPesanan; }
     public long getSubtotal() { return totalBiaya; }
 }

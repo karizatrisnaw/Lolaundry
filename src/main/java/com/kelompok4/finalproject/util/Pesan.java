@@ -5,9 +5,6 @@ import javafx.scene.control.Label;
 
 import java.sql.SQLException;
 
-/**
- * Semua Alert di aplikasi lewat sini supaya judul dan gayanya seragam.
- */
 public final class Pesan {
 
     private Pesan() { }
@@ -20,7 +17,6 @@ public final class Pesan {
         tampil(Alert.AlertType.INFORMATION, judul, isi);
     }
 
-    /** Error dari database. SQLState 23xxx = melanggar kunci (data dipakai tabel lain / id kembar). */
     public static void errorSql(String judul, SQLException e) {
         String state = e.getSQLState() == null ? "" : e.getSQLState();
         String isi;

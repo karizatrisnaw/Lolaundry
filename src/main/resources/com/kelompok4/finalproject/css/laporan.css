@@ -1,4 +1,3 @@
-/* Laporan */
 .lap-card {
     -fx-background-color: rgba(217,217,217,0.7);
     -fx-background-radius: 17px;
@@ -87,8 +86,6 @@
 .lap-total { -fx-background-color: rgba(196,175,240,0.4); }
 .lap-total-label { -fx-font-family: "Poppins SemiBold"; -fx-font-size: 19px; -fx-text-fill: black; -fx-padding: 12 14; }
 
-/* ComboBox "Jenis Laporan": gaya drop-kategori (abu-abu, sudut membulat),
-   tingginya disamakan dengan DatePicker di kartu filter (48px). */
 .lap-card .combo-box.drop-kategori {
     -fx-background-color: #fff6f6;
     -fx-background-insets: 0;

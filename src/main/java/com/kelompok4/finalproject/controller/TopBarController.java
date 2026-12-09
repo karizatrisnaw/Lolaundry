@@ -23,7 +23,6 @@ public class TopBarController {
         }
     }
 
-    /** Ganti judul utama dengan nama fitur dan sembunyikan label tanggal (untuk halaman selain dashboard). */
     public void setJudulFitur(String judul) {
         if (titleLabel != null) {
             titleLabel.setText(judul);
@@ -34,7 +33,6 @@ public class TopBarController {
         }
     }
 
-    /** Dipanggil oleh dashboard supaya tombol ☰ bisa membuka/menutup sidebar. */
     public void setOnMenu(Runnable aksi) {
         this.aksiMenu = aksi;
     }

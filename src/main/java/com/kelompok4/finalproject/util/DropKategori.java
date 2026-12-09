@@ -5,10 +5,6 @@ import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.skin.ComboBoxListViewSkin;
 
-/**
- * Gaya bersama untuk dropdown "Drop Down Pembayaran" dan "Drop Down Status" di Figma.
- * Class CSS: drop-kategori (kontrol) dan drop-kategori-popup (ListView di jendela popup).
- */
 public final class DropKategori {
 
     private DropKategori() {}

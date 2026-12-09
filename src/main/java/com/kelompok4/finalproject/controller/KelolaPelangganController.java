@@ -55,7 +55,6 @@ public class KelolaPelangganController {
         muatUlang();
     }
 
-    /** Menampilkan ulang tabel sesuai kata kunci pencarian (id, nama, atau no HP) dari database. */
     private void muatUlang() {
         try {
             List<Pelanggan> hasil = pelangganDAO.cari(cariField.getText());

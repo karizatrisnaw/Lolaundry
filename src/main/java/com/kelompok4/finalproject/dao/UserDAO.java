@@ -11,11 +11,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Tabel users. Dipakai untuk login (admin & petugas) dan CRUD petugas di Kelola Petugas.
- * Username di database diawali @ (contoh @adminlola). Saat login, isian dengan atau tanpa @ dianggap sama.
- * Id petugas: P001, P002, ... (admin A001 tidak dibuat dari aplikasi).
- */
 public class UserDAO {
 
     static User dariResultSet(ResultSet rs) throws SQLException {
@@ -30,16 +25,10 @@ public class UserDAO {
         );
     }
 
-    /** Username selalu disimpan dengan awalan @. */
     public static String denganAt(String username) {
         return "@" + User.normalisasi(username);
     }
 
-    /**
-     * Login. Mengembalikan User kalau username & password cocok, null kalau salah.
-     * Password dicek di Java (User.cocok), bukan di SQL, karena collation MySQL
-     * tidak membedakan huruf besar/kecil (K1 akan dianggap sama dengan k1).
-     */
     public User login(String username, String password) throws SQLException {
         String sql = "SELECT * FROM users WHERE Username IN (?, ?)";
         try (Connection conn = Koneksi.getConnection();
@@ -58,7 +47,6 @@ public class UserDAO {
         return null;
     }
 
-    /** Semua petugas (Role_User = 'Petugas'), urut id. */
     public List<User> getAllPetugas() throws SQLException {
         List<User> hasil = new ArrayList<>();
         String sql = "SELECT * FROM users WHERE Role_User = ? ORDER BY Id_User";
@@ -85,7 +73,6 @@ public class UserDAO {
         }
     }
 
-    /** true kalau username sudah dipakai user lain (kecualiId = id yang sedang diedit, boleh null). */
     public boolean usernameDipakai(String username, String kecualiId) throws SQLException {
         String sql = "SELECT COUNT(*) FROM users WHERE Username = ? AND Id_User <> ?";
         try (Connection conn = Koneksi.getConnection();
@@ -104,7 +91,6 @@ public class UserDAO {
         }
     }
 
-    /** Tambah petugas baru. Id diisi otomatis kalau masih kosong. */
     public void insertPetugas(User u) throws SQLException {
         if (u.getIdUser() == null || u.getIdUser().isBlank()) {
             u.setIdUser(generateNextIdPetugas());
@@ -142,11 +128,6 @@ public class UserDAO {
         }
     }
 
-    /**
-     * Hapus petugas. Kalau petugas sudah pernah mencatat pesanan, MySQL menolak (foreign key fk_User)
-     * dan SQLException dengan SQLState 23000 dilempar; controller menampilkan Alert.
-     * Hanya baris Petugas yang bisa dihapus (admin aman).
-     */
     public void deletePetugas(String idUser) throws SQLException {
         String sql = "DELETE FROM users WHERE Id_User = ? AND Role_User = ?";
         try (Connection conn = Koneksi.getConnection();

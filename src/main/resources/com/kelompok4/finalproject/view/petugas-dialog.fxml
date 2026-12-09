@@ -5,8 +5,6 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<!-- Pop up Tambah / Edit Petugas. Gaya sama dengan pop up pelanggan (134:793 / 135:838).
-     Password hanya bisa dilihat & diubah di sini (disamarkan, ada tombol mata seperti di Login 20:2). -->
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.kelompok4.finalproject.controller.PetugasDialogController"
       styleClass="popup" prefWidth="560">

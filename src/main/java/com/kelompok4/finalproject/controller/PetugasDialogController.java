@@ -16,10 +16,6 @@ import javafx.scene.image.ImageView;
 
 import java.sql.SQLException;
 
-/**
- * Pop up tambah / edit petugas.
- * Di tabel Kelola Petugas password tidak ditampilkan lagi; password hanya ada di form ini, disamarkan.
- */
 public class PetugasDialogController {
 
     @FXML private Label judulLabel;
@@ -36,11 +32,10 @@ public class PetugasDialogController {
     @FXML private Button simpanButton;
 
     private final UserDAO userDAO = new UserDAO();
-    private User petugas;              // null = mode tambah
+    private User petugas;
     private Runnable setelahSimpan;
     private boolean passwordTerlihat;
 
-    /** petugas == null berarti menambah petugas baru. */
     public static void tampilkan(User petugas, Runnable setelahSimpan) {
         PetugasDialogController c = Navigator.showPopup("petugas-dialog");
         c.petugas = petugas;

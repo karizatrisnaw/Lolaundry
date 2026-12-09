@@ -22,12 +22,10 @@ public class LaporanDAO {
 
     public record PesananPetugas(String namaPetugas, long jumlahPesanan, long pendapatan) { }
 
-
     public record PesananLevel(String namaLevel, long jumlahPesanan, long totalDiskon, long pendapatan) { }
 
     public record Transaksi(String idPesanan, LocalDate tanggal, String namaPelanggan,
                             String namaPetugas, long totalBayar, StatusBayar statusBayar) { }
-
 
     private long angka(String sql, Object... nilai) throws SQLException {
         try (Connection conn = Koneksi.getConnection();
@@ -88,7 +86,6 @@ public class LaporanDAO {
         }
         return hasil;
     }
-
 
     public List<PendapatanPaket> pendapatanPerPaket(LocalDate dari, LocalDate sampai) throws SQLException {
         String sql =

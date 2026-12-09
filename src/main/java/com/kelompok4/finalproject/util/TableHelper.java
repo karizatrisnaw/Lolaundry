@@ -17,19 +17,14 @@ import javafx.scene.layout.Region;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
-/**
- * Fungsi bantu supaya kode TableView di controller lebih pendek.
- */
 public final class TableHelper {
 
     private TableHelper() { }
 
-    /** Mengisi kolom dengan teks dari objek, contoh: teks(kolomNama, p -> p.getNama()). */
     public static <T> void teks(TableColumn<T, String> kolom, Function<T, String> ambilTeks) {
         kolom.setCellValueFactory(data -> new SimpleStringProperty(ambilTeks.apply(data.getValue())));
     }
 
-    /** Mengisi kolom dengan teks yang bisa turun baris (wrap) jika terlalu panjang. */
     public static <T> void teksWrap(TableColumn<T, String> kolom, Function<T, String> ambilTeks) {
         kolom.setCellValueFactory(data -> new SimpleStringProperty(ambilTeks.apply(data.getValue())));
         kolom.setCellFactory(c -> new TableCell<>() {
@@ -57,7 +52,6 @@ public final class TableHelper {
         });
     }
 
-    /** Kolom berisi satu tombol kecil, contoh "Lihat Detail". */
     public static <T> void tombol(TableColumn<T, String> kolom, String teks, Consumer<T> aksi) {
         kolom.setCellValueFactory(data -> new ReadOnlyObjectWrapper<>(
             data.getValue() == null ? null : String.valueOf(System.identityHashCode(data.getValue()))));
@@ -87,7 +81,6 @@ public final class TableHelper {
         });
     }
 
-    /** Kolom "Aksi" berisi ikon hapus (tempat sampah) dan ubah (pensil). */
     public static <T> void aksiHapusUbah(TableColumn<T, String> kolom, String ikonHapus, String ikonUbah,
                                          Consumer<T> hapus, Consumer<T> ubah) {
         kolom.setCellValueFactory(data -> new ReadOnlyObjectWrapper<>(
@@ -123,7 +116,6 @@ public final class TableHelper {
         });
     }
 
-    /** Kolom berisi label berwarna (badge), warnanya ditentukan oleh fungsi kelasCss. */
     public static <T> void badge(TableColumn<T, String> kolom, Function<T, String> kelasCss) {
         kolom.setCellFactory(c -> new TableCell<>() {
             @Override
@@ -157,7 +149,6 @@ public final class TableHelper {
         return new Image(TableHelper.class.getResourceAsStream("/com/kelompok4/finalproject/images/" + nama + ".png"));
     }
 
-    /** Membagi lebar kolom sesuai persen (total 1.0) supaya mirip Figma. */
     @SafeVarargs
     public static <T> void lebarKolom(TableView<T> tabel, double... persen) {
         tabel.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
